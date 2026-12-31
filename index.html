@@ -145,6 +145,20 @@
     opacity:0;transition:opacity .18s;
   }
   .wind-banner.show{opacity:1}
+  .gimmick-banner{
+    position:absolute;top:56px;left:50%;transform:translateX(-50%);
+    background:rgba(46,24,74,.94);border:1px solid rgba(196,160,255,.75);color:#f0e6ff;font-weight:800;font-size:15px;
+    box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);
+    padding:7px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;
+    opacity:0;transition:opacity .18s;z-index:3;
+  }
+  .gimmick-banner.show{opacity:1}
+  .gimmick-intro{
+    text-align:left;background:var(--panel2);border:2px dashed var(--gold);border-radius:16px;
+    padding:10px 14px;margin:10px 0 2px;font-size:13.5px;line-height:1.75;color:var(--muted);font-weight:500;
+  }
+  .gimmick-intro b{color:var(--ink)}
+  .gimmick-intro .gimmick-head{font-weight:800;color:var(--ink);margin:0 0 2px}
 
   /* ---------- Controls under board ---------- */
   .controls{
@@ -281,6 +295,51 @@
   .score-table td{font-weight:700}
   .score-table tr:last-child td{border-bottom:none;font-size:17px;font-weight:800}
   .winner-line{font-size:15px;font-weight:800;color:var(--teal);margin:0 0 2px}
+  /* ---------- ピンボール台の光 ---------- */
+  body{background-image:
+      radial-gradient(46% 34% at 4% 16%,rgba(23,162,174,.30),rgba(23,162,174,0) 70%),
+      radial-gradient(46% 34% at 96% 12%,rgba(255,93,143,.26),rgba(255,93,143,0) 70%),
+      radial-gradient(110% 62% at 50% -8%,rgba(255,214,150,.42),rgba(255,214,150,0) 56%),
+      radial-gradient(120% 90% at 50% 112%,rgba(0,0,0,.55),rgba(0,0,0,0) 62%),
+      repeating-linear-gradient(0deg,transparent 0 116px,rgba(0,0,0,.34) 116px 119px,rgba(255,220,170,.10) 119px 121px),
+      repeating-linear-gradient(93deg,rgba(255,226,180,.045) 0 3px,transparent 3px 26px,rgba(0,0,0,.05) 26px 28px,transparent 28px 54px),
+      linear-gradient(180deg,#5d3b20,#3c2512 58%,#2a180a)}
+  .hud{border-color:#c9963c;box-shadow:var(--shadow),0 0 0 2px rgba(255,201,60,.22),0 0 26px rgba(255,176,64,.28),inset 0 1px 0 rgba(255,255,255,.75)}
+  canvas#board{box-shadow:0 34px 64px rgba(0,0,0,.58),0 0 0 3px rgba(255,201,60,.35),0 0 34px rgba(255,150,60,.38),0 0 70px rgba(23,162,174,.22)}
+  .card{border-color:#c9963c;
+    background-image:
+      radial-gradient(circle at 14px 13px,#ffe9a8 0 3.4px,rgba(255,176,64,.55) 4.4px,rgba(255,176,64,0) 8px),
+      radial-gradient(circle at 14px 13px,#b8f4f0 0 3.4px,rgba(23,199,190,.5) 4.4px,rgba(23,199,190,0) 8px),
+      radial-gradient(circle at 14px 13px,#ffd0e2 0 3.4px,rgba(255,93,143,.5) 4.4px,rgba(255,93,143,0) 8px),
+      repeating-linear-gradient(91deg,rgba(146,96,44,.022) 0 2px,transparent 2px 22px),
+      linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(120,72,24,.10));
+    background-size:108px 26px,108px 26px,108px 26px,auto,auto;
+    background-position:0 0,36px 0,72px 0,0 0,0 0;
+    background-repeat:repeat-x,repeat-x,repeat-x,repeat,repeat;
+    padding-top:34px;
+    box-shadow:var(--shadow),0 0 0 2px rgba(255,201,60,.25),0 0 38px rgba(255,160,60,.30),inset 0 1px 0 rgba(255,255,255,.75)}
+  .card h1{background:linear-gradient(180deg,#b45309,#7c2d12);-webkit-background-clip:text;background-clip:text;color:transparent}
+  @media (prefers-color-scheme: dark){.card h1{background:linear-gradient(180deg,#ffd166,#ff9a3d);-webkit-background-clip:text;background-clip:text}}
+  .seg button{font-size:14px;padding:10px 2px}
+  /* ---------- ストーリー／着せ替え ---------- */
+  .story-panel{background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px;text-align:left}
+  .story-panel .story-head{font-weight:800;font-size:14px;margin:0 0 4px}
+  .story-panel .story-sub{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.6;margin:0 0 10px}
+  .stage-row{display:flex;flex-wrap:wrap;gap:8px}
+  .stage-btn{flex:1 1 30%;border:2px solid var(--line);border-radius:14px;background:var(--panel);padding:9px 4px;font-weight:800;font-size:13px;line-height:1.45;color:var(--ink)}
+  .stage-btn small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+  .stage-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,168,18,.4),0 4px 14px rgba(233,168,18,.35)}
+  .stage-btn:disabled{opacity:.45;cursor:default}
+  .skin-row{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 8px;margin:0 0 2px}
+  .skin-btn{flex:1 1 29%;min-width:92px;border:2px solid var(--line);border-radius:16px;background:var(--panel2);padding:8px 2px 7px;font-weight:800;font-size:11.5px;line-height:1.35;color:var(--ink)}
+  .skin-btn svg{display:block;margin:0 auto 4px;width:44px;height:44px}
+  .skin-btn small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+  .skin-btn[aria-pressed="true"]{border-color:var(--gold);background:var(--panel);box-shadow:0 0 0 2px rgba(233,168,18,.4),0 4px 14px rgba(233,168,18,.35)}
+  .skin-btn:disabled{opacity:.5;cursor:default}
+  .skin-desc{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.65;margin:0 0 12px;text-align:left}
+  .save-note{font-size:11.5px;color:var(--muted);font-weight:700;margin:-6px 0 12px;text-align:left}
+  .unlock-line{font-weight:800;color:var(--teal);font-size:14.5px;line-height:1.7;margin:10px 0 0}
+  .unlock-line:empty{display:none}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (prefers-reduced-motion:reduce){
     .wind-banner{transition:none}
@@ -297,8 +356,8 @@
             <svg class="avatar" viewBox="0 0 48 48" aria-hidden="true">
               <defs>
                 <radialGradient id="catFur" cx="36%" cy="28%" r="82%">
-                  <stop offset="0%" stop-color="#fff6e8"/><stop offset="34%" stop-color="#ffb066"/>
-                  <stop offset="72%" stop-color="#ff8a3d"/><stop offset="100%" stop-color="#9c4a12"/>
+                  <stop id="catStop0" offset="0%" stop-color="#fff6e8"/><stop id="catStop1" offset="34%" stop-color="#ffb066"/>
+                  <stop id="catStop2" offset="72%" stop-color="#ff8a3d"/><stop id="catStop3" offset="100%" stop-color="#9c4a12"/>
                 </radialGradient>
                 <radialGradient id="rabbitFur" cx="36%" cy="28%" r="82%">
                   <stop offset="0%" stop-color="#fff5f8"/><stop offset="34%" stop-color="#ffb3cd"/>
@@ -355,7 +414,9 @@
           <li>スマホを傾けるとボールが転がります。穴を避けてゴールへ。</li>
           <li>ボールには慣性があります。傾けを戻してもすぐには止まらず、壁やバンパーで跳ね返ります。速すぎると穴の縁を飛び越えることも。</li>
           <li>星は1つ <b>+250点</b>、速いほどタイムボーナス、穴に落ちると <b>−150点</b>。</li>
-          <li>同じコースを交代でプレイして、合計点で勝負。先攻はコースごとに交代します。</li>
+          <li>2人対戦は全6ステージからランダムで3ステージ。同じコースを交代でプレイして合計点で勝負し、先攻はコースごとに交代します。</li>
+          <li>仕掛けもいろいろ：黄色い<b>加速パネル</b>、渦巻き<b>ワープ</b>（緑が出口）、<b>動く壁</b>と<b>回転盤</b>、傾けの効きが変わる<b>重力区画</b>（おもい／かるい／ぎゃくてん）。</li>
+          <li>ストーリーは全6章。クリアすると次のステージが解放され、進行はブラウザに保存されます。</li>
           <li>センサーが使えないときは、画面ドラッグや矢印キーでも転がせます。</li>
         </ul>
       </section>
@@ -365,6 +426,7 @@
       <div class="board-wrap">
         <canvas id="board" role="img" aria-label="傾けバランス対戦のゲーム盤。スマホを傾けるか画面をドラッグしてボールをゴールまで運びます。"></canvas>
         <div class="wind-banner" id="windBanner" aria-hidden="true"></div>
+        <div class="gimmick-banner" id="gimmickBanner" aria-hidden="true"></div>
         <div class="countdown" id="countdown" aria-hidden="true"></div>
       </div>
       <div class="controls">
@@ -408,10 +470,20 @@
   <!-- 設定 -->
   <section class="card" id="cardSetup" hidden aria-labelledby="setupTitle">
     <h1 id="setupTitle">どっちがうまく運べる？</h1>
-    <p>スマホを傾けて、どうぶつボールを<b>穴に落とさずゴール</b>へ。星を集めるほど高得点、落ちると減点。1台を交代で持って、同じコースでスコア勝負！</p>
+    <p>スマホを傾けて、どうぶつボールを<b>穴に落とさずゴール</b>へ。星を集めるほど高得点、落ちると減点。全6ステージ。<b>ストーリー</b>で1人冒険、<b>2人対戦</b>はランダム抽選の3ステージでスコア勝負！</p>
     <div class="seg" role="group" aria-label="モード">
+      <button id="modeStory" aria-pressed="false">ストーリー</button>
       <button id="modeVersus" aria-pressed="true">2人対戦</button>
       <button id="modeSolo" aria-pressed="false">ひとり練習</button>
+    </div>
+    <div class="story-panel" id="storyPanel" hidden>
+      <p class="story-head">ねこボールと星のかけら</p>
+      <p class="story-sub" id="storyProgress">ステージを順にクリアして、星のかけらを集めよう。クリアすると次のステージが解放されます。</p>
+      <div class="stage-row" id="stageRow" role="group" aria-label="ステージ選択"></div>
+    </div>
+    <div class="story-panel" id="versusNote">
+      <p class="story-head" id="versusNoteHead">ランダム3ステージ対戦</p>
+      <p class="story-sub" id="versusNoteSub" style="margin-bottom:0">全ステージからランダムで3ステージが選ばれます（同じステージは重なりません）。もう一度対戦すると引き直しだよ。</p>
     </div>
     <div class="name-row">
       <div class="name-field">
@@ -423,11 +495,17 @@
         <input id="name2" type="text" maxlength="8" value="プレイヤー2" aria-label="プレイヤー2の名前" autocomplete="off" />
       </div>
     </div>
-    <span class="field-label">勝負の長さ</span>
-    <div class="seg" role="group" aria-label="勝負の長さ">
-      <button id="lenShort" aria-pressed="false">ショート（1コース）</button>
-      <button id="lenFull" aria-pressed="true">しっかり（3コース）</button>
+    <div id="lengthWrap" hidden>
+      <span class="field-label">練習の長さ（ランダム抽選）</span>
+      <div class="seg" role="group" aria-label="練習の長さ">
+        <button id="lenShort" aria-pressed="false">ランダム1コース</button>
+        <button id="lenFull" aria-pressed="true">ランダム3コース</button>
+      </div>
     </div>
+    <span class="field-label">ねこボールの着せ替え</span>
+    <div class="skin-row" id="skinRow" role="group" aria-label="着せ替え選択"></div>
+    <p class="skin-desc" id="skinDesc"></p>
+    <p class="save-note">進行・着せ替え・ベストスコアは、このブラウザに自動で保存されます。</p>
     <span class="field-label">傾きの感度</span>
     <div class="sens-row">
       <span style="font-size:13px;font-weight:700;color:var(--muted)">ゆるやか</span>
@@ -443,7 +521,10 @@
     <div class="howto">
       <b>操作：</b>スマホを傾ける（センサーの許可は最初にお願いします）。許可しない場合や傾けられない環境では、画面ドラッグ／矢印キーでも遊べます。<br />
       <b>得点：</b>基本1000点＋星1つ250点＋速さボーナス−落下1回150点。<br />
-      <b>物理：</b>猫ボールは表面の模様ごと実際に回転します。勢いがつくと止まりにくく、穴の縁では吸い込まれたり、速ければ飛び越えたりします。
+      <b>ステージ：</b>全6ステージ。ストーリーは第1章から順に進み、2人対戦は全ステージからランダムで3ステージ（重複なし）が選ばれます。<br />
+      <b>仕掛け：</b>加速パネル（踏むと加速して穴も飛び越える）、ワープ（渦巻き入口→緑の出口）、動く壁・回転盤（タイミング勝負）、重力区画（おもい＝傾け2倍、かるい＝弱め、ぎゃくてん＝弱めに逆向き）。ステージごとに組み合わせが変わります。<br />
+      <b>物理：</b>猫ボールは表面の模様ごと実際に回転します。勢いがつくと止まりにくく、穴の縁では吸い込まれたり、速ければ飛び越えたりします。<br />
+      <b>保存：</b>ストーリーの進行・着せ替え・ベストスコアはこのブラウザに保存され、次に開いたときも続きから遊べます。
     </div>
   </section>
 
@@ -452,6 +533,7 @@
     <p class="winner-line" id="turnCourseLabel">コース1</p>
     <h2 id="turnTitle">はじめての坂道</h2>
     <p id="turnDesc"></p>
+    <div class="gimmick-intro" id="turnGimmick" hidden></div>
     <div class="turn-who">
       <span id="turnAvatar"></span>
       <span class="tname" id="turnName">プレイヤー1</span>
@@ -469,6 +551,7 @@
     <h2 id="resultTitle">ゴール！</h2>
     <p id="resultSub" style="margin-bottom:4px"></p>
     <table class="breakdown" id="resultTable"></table>
+    <p class="unlock-line" id="resultUnlock" aria-live="polite"></p>
     <button class="big-btn" id="nextBtn">つぎへ</button>
   </section>
 
@@ -503,10 +586,13 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------- コース定義 ---------------- */
+  /* 仕掛けの配置（ステージごとに遊び方が変わるよう分散）：
+     S1 加速パネル初出 / S2 ワープ初出 / S3 おもい・かるい区画初出 /
+     S4 動く壁・回転盤初出 / S5 ぎゃくてん区画初出＋加速 / S6 全部入り */
   var COURSES = [
     {
       name:"はじめての坂道", par:35,
-      desc:"まずは基本。星はわざわざ遠回りした先にあるよ。欲張るか、安全に行くか。",
+      desc:"まずは基本。黄色い加速パネルを踏むと矢印の向きに一気に加速して、加速中は穴の上も飛び越えられるよ。星は遠回りの先にある。",
       start:{x:110,y:855}, goal:{x:610,y:105},
       walls:[
         {x:-10,y:700,w:510,h:28},{x:220,y:520,w:510,h:28},
@@ -516,29 +602,38 @@
       stars:[{x:612,y:795},{x:105,y:612},{x:105,y:258}],
       checkpoints:[{x:612,y:612},{x:108,y:432},{x:612,y:262}],
       pegs:[{x:360,y:798,r:24},{x:360,y:432,r:24}],
-      ice:[], bumper:null, wind:false
+      ice:[], bumper:null, wind:false,
+      // 下の通路で右へ加速→星へ。上の通路では穴を飛び越えてゴールへ
+      boosts:[{x:190,y:824,w:120,h:64,dir:"right"},
+              {x:150,y:64,w:110,h:62,dir:"right"}],
+      warps:[], movers:[], rotors:[], gravZones:[]
     },
     {
       name:"ぐるぐる渦巻き", par:45,
-      desc:"真ん中の通路では、しましまバンパーが行ったり来たり。タイミングを見てすり抜けよう。",
-      start:{x:612,y:855}, goal:{x:612,y:105},
+      desc:"ぐるっと回って、ゴールは左端。右下の渦巻きワープに入ると上の通路の出口へ一気に移動できるけど、星やチェックポイントを飛ばしちゃう。真ん中ではバンパーが往復するよ。",
+      start:{x:612,y:855}, goal:{x:108,y:105},
       walls:[
         {x:140,y:760,w:590,h:28},{x:-10,y:580,w:590,h:28},
         {x:140,y:400,w:590,h:28},{x:-10,y:220,w:590,h:28},
         // 真ん中の四角は上の壁寄せ。下側に80pxの通路を確保（ボール直径52）
         {x:330,y:618,w:62,h:62}
       ],
-      holes:[{x:360,y:855,r:38},{x:448,y:672,r:38},{x:238,y:492,r:38},{x:448,y:312,r:38},{x:300,y:112,r:36}],
+      holes:[{x:360,y:855,r:38},{x:448,y:672,r:38},{x:238,y:492,r:38},{x:448,y:312,r:38},{x:480,y:112,r:38}],
       stars:[{x:105,y:672},{x:612,y:492},{x:105,y:312}],
       checkpoints:[{x:108,y:672},{x:612,y:492},{x:108,y:312}],
-      pegs:[{x:360,y:160,r:24}],
+      pegs:[{x:300,y:168,r:24}],
       ice:[],
       bumper:{x:360,y:492,axis:"x",amp:175,speed:1.15,phase:0,r:34},
-      wind:false
+      wind:false,
+      boosts:[],
+      // 入口は2段目通路の右端（通常ルートは上へ）。出口は4段目通路の右端で、
+      // そこから上へ抜けてゴールへ。使うとバンパー通路と星2つを飛ばす近道
+      warps:[{from:{x:648,y:700}, to:{x:648,y:340}}],
+      movers:[], rotors:[], gravZones:[]
     },
     {
-      name:"氷と風の山", par:55,
-      desc:"水色の氷の上は止まれない。ときどき横風も吹く。星は3つとも危険地帯の向こう側。",
+      name:"氷と風の山", par:58,
+      desc:"水色の氷の上は止まれない。オレンジの「おもい区画」では傾けが約2倍強く効き、青い「かるい区画」では弱くなる。ときどき横風も吹くよ。",
       start:{x:110,y:882}, goal:{x:612,y:88},
       walls:[
         {x:-10,y:800,w:470,h:28},{x:260,y:640,w:470,h:28},
@@ -557,18 +652,287 @@
       ice:[
         {x:170,y:656,w:380,h:128},{x:170,y:336,w:380,h:128},{x:170,y:24,w:330,h:128}
       ],
-      bumper:{x:360,y:562,axis:"x",amp:165,speed:1.35,phase:1.6,r:32},
-      wind:true
+      // バンパーは上の壁寄せ。下側に73pxの通路を確保（ボール直径52。
+      // 以前は下のすき間46pxで、ボールが物理的に通れなかった）
+      bumper:{x:360,y:540,axis:"x",amp:165,speed:1.35,phase:1.6,r:27},
+      wind:true,
+      boosts:[], warps:[], movers:[], rotors:[],
+      // おもい＝氷の通路（加速もブレーキも鋭い）。かるい＝バンパー通路
+      // （弱い傾けでバンパーをかわす）。どちらもチェックポイントは区画の外
+      gravZones:[
+        {x:150,y:646,w:420,h:148,type:"heavy"},
+        {x:150,y:508,w:420,h:132,type:"light"}
+      ]
+    },
+    {
+      name:"たてよこ回廊", par:60,
+      desc:"縦の回廊を上って下って、また上る。左の通路では壁が左右に動いて通路を開け閉めし、右の通路では回転盤が回っている。開いた側・開いた瞬間を狙おう。",
+      start:{x:110,y:855}, goal:{x:612,y:105},
+      walls:[
+        // 縦壁Aは上側に190px、縦壁Bは下側に180pxの開口（ボール直径52）
+        {x:226,y:190,w:28,h:780},{x:466,y:-10,w:28,h:790}
+      ],
+      holes:[{x:95,y:500,r:36},{x:360,y:600,r:38},{x:612,y:650,r:36}],
+      stars:[{x:110,y:105},{x:435,y:540},{x:612,y:860}],
+      checkpoints:[{x:360,y:115},{x:360,y:860},{x:612,y:770}],
+      pegs:[{x:150,y:690,r:22},{x:315,y:760,r:22},{x:575,y:500,r:22}],
+      ice:[],
+      // 縦に動くバンパー。左右どちらにも100px以上のすき間がある
+      bumper:{x:360,y:330,axis:"y",amp:105,speed:1.2,phase:0.6,r:30},
+      wind:false,
+      boosts:[], warps:[],
+      // 左の縦通路を左右にスライドする壁。どちら側にも90px以上の通路が残る
+      movers:[{x:76,y:335,w:110,h:30,axis:"x",amp:50,speed:1.5,phase:0}],
+      // 右の縦通路の回転盤。棒が横向きのときは両脇25pxで通れず、
+      // 縦向きのときに87pxの通路が開く（タイミング勝負）
+      rotors:[{x:594,y:360,len:150,thick:26,speed:1.35,phase:0.6}],
+      gravZones:[]
+    },
+    {
+      name:"つるつる星空橋", par:62,
+      desc:"氷の橋と横風に加えて、紫の「ぎゃくてん区画」では傾けた向きと逆に、ゆっくり転がる。区画の前後は普通に転がるから、休んでから入ろう。加速パネルで穴を飛び越える爽快感も味わって。",
+      start:{x:612,y:882}, goal:{x:108,y:88},
+      walls:[
+        {x:260,y:800,w:470,h:28},{x:-10,y:640,w:470,h:28},
+        {x:260,y:480,w:470,h:28},{x:-10,y:320,w:470,h:28},
+        {x:260,y:170,w:470,h:28},
+        // フィンの反対側に66px以上の通路を確保（ボール直径52）
+        {x:346,y:744,w:28,h:56},{x:346,y:508,w:28,h:56},{x:346,y:198,w:28,h:48}
+      ],
+      holes:[
+        {x:360,y:882,r:36},{x:200,y:734,r:36},{x:540,y:574,r:36},
+        {x:200,y:414,r:36},{x:540,y:254,r:36},{x:300,y:88,r:34}
+      ],
+      stars:[{x:105,y:882},{x:360,y:600},{x:105,y:254}],
+      checkpoints:[{x:612,y:734},{x:108,y:574},{x:612,y:414},{x:108,y:254}],
+      // ペグは壁の角から離す（近いと角とペグの間で通路が数pxまで狭まる）
+      pegs:[{x:540,y:734,r:22},{x:180,y:574,r:22},{x:540,y:414,r:22}],
+      ice:[
+        {x:170,y:836,w:380,h:104},{x:170,y:516,w:380,h:116},{x:170,y:206,w:380,h:106}
+      ],
+      bumper:null, wind:true,
+      // スタート直後、左へ加速して穴を飛び越え、星へ一直線
+      boosts:[{x:430,y:850,w:110,h:64,dir:"left"}],
+      warps:[], movers:[], rotors:[],
+      // ぎゃくてんは氷のない通路で初出。区画は通路の真ん中だけに絞り、
+      // 前後（入口側の穴まわり・出口側のペグまわり）は普通に転がる休める場所
+      gravZones:[{x:220,y:356,w:280,h:116,type:"reverse"}]
+    },
+    {
+      name:"星かけらの神殿", par:72,
+      desc:"最後の神殿。ワープ、加速パネル、動く壁、回転盤、ぎゃくてん区画、全部入り。ゴールは真ん中の一番上。星の1つはゴールの向こう側だよ。",
+      start:{x:110,y:882}, goal:{x:360,y:110},
+      walls:[
+        {x:-10,y:740,w:500,h:28},{x:230,y:580,w:500,h:28},
+        {x:-10,y:420,w:500,h:28},{x:230,y:260,w:500,h:28},
+        // 右上のブロック。下側に96px、上側に120pxの通路を確保
+        {x:560,y:120,w:68,h:44}
+      ],
+      holes:[
+        {x:250,y:882,r:36},{x:360,y:674,r:38},{x:360,y:514,r:38},
+        {x:360,y:354,r:38},{x:200,y:110,r:36},{x:520,y:200,r:34}
+      ],
+      stars:[{x:612,y:882},{x:612,y:514},{x:612,y:105}],
+      checkpoints:[{x:612,y:674},{x:108,y:514},{x:612,y:354},{x:108,y:150}],
+      // 3つ目のペグは下寄せ。真ん中にあると動く壁と重なって通路が封鎖される
+      pegs:[{x:170,y:680,r:22},{x:550,y:520,r:22},{x:170,y:392,r:22}],
+      ice:[
+        {x:170,y:456,w:380,h:116},{x:230,y:24,w:260,h:120}
+      ],
+      // 下段の広い通路を横に往復。上下どちらにもすき間がある
+      bumper:{x:430,y:835,axis:"x",amp:150,speed:1.5,phase:1.2,r:30},
+      wind:true,
+      // 氷の通路で右へ加速し、穴を飛び越えて星へ
+      boosts:[{x:180,y:482,w:110,h:64,dir:"right"}],
+      // 下段右端の入口→4段目右端の出口（チェックポイントのすぐそば）。
+      // 使うとぎゃくてん通路と加速通路を飛ばす近道になる
+      warps:[{from:{x:648,y:882}, to:{x:648,y:354}}],
+      // ゴール手前の開口をスライドして開け閉めする壁。
+      // どちら側にも70px以上の開口が残る
+      movers:[{x:70,y:260,w:150,h:28,axis:"x",amp:60,speed:1.25,phase:0.4}],
+      // ゴールの左手前で回る回転盤。縦向きの瞬間に横を抜けよう
+      rotors:[{x:255,y:200,len:96,thick:24,speed:1.5,phase:0}],
+      // ぎゃくてん区画は真ん中だけ。前後のチェックポイント／ペグまわりは休める場所
+      gravZones:[{x:220,y:616,w:280,h:116,type:"reverse"}]
     }
   ];
 
+  /* ---------- 仕掛け（ワープ／加速／動く壁／回転盤／重力区画） ---------- */
+  var GIMMICK_INFO = {
+    boost:{label:"加速パネル",
+      intro:"<b>加速パネル</b>：黄色いパネルを踏むと矢印の向きに一気に加速。加速中は穴の上も飛び越えられるよ。"},
+    warp:{label:"ワープ",
+      intro:"<b>ワープ</b>：渦巻きの入口に入ると、緑の出口へ瞬間移動。近道になるけど、星やチェックポイントを飛ばすこともあるよ。"},
+    heavy:{label:"おもい区画",
+      intro:"<b>おもい区画</b>：オレンジの区画では傾けが約2倍強く効く。加速もブレーキも鋭くなるよ。"},
+    light:{label:"かるい区画",
+      intro:"<b>かるい区画</b>：青い区画では傾けが弱く効く。早めに傾けて、勢いをためよう。"},
+    mover:{label:"動く壁",
+      intro:"<b>動く壁</b>：壁が左右に動いて通路を開け閉めする。開いた側を通ろう。"},
+    rotor:{label:"回転盤",
+      intro:"<b>回転盤</b>：棒がぐるぐる回っている。棒が縦になった瞬間に、横をすり抜けよう。"},
+    reverse:{label:"ぎゃくてん区画",
+      intro:"<b>ぎゃくてん区画</b>：紫の区画では、傾けた向きと逆に、弱めにボールが転がる。区画の前後は普通に転がるから、ひと息ついてから入ろう。"}
+  };
+  function courseGimmicks(c){
+    var keys = [];
+    if(c.boosts && c.boosts.length) keys.push("boost");
+    if(c.warps && c.warps.length) keys.push("warp");
+    if(c.movers && c.movers.length) keys.push("mover");
+    if(c.rotors && c.rotors.length) keys.push("rotor");
+    (c.gravZones || []).forEach(function(z){
+      if(keys.indexOf(z.type) < 0) keys.push(z.type);
+    });
+    return keys;
+  }
+  /* 各仕掛けが初めて登場するステージ番号（初出説明を出すため） */
+  var GIMMICK_FIRST = {};
+  COURSES.forEach(function(c, i){
+    courseGimmicks(c).forEach(function(k){
+      if(GIMMICK_FIRST[k] === undefined) GIMMICK_FIRST[k] = i;
+    });
+  });
+  var GRAV_FACTOR = {heavy:1.9, light:0.45, reverse:-0.6}; // ぎゃくてんは完全な逆転ではなく弱めの逆向き
+  var GRAV_TOAST = {
+    heavy:"おもい区画：傾けが強く効く！",
+    light:"かるい区画：傾けが弱い…",
+    reverse:"ぎゃくてん区画：逆向きにゆっくり！"
+  };
+  var gimmickToastTimer = 0;
+  function showGimmickToast(text){
+    var banner = $("gimmickBanner");
+    banner.textContent = text;
+    banner.classList.add("show");
+    clearTimeout(gimmickToastTimer);
+    gimmickToastTimer = setTimeout(function(){
+      banner.classList.remove("show");
+    }, 1500);
+  }
+
+  /* ---------- 着せ替え（ねこボール） ---------- */
+  var SKINS = [
+    {id:"tabby", name:"茶トラ", desc:"いつもの茶トラ。額と頬の縞が自慢。",
+     unlock:"最初から", body:"#ffb066", ear:"#ff8a3d", light:"#fff3df", dark:"#9c4a12",
+     cream:"#fff6e8", pattern:"stripe", accessory:"bell", glow:"rgba(255,160,80,"},
+    {id:"mint", name:"ソーダミント", desc:"シュワッと爽やかな水玉ミント。大きなリボン付き。",
+     unlock:"ステージ1クリア", body:"#8fe3d4", ear:"#2fbfae", light:"#eafffb", dark:"#0f766e",
+     cream:"#f2fffb", pattern:"dots", accessory:"ribbon", glow:"rgba(80,220,200,"},
+    {id:"sakura", name:"さくら", desc:"桜の花びら模様。星を3つ集めたごほうび。",
+     unlock:"星3つでクリア", body:"#ffc2d4", ear:"#ff7ba9", light:"#fff0f5", dark:"#b23a68",
+     cream:"#fff7fa", pattern:"sakura", accessory:"ribbon", glow:"rgba(255,140,180,"},
+    {id:"night", name:"よぞら", desc:"星空をまとった紺色ボール。星の髪飾りが光る。",
+     unlock:"ステージ2クリア", body:"#7d8fe8", ear:"#4a55c4", light:"#e6eaff", dark:"#232a6e",
+     cream:"#eef1ff", pattern:"stars", accessory:"starpin", glow:"rgba(140,160,255,"},
+    {id:"gold", name:"きんぴか", desc:"全部クリアした証の黄金ボール。王冠をかぶって登場。",
+     unlock:"ステージ6クリア", body:"#ffd166", ear:"#f0a81c", light:"#fff6d8", dark:"#9a6a08",
+     cream:"#fffbe8", pattern:"stripe", accessory:"crown", glow:"rgba(255,205,80,"}
+  ];
+  function skinById(id){
+    for(var i = 0; i < SKINS.length; i++) if(SKINS[i].id === id) return SKINS[i];
+    return SKINS[0];
+  }
   var PLAYER_STYLE = [
-    {body:"#ffb066", ear:"#ff8a3d", light:"#fff3df", dark:"#9c4a12", cream:"#fff6e8", kind:"cat"},
-    {body:"#ffb3cd", ear:"#ff5d8f", light:"#fff0f5", dark:"#a12c56", cream:"#fff7fa", kind:"rabbit"}
+    {body:"#ffb066", ear:"#ff8a3d", light:"#fff3df", dark:"#9c4a12", cream:"#fff6e8", kind:"cat",
+     pattern:"stripe", accessory:"bell", glow:"rgba(255,160,80,"},
+    {body:"#ffb3cd", ear:"#ff5d8f", light:"#fff0f5", dark:"#a12c56", cream:"#fff7fa", kind:"rabbit",
+     pattern:"none", accessory:"none", glow:"rgba(255,140,180,"}
   ];
 
+  /* ---------- ストーリー ---------- */
+  var STORY = [
+    {chapter:"第1章", title:"星のかけらを探して",
+     text:"ねこボールは、夜空から落ちた星のかけらを探す旅に出た。黄色い加速パネルを踏めば一気に加速して、穴も飛び越えられる。まずは坂道の向こうのゴールへ。"},
+    {chapter:"第2章", title:"渦巻きの奥の左端へ",
+     text:"渦巻きコースのゴールは、ぐるっと回った先の左端。渦巻きワープを使えば近道できるけど、星やチェックポイントを飛ばしてしまう。使うかどうかは君次第。"},
+    {chapter:"第3章", title:"氷と風の山のてっぺん",
+     text:"氷と横風の山には、傾けが強く効く「おもい区画」と弱くなる「かるい区画」がある。区画の色を見て、傾け方を変えよう。"},
+    {chapter:"第4章", title:"たてよこ回廊の向こう",
+     text:"山の向こうにあったのは、縦に上って下る回廊。壁が左右に動き、回転盤がぐるぐる回っている。慌てず、開いた瞬間を狙って進もう。"},
+    {chapter:"第5章", title:"星空橋の横風",
+     text:"回廊を抜けると、星空にかかる氷の橋。紫の「ぎゃくてん区画」では傾けた向きと逆に転がる。橋の向こうに神殿が見えてきた。"},
+    {chapter:"第6章", title:"星のかけらの神殿",
+     text:"ついに神殿にたどり着いた。ワープも加速も動く壁も回転盤もぎゃくてん区画も全部入り。ここを越えれば星のかけらは全部そろう。最後のゴールは真ん中の一番上だよ。"}
+  ];
+
+  /* ---------- データ保存（localStorage） ----------
+     GitHub Pagesなど同じURL・同じブラウザなら、閉じても残る。
+     使えない環境（プライベートモード等）では、その場のメモリだけで動く。 */
+  var SAVE_KEY = "tilt-balance-save-v1";
+  var saveData = null;
+  function defaultSave(){
+    var n = COURSES.length;
+    return {v:1,
+      story:{unlocked:1,
+             cleared:Array(n).fill(false), best:Array(n).fill(0),
+             bestStars:Array(n).fill(0)},
+      skins:{unlocked:["tabby"], selected:"tabby"},
+      bestScores:Array(n).fill(0)};
+  }
+  function loadSave(){
+    var data = defaultSave();
+    try{
+      var raw = window.localStorage.getItem(SAVE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(parsed && parsed.story && parsed.skins){
+          // 旧版（全3ステージ）の保存データもそのまま引き継ぐ。
+          // 配列が短い分は初期値のまま残り、新ステージは未クリアになる。
+          data.story.unlocked = Math.max(1, Math.min(COURSES.length, parsed.story.unlocked || 1));
+          for(var i = 0; i < COURSES.length; i++){
+            data.story.cleared[i] = !!(parsed.story.cleared && parsed.story.cleared[i]);
+            data.story.best[i] = (parsed.story.best && parsed.story.best[i]) || 0;
+            data.story.bestStars[i] = (parsed.story.bestStars && parsed.story.bestStars[i]) || 0;
+            data.bestScores[i] = (parsed.bestScores && parsed.bestScores[i]) || 0;
+          }
+          // クリア済みステージの次は解放済みにする（旧版で最終ステージを
+          // クリアしていた人は、新ステージ4からそのまま遊べる）
+          for(var j = 0; j < COURSES.length; j++){
+            if(data.story.cleared[j]){
+              data.story.unlocked = Math.max(data.story.unlocked,
+                Math.min(COURSES.length, j + 2));
+            }
+          }
+          if(Array.isArray(parsed.skins.unlocked) && parsed.skins.unlocked.length){
+            data.skins.unlocked = parsed.skins.unlocked.filter(function(id){
+              return SKINS.some(function(sk){ return sk.id === id; });
+            });
+            if(data.skins.unlocked.indexOf("tabby") < 0) data.skins.unlocked.unshift("tabby");
+          }
+          if(data.skins.unlocked.indexOf(parsed.skins.selected) >= 0){
+            data.skins.selected = parsed.skins.selected;
+          }
+        }
+      }
+    }catch(e){ /* 保存が使えない環境では初期値で続行 */ }
+    return data;
+  }
+  function persistSave(){
+    try{ window.localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); }
+    catch(e){ /* 容量・権限で失敗してもゲームは止めない */ }
+  }
+  saveData = loadSave();
+  var storyStart = 0;   // ストーリーで選んだ開始ステージ（0始まり）
+  // 解放済みの中で一番進んだ未クリアステージを初期選択にする
+  (function(){
+    for(var i = 0; i < COURSES.length; i++){
+      if(i < saveData.story.unlocked && !saveData.story.cleared[i]){ storyStart = i; return; }
+    }
+    storyStart = Math.min(COURSES.length - 1, saveData.story.unlocked - 1);
+  })();
+  function applySkin(id){
+    var sk = skinById(id);
+    PLAYER_STYLE[0] = {body:sk.body, ear:sk.ear, light:sk.light, dark:sk.dark,
+      cream:sk.cream, kind:"cat", pattern:sk.pattern, accessory:sk.accessory, glow:sk.glow};
+    var stops = [["catStop0", sk.light], ["catStop1", sk.body],
+                 ["catStop2", sk.ear], ["catStop3", sk.dark]];
+    stops.forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if(el) el.setAttribute("stop-color", pair[1]);
+    });
+  }
+
   /* ---------------- 状態 ---------------- */
-  var mode = "versus";           // versus | solo
+  var mode = "versus";           // versus | solo | story
   var matchLength = "full";      // full | short
   var sensitivity = 1;
   var players = [];
@@ -588,6 +952,15 @@
 
   function currentCourse(){ return COURSES[courseList[roundIdx]]; }
   function currentPlayerIdx(){ return turnOrder[turnPos]; }
+  /* 全ステージから重複なしでランダムに count 個選ぶ（対戦・練習用） */
+  function drawCourses(count){
+    var pool = COURSES.map(function(_, i){ return i; });
+    for(var i = pool.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    return pool.slice(0, Math.min(count, pool.length));
+  }
 
   /* ---------------- 入力（傾き／ドラッグ／キー） ---------------- */
   var sensor = {seen:false, beta:0, gamma:0, neutralBeta:null, neutralGamma:null,
@@ -885,6 +1258,20 @@
       tone(880, 0.09, "triangle", 0.06, 0.01);
     },
     checkpoint:function(){ tone(784, .12, "triangle", .1); tone(1046, .16, "triangle", .1, .09); },
+    warp:function(){
+      tone(320, .34, "sine", .13, 0, 1480);
+      tone(1480, .3, "sine", .09, .16, 420);
+      noiseBurst(0.3, 2400, 0.05, "highpass");
+    },
+    boost:function(){
+      noiseBurst(0.32, 900, 0.13, "bandpass");
+      tone(440, .3, "triangle", .1, 0, 1180);
+    },
+    zone:function(type){
+      if(type === "reverse"){ tone(880, .16, "triangle", .11); tone(440, .24, "triangle", .11, .13); }
+      else if(type === "heavy"){ tone(196, .26, "sine", .15, 0, 130); }
+      else { tone(1046, .2, "sine", .09, 0, 1568); }
+    },
     goal:function(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.32,"triangle",.14,i*.11); }); },
     win:function(){ [523,659,784,1046,784,1046,1318].forEach(function(f,i){ tone(f,.36,"triangle",.14,i*.13); }); }
   };
@@ -1062,7 +1449,7 @@
   }
 
   function updateHUD(){
-    var solo = (mode === "solo");
+    var solo = (mode !== "versus");
     $("hudTop").classList.toggle("solo", solo);
     $("chip2").style.display = solo ? "none" : "";
     if(players[0]){
@@ -1073,7 +1460,11 @@
       $("hudName2").textContent = players[1].name;
       $("hudScore2").textContent = players[1].total;
     }
-    $("hudCourse").textContent = "コース " + (roundIdx + 1) + " / " + courseList.length;
+    $("hudCourse").textContent = (mode === "story")
+      ? "ステージ " + (courseList[roundIdx] + 1) + " / " + COURSES.length
+      : (state === "setup" && mode === "versus")
+      ? "全" + COURSES.length + "種から抽選"
+      : "コース " + (roundIdx + 1) + " / " + courseList.length;
     var activeIdx = (state === "playing" || state === "countdown" || state === "paused" || state === "turnIntro")
       ? currentPlayerIdx() : -1;
     $("chip1").classList.toggle("active", activeIdx === 0);
@@ -1111,20 +1502,31 @@
       player:pIdx, elapsed:0, stars:0, falls:0,
       starsTaken:c.stars.map(function(){ return false; }),
       checkpointIdx:-1, respawn:{x:c.start.x, y:c.start.y},
-      falling:0, fallHole:null, invuln:0, startStamp:0, pauseStamp:0
+      falling:0, fallHole:null, invuln:0, startStamp:0, pauseStamp:0,
+      warpCd:0, boostT:0, boostPad:-1, gravType:null, gravFactor:1
     };
     sensor.calibratedThisTurn = false;
     sensor.pendingCalibrate = false;
     resetBallToStart();
-    $("turnCourseLabel").textContent =
-      "コース " + (roundIdx + 1) + " / " + courseList.length +
-      (mode === "versus" ? (turnPos === 0 ? "（先攻）" : "（後攻）") : "");
-    $("turnTitle").textContent = c.name;
-    $("turnDesc").textContent = c.desc;
+    var ci = courseList[roundIdx];
+    if(mode === "story"){
+      $("turnCourseLabel").textContent = STORY[ci].chapter + "「" + STORY[ci].title + "」";
+      $("turnTitle").textContent = c.name;
+      $("turnDesc").textContent = STORY[ci].text;
+    } else {
+      $("turnCourseLabel").textContent =
+        (mode === "versus" ? "ランダム抽選 ・ " : "") +
+        "コース " + (roundIdx + 1) + " / " + courseList.length +
+        (mode === "versus" ? (turnPos === 0 ? "（先攻）" : "（後攻）") : "");
+      $("turnTitle").textContent = "ステージ" + (ci + 1) + "「" + c.name + "」";
+      $("turnDesc").textContent = c.desc;
+    }
     $("turnName").textContent = players[pIdx].name;
     $("turnAvatar").innerHTML = avatarSvg(pIdx, 56);
     $("turnPass").textContent = (mode === "versus" && turnPos === 1)
       ? "スマホを渡してね。相手の記録を超えられるかな？"
+      : (mode === "story" && saveData.story.best[ci] > 0)
+      ? "ベストスコアは " + saveData.story.best[ci] + " 点。更新できるかな？"
       : "スマホを持って、持ちやすい角度で構えてね。";
     var meta = "";
     meta += '<span class="meta-pill">目安タイム <b>' + c.par + '秒</b></span>';
@@ -1132,7 +1534,23 @@
     meta += '<span class="meta-pill">穴 <b>' + c.holes.length + '個</b>（落下−150）</span>';
     if(c.wind) meta += '<span class="meta-pill">横風あり</span>';
     if(c.bumper) meta += '<span class="meta-pill">動くバンパーあり</span>';
+    courseGimmicks(c).forEach(function(k){
+      meta += '<span class="meta-pill">' + GIMMICK_INFO[k].label + 'あり</span>';
+    });
     $("turnMeta").innerHTML = meta;
+    // 初めて登場する仕掛けは、このステージの開始画面で短く説明する
+    var intros = courseGimmicks(c).filter(function(k){
+      return GIMMICK_FIRST[k] === ci;
+    });
+    var introBox = $("turnGimmick");
+    if(intros.length){
+      introBox.innerHTML = '<p class="gimmick-head">あたらしい仕掛け</p>' +
+        intros.map(function(k){ return GIMMICK_INFO[k].intro; }).join("<br />");
+      introBox.hidden = false;
+    } else {
+      introBox.innerHTML = "";
+      introBox.hidden = true;
+    }
     updateCalibStatus();
     showCard("turn");
     updateHUD();
@@ -1227,6 +1645,40 @@
     });
   }
 
+  /* クリア・ベスト・着せ替え解放を保存して、解放メッセージを返す */
+  function recordResult(ci, score, retired){
+    var msgs = [];
+    if(score > saveData.bestScores[ci]){
+      saveData.bestScores[ci] = score;
+      if(!retired) msgs.push("ベストスコア更新！");
+    }
+    if(retired){ persistSave(); return msgs; }
+    if(mode === "story"){
+      var wasCleared = saveData.story.cleared[ci];
+      saveData.story.cleared[ci] = true;
+      if(score > saveData.story.best[ci]) saveData.story.best[ci] = score;
+      if(run.stars > saveData.story.bestStars[ci]) saveData.story.bestStars[ci] = run.stars;
+      if(ci + 2 > saveData.story.unlocked && ci < COURSES.length - 1){
+        saveData.story.unlocked = ci + 2;
+        msgs.push("ステージ" + (ci + 2) + "が解放された！");
+      } else if(!wasCleared && ci === COURSES.length - 1){
+        msgs.push("全ステージクリア！");
+      }
+    }
+    var unlockSkin = function(id){
+      if(saveData.skins.unlocked.indexOf(id) < 0){
+        saveData.skins.unlocked.push(id);
+        msgs.push("着せ替え「" + skinById(id).name + "」が解放された！設定画面で選べるよ。");
+      }
+    };
+    if(mode === "story" && ci === 0) unlockSkin("mint");
+    if(mode === "story" && ci === 1) unlockSkin("night");
+    if(mode === "story" && ci === COURSES.length - 1) unlockSkin("gold");
+    if(run.stars >= 3) unlockSkin("sakura");
+    persistSave();
+    return msgs;
+  }
+
   function finishRun(retired){
     state = "result";
     var c = currentCourse();
@@ -1237,6 +1689,7 @@
       score:bd.total, time:run.elapsed, stars:run.stars, falls:run.falls, retired:retired
     };
     if(!retired){ sfx.goal(); buzz([60,40,60]); }
+    var unlockMsgs = recordResult(courseList[roundIdx], bd.total, retired);
     $("resultTitle").textContent = retired ? "リタイア…" : "ゴール！";
     $("resultSub").textContent = players[pIdx].name + " ・ " + c.name +
       (retired ? "" : " ・ タイム " + fmtTime(run.elapsed));
@@ -1252,7 +1705,11 @@
     }
     rows += '<tr class="total"><td>このコースの得点</td><td>' + bd.total + ' 点</td></tr>';
     rows += row("合計スコア", players[pIdx].total + " 点");
+    if(saveData.bestScores[courseList[roundIdx]] > 0){
+      rows += row("このコースのベスト", saveData.bestScores[courseList[roundIdx]] + " 点");
+    }
     $("resultTable").innerHTML = rows;
+    $("resultUnlock").textContent = unlockMsgs.join(" ");
 
     var isLastTurnOfRound = (turnPos === turnOrder.length - 1);
     var isLastRound = (roundIdx === courseList.length - 1);
@@ -1260,7 +1717,7 @@
     if(!isLastTurnOfRound){
       nextLabel = players[turnOrder[turnPos + 1]].name + "の番へ";
     } else if(!isLastRound){
-      nextLabel = "つぎのコースへ";
+      nextLabel = mode === "story" ? "つぎのステージへ" : "つぎのコースへ";
     } else {
       nextLabel = mode === "versus" ? "結果発表！" : "結果を見る";
     }
@@ -1294,10 +1751,23 @@
     state = "final";
     run = null;
     var title, sub;
-    if(mode === "solo"){
+    if(mode === "story"){
+      var clearedAll = saveData.story.cleared.every(Boolean);
+      $("finalKicker").textContent = clearedAll ? "ストーリークリア！" : "ストーリー結果";
+      title = clearedAll ? "星のかけらが全部そろった！" : players[0].name + "、おつかれさま！";
+      sub = (clearedAll
+        ? "ねこボールは星空にかけらを返して、うさぎボールと一緒に夜空を見上げた。合計 "
+        : "合計 ") + players[0].total + " 点。" +
+        (clearedAll ? "着せ替え「きんぴか」も解放済みだよ。"
+                    : "クリアしたステージの次が解放されるよ。");
+      sfx.win(); buzz([80,50,80,50,160]);
+      if(!reducedMotion) spawnConfetti();
+      $("rematchBtn").textContent = "もう一度あそぶ";
+    } else if(mode === "solo"){
       title = players[0].name + "、おつかれさま！";
       sub = "合計 " + players[0].total + " 点。星を全部集めて、落下ゼロを目指そう。";
       $("finalKicker").textContent = "練習結果";
+      $("rematchBtn").textContent = "もう一度あそぶ";
     } else {
       var a = players[0], b = players[1];
       $("finalKicker").textContent = "結果発表";
@@ -1313,6 +1783,7 @@
       }
       sfx.win(); buzz([80,50,80,50,160]);
       if(!reducedMotion) spawnConfetti();
+      $("rematchBtn").textContent = "もう一度対戦";
     }
     $("finalTitle").textContent = title;
     $("finalSub").textContent = sub;
@@ -1364,7 +1835,16 @@
     var n2 = $("name2").value.trim() || "プレイヤー2";
     players = [{name:n1, total:0, results:[]}];
     if(mode === "versus") players.push({name:n2, total:0, results:[]});
-    courseList = (matchLength === "short") ? [0] : [0,1,2];
+    if(mode === "story"){
+      courseList = [];
+      for(var ci = storyStart; ci < COURSES.length; ci++) courseList.push(ci);
+    } else if(mode === "versus"){
+      // 2人対戦は全ステージからランダムで3ステージ（重複なし）。
+      // もう一度対戦するたびに引き直す。
+      courseList = drawCourses(3);
+    } else {
+      courseList = drawCourses(matchLength === "short" ? 1 : 3);
+    }
     roundIdx = 0; turnPos = 0;
     turnOrder = (mode === "versus") ? [0,1] : [0];
     confetti = [];
@@ -1376,7 +1856,11 @@
     run = null;
     sensor.pendingCalibrate = false;
     roundIdx = 0;
-    courseList = (matchLength === "short") ? [0] : [0,1,2];
+    // 設定画面の背景プレビュー。対戦・練習は直前の抽選結果をそのまま見せる
+    // （次の対戦では開始時に引き直す）。
+    if(mode === "story") courseList = [storyStart];
+    refreshStoryUI();
+    refreshSkinUI();
     resetBallToStart();
     showCard("setup");
     updateHUD();
@@ -1450,27 +1934,109 @@
     ball.vy = ny * vn2 + ty * vt;
     registerImpact(nx, ny, impact, kind || "wall");
   }
-  function collideRect(r){
+  /* 矩形との衝突。rvx/rvy は矩形自身の速度（動く壁用。静止壁は0）で、
+     相対速度で跳ね返るため、動く壁に押されればその分だけ弾かれる */
+  function collideRect(r, rvx, rvy){
+    rvx = rvx || 0; rvy = rvy || 0;
     var cx = clamp(ball.x, r.x, r.x + r.w);
     var cy = clamp(ball.y, r.y, r.y + r.h);
     var dx = ball.x - cx, dy = ball.y - cy;
     var d2 = dx * dx + dy * dy;
     if(d2 >= BALL_R * BALL_R) return;
+    var nx, ny;
     if(d2 < 0.0001){
       var left = ball.x - r.x, right = r.x + r.w - ball.x;
       var top = ball.y - r.y, bottom = r.y + r.h - ball.y;
       var m = Math.min(left, right, top, bottom);
-      if(m === left){ ball.x = r.x - BALL_R; collidePlane(-1, 0, 0.52, 0.93); }
-      else if(m === right){ ball.x = r.x + r.w + BALL_R; collidePlane(1, 0, 0.52, 0.93); }
-      else if(m === top){ ball.y = r.y - BALL_R; collidePlane(0, -1, 0.52, 0.93); }
-      else { ball.y = r.y + r.h + BALL_R; collidePlane(0, 1, 0.52, 0.93); }
+      if(m === left){ ball.x = r.x - BALL_R; nx = -1; ny = 0; }
+      else if(m === right){ ball.x = r.x + r.w + BALL_R; nx = 1; ny = 0; }
+      else if(m === top){ ball.y = r.y - BALL_R; nx = 0; ny = -1; }
+      else { ball.y = r.y + r.h + BALL_R; nx = 0; ny = 1; }
+    } else {
+      var d = Math.sqrt(d2);
+      nx = dx / d; ny = dy / d;
+      ball.x = cx + nx * BALL_R;
+      ball.y = cy + ny * BALL_R;
+    }
+    var relVx = ball.vx - rvx, relVy = ball.vy - rvy;
+    var vn = relVx * nx + relVy * ny;
+    if(vn >= 0){
+      // 壁が迫ってきて押し出されただけのときは、壁の速度ぶんだけ乗せる
+      if(rvx || rvy){
+        var push = rvx * nx + rvy * ny;
+        if(push > 0){ ball.vx += nx * push; ball.vy += ny * push; }
+      }
       return;
     }
-    var d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
-    ball.x = cx + nx * BALL_R;
-    ball.y = cy + ny * BALL_R;
-    collidePlane(nx, ny, 0.52, 0.93);
+    var impact = -vn;
+    var tx = -ny, ty = nx;
+    var tangK = 1 - (1 - 0.93) * clamp(impact / 260, 0, 1);
+    var vt = (relVx * tx + relVy * ty) * tangK;
+    var vn2 = impact * 0.52;
+    if(vn2 < 30) vn2 = 0;
+    ball.vx = rvx + nx * vn2 + tx * vt;
+    ball.vy = rvy + ny * vn2 + ty * vt;
+    registerImpact(nx, ny, impact, "wall");
   }
+  /* 回転盤（中心の周りを回る棒）との衝突。接触点の速度は ω×r */
+  function collideRotor(rotor, elapsed){
+    var ang = rotor.phase + rotor.speed * elapsed;
+    var hx = Math.cos(ang) * rotor.len / 2, hy = Math.sin(ang) * rotor.len / 2;
+    var ax = rotor.x - hx, ay = rotor.y - hy;
+    var abx = hx * 2, aby = hy * 2;
+    var t = clamp(((ball.x - ax) * abx + (ball.y - ay) * aby) /
+                  (abx * abx + aby * aby), 0, 1);
+    var cx = ax + abx * t, cy = ay + aby * t;
+    var dx = ball.x - cx, dy = ball.y - cy;
+    var minD = BALL_R + rotor.thick / 2;
+    var d = Math.hypot(dx, dy);
+    if(d >= minD) return;
+    var nx, ny;
+    if(d < 0.0001){ nx = -Math.sin(ang); ny = Math.cos(ang); }
+    else { nx = dx / d; ny = dy / d; }
+    ball.x = cx + nx * minD;
+    ball.y = cy + ny * minD;
+    // 接触点の速度（回転による接線速度）
+    var cvx = -rotor.speed * (cy - rotor.y);
+    var cvy = rotor.speed * (cx - rotor.x);
+    var relVx = ball.vx - cvx, relVy = ball.vy - cvy;
+    var vn = relVx * nx + relVy * ny;
+    if(vn >= 0){
+      var push = cvx * nx + cvy * ny;
+      if(push > 0){ ball.vx += nx * push; ball.vy += ny * push; }
+      return;
+    }
+    var impact = -vn;
+    var tx = -ny, ty = nx;
+    var tangK = 1 - (1 - 0.95) * clamp(impact / 260, 0, 1);
+    var vt = (relVx * tx + relVy * ty) * tangK;
+    var vn2 = impact * 0.62;
+    if(vn2 < 30) vn2 = 0;
+    ball.vx = cvx + nx * vn2 + tx * vt;
+    ball.vy = cvy + ny * vn2 + ty * vt;
+    registerImpact(nx, ny, impact, "wall");
+  }
+  /* 動く壁の現在位置と速度（正弦運動） */
+  function moverPos(m, elapsed){
+    var ang = elapsed * m.speed + m.phase;
+    var offset = Math.sin(ang) * m.amp;
+    var vel = Math.cos(ang) * m.amp * m.speed;
+    if(m.axis === "y"){
+      return {x:m.x, y:m.y + offset, w:m.w, h:m.h, vx:0, vy:vel};
+    }
+    return {x:m.x + offset, y:m.y, w:m.w, h:m.h, vx:vel, vy:0};
+  }
+  /* ボールの中心が重力区画の中にあるか */
+  function gravZoneAt(c){
+    var zones = c.gravZones || [];
+    for(var i = 0; i < zones.length; i++){
+      var z = zones[i];
+      if(ball.x >= z.x && ball.x <= z.x + z.w &&
+         ball.y >= z.y && ball.y <= z.y + z.h) return z;
+    }
+    return null;
+  }
+  var BOOST_DIR = {right:[1,0], left:[-1,0], up:[0,-1], down:[0,1]};
   function collideCircle(cx, cy, cr, cvx, cvy, restitution, tangFriction, kind){
     var dx = ball.x - cx, dy = ball.y - cy;
     var minD = BALL_R + cr;
@@ -1550,19 +2116,74 @@
         ball.vx = 0; ball.vy = 0; ball.scale = 1; ball.spin = 0;
         ball.q = {w:1,x:0,y:0,z:0}; ball.dip = 0; ball.squash = 0;
         run.invuln = 1.0;
+        run.boostT = 0; run.boostPad = -1;
+        run.gravType = null; run.gravFactor = 1;
         trail = [];
       }
       updateWindBanner(c);
       return;
     }
     if(run.invuln > 0) run.invuln -= dt;
+    if(run.warpCd > 0) run.warpCd -= dt;
+    if(run.boostT > 0) run.boostT -= dt;
 
     var inp = computeInput();
     var ice = onIce(c);
     // 傾けた盤面の重力成分。氷でも重力は同じで、違うのは摩擦だけ。
-    var accel = 1320;
+    // 重力区画では効きが変わる（おもい1.9倍／かるい0.45倍／ぎゃくてん弱めに逆向き）
+    var zone = gravZoneAt(c);
+    var zoneType = zone ? zone.type : null;
+    if(zoneType !== run.gravType){
+      run.gravType = zoneType;
+      if(zoneType){
+        showGimmickToast(GRAV_TOAST[zoneType]);
+        sfx.zone(zoneType);
+        spawnRing(ball.x, ball.y,
+          zoneType === "reverse" ? "rgba(180,130,255," :
+          zoneType === "heavy" ? "rgba(255,150,70," : "rgba(110,220,240,", 70);
+      }
+    }
+    var targetFactor = zoneType ? GRAV_FACTOR[zoneType] : 1;
+    if(zoneType === "reverse" || run.gravFactor < 1){
+      // ぎゃくてん区画の出入りはなだらかに切り替える。
+      // 入った瞬間にいきなり逆向きにはならず、構える余裕がある
+      run.gravFactor += (targetFactor - run.gravFactor) * Math.min(1, dt * 3.2);
+      if(Math.abs(targetFactor - run.gravFactor) < 0.01) run.gravFactor = targetFactor;
+    } else {
+      run.gravFactor = targetFactor;
+    }
+    var accel = 1320 * run.gravFactor;
     ball.vx += inp.x * accel * dt;
     ball.vy += inp.y * accel * dt;
+
+    // 加速パネル：踏んでいる間は矢印の向きに強く加速し、
+    // 踏み始めに最低速度まで押し出す。加速中（boostT）は
+    // 少し浮いている扱いで、穴に吸い込まれず飛び越えられる
+    var onPad = -1;
+    var boosts = c.boosts || [];
+    for(var bi = 0; bi < boosts.length; bi++){
+      var pad = boosts[bi];
+      if(ball.x >= pad.x && ball.x <= pad.x + pad.w &&
+         ball.y >= pad.y && ball.y <= pad.y + pad.h){
+        onPad = bi;
+        var dir = BOOST_DIR[pad.dir] || [1, 0];
+        ball.vx += dir[0] * 2800 * dt;
+        ball.vy += dir[1] * 2800 * dt;
+        if(run.boostPad !== bi){
+          var comp = ball.vx * dir[0] + ball.vy * dir[1];
+          if(comp < 640){
+            ball.vx += dir[0] * (640 - comp);
+            ball.vy += dir[1] * (640 - comp);
+          }
+          sfx.boost(); buzz(25);
+          showGimmickToast("加速！");
+          spawnParticles(ball.x, ball.y, 12, "rgba(255,214,110,", 230);
+        }
+        run.boostT = Math.max(run.boostT, 0.5);
+        break;
+      }
+    }
+    run.boostPad = onPad;
 
     var wind = windState(c, run.elapsed);
     if(wind.phase === "gust") ball.vx += wind.dir * 520 * dt;
@@ -1570,8 +2191,9 @@
 
     var speed = Math.hypot(ball.vx, ball.vy);
     // 穴の縁では吸い込まれる。速ければ縁をかすめて飛び越えられる。
+    // 加速中は浮いているので吸い込まれない
     ball.dip = 0;
-    if(run.invuln <= 0){
+    if(run.invuln <= 0 && run.boostT <= 0){
       for(var hi = 0; hi < c.holes.length; hi++){
         var hole = c.holes[hi];
         var hdx = hole.x - ball.x, hdy = hole.y - ball.y;
@@ -1597,7 +2219,10 @@
 
     // 転がり抵抗：粘性（速度比例）＋クーロン摩擦（一定の減速）。
     // 木の上でも慣性でしばらく転がり続け、氷の上ではほぼ止まれない。
-    var damp = Math.exp(-(ice ? 0.16 : 0.82) * dt);
+    // ぎゃくてん区画では抵抗を強めて、勢いがつきにくく止めやすくする
+    var dampK = ice ? 0.16 : 0.82;
+    if(zoneType === "reverse") dampK = 1.45;
+    var damp = Math.exp(-dampK * dt);
     ball.vx *= damp; ball.vy *= damp;
     speed = Math.hypot(ball.vx, ball.vy);
     if(speed > 0){
@@ -1621,6 +2246,13 @@
     if(ball.y > H - BALL_R - 14){ ball.y = H - BALL_R - 14; collidePlane(0, -1, 0.54, 0.94); }
 
     for(var i = 0; i < c.walls.length; i++) collideRect(c.walls[i]);
+    var movers = c.movers || [];
+    for(var mi = 0; mi < movers.length; mi++){
+      var mp = moverPos(movers[mi], run.elapsed);
+      collideRect(mp, mp.vx, mp.vy);
+    }
+    var rotors = c.rotors || [];
+    for(var ri = 0; ri < rotors.length; ri++) collideRotor(rotors[ri], run.elapsed);
     for(var j = 0; j < c.pegs.length; j++){
       collideCircle(c.pegs[j].x, c.pegs[j].y, c.pegs[j].r, 0, 0, 0.74, 0.97, "peg");
     }
@@ -1637,12 +2269,39 @@
     trail.push({x:ball.x, y:ball.y});
     if(trail.length > 14) trail.shift();
 
-    var nextCp = c.checkpoints[run.checkpointIdx + 1];
-    if(nextCp && Math.hypot(ball.x - nextCp.x, ball.y - nextCp.y) < 78){
-      run.checkpointIdx++;
-      run.respawn = {x:nextCp.x, y:nextCp.y};
-      sfx.checkpoint();
-      spawnRing(nextCp.x, nextCp.y, "rgba(90,200,130,", 64);
+    // ワープ：渦巻き入口に入ると緑の出口へ瞬間移動（速度は少し落として引き継ぐ）。
+    // 出口は壁・穴から離れた安全な場所に置いてある。連続発動はクールダウンで防ぐ
+    var warps = c.warps || [];
+    if(run.warpCd <= 0){
+      for(var wi = 0; wi < warps.length; wi++){
+        var warp = warps[wi];
+        if(Math.hypot(ball.x - warp.from.x, ball.y - warp.from.y) < 34){
+          spawnRing(warp.from.x, warp.from.y, "rgba(190,140,255,", 92);
+          spawnParticles(warp.from.x, warp.from.y, 16, "rgba(200,160,255,", 240);
+          ball.x = warp.to.x; ball.y = warp.to.y;
+          ball.vx *= 0.6; ball.vy *= 0.6;
+          run.warpCd = 1.4;
+          run.invuln = Math.max(run.invuln, 0.35);
+          trail = [];
+          sfx.warp(); buzz([30, 30, 30]);
+          showGimmickToast("ワープ！");
+          spawnRing(warp.to.x, warp.to.y, "rgba(110,240,190,", 92);
+          spawnParticles(warp.to.x, warp.to.y, 16, "rgba(140,255,210,", 240);
+          break;
+        }
+      }
+    }
+
+    // チェックポイントは順番を飛ばして触れても有効（ワープ近道でも
+    // リスポーン地点が進むように）
+    for(var cpi = run.checkpointIdx + 1; cpi < c.checkpoints.length; cpi++){
+      var cp = c.checkpoints[cpi];
+      if(Math.hypot(ball.x - cp.x, ball.y - cp.y) < 78){
+        run.checkpointIdx = cpi;
+        run.respawn = {x:cp.x, y:cp.y};
+        sfx.checkpoint();
+        spawnRing(cp.x, cp.y, "rgba(90,200,130,", 64);
+      }
     }
     for(var s = 0; s < c.stars.length; s++){
       if(!run.starsTaken[s] &&
@@ -1655,8 +2314,8 @@
         updateHUD();
       }
     }
-    // 穴への落下：中心に近く、勢いが弱いときだけ落ちる
-    if(run.invuln <= 0){
+    // 穴への落下：中心に近く、勢いが弱いときだけ落ちる（加速中は飛び越える）
+    if(run.invuln <= 0 && run.boostT <= 0){
       for(var h = 0; h < c.holes.length; h++){
         var hole2 = c.holes[h];
         var hd2 = Math.hypot(ball.x - hole2.x, ball.y - hole2.y);
@@ -1877,6 +2536,67 @@
     g.fillText("つるつる", r.x + r.w / 2, r.y + 29.5);
   }
 
+  /* 重力区画：色と模様とラベルで効きが分かるようにする。
+     おもい=オレンジ＋下向き山形、かるい=青＋上向き山形、
+     ぎゃくてん=紫＋回転矢印 */
+  var GRAV_STYLE = {
+    heavy:{fill:"rgba(255,122,40,.30)", edge:"rgba(214,84,10,.85)",
+           mark:"rgba(255,240,220,.8)", label:"おもい区画"},
+    light:{fill:"rgba(64,196,226,.28)", edge:"rgba(16,130,168,.85)",
+           mark:"rgba(240,252,255,.85)", label:"かるい区画"},
+    reverse:{fill:"rgba(150,90,255,.32)", edge:"rgba(110,52,214,.9)",
+             mark:"rgba(246,238,255,.85)", label:"ぎゃくてん区画"}
+  };
+  function drawGravZone(g, z){
+    var st = GRAV_STYLE[z.type];
+    if(!st) return;
+    rr(g, z.x, z.y, z.w, z.h, 20);
+    g.fillStyle = st.fill; g.fill();
+    g.save();
+    rr(g, z.x, z.y, z.w, z.h, 20); g.clip();
+    g.strokeStyle = st.mark; g.lineCap = "round"; g.lineJoin = "round";
+    if(z.type === "reverse"){
+      for(var ry = z.y + 34; ry < z.y + z.h - 18; ry += 52){
+        for(var rx = z.x + 42; rx < z.x + z.w - 20; rx += 84){
+          g.lineWidth = 4.5;
+          g.beginPath(); g.arc(rx, ry, 13, Math.PI * 0.15, Math.PI * 1.55); g.stroke();
+          var ha = Math.PI * 1.55;
+          var hx = rx + Math.cos(ha) * 13, hy = ry + Math.sin(ha) * 13;
+          g.beginPath();
+          g.moveTo(hx, hy);
+          g.lineTo(hx + 11, hy - 3);
+          g.lineTo(hx + 4, hy + 10);
+          g.closePath();
+          g.fillStyle = st.mark; g.fill();
+        }
+      }
+    } else {
+      var dirY = (z.type === "heavy") ? 1 : -1;
+      g.lineWidth = 5;
+      for(var cy = z.y + 30; cy < z.y + z.h - 14; cy += 44){
+        for(var cx = z.x + 40; cx < z.x + z.w - 16; cx += 76){
+          g.beginPath();
+          g.moveTo(cx - 14, cy - dirY * 8);
+          g.lineTo(cx, cy + dirY * 8);
+          g.lineTo(cx + 14, cy - dirY * 8);
+          g.stroke();
+        }
+      }
+    }
+    g.restore();
+    rr(g, z.x + 2, z.y + 2, z.w - 4, z.h - 4, 18);
+    g.strokeStyle = st.edge; g.lineWidth = 3.4;
+    g.setLineDash([13, 9]); g.stroke(); g.setLineDash([]);
+    // ラベル（区画の下側中央）
+    g.font = "800 21px 'M PLUS Rounded 1c', sans-serif"; g.textAlign = "center";
+    var lx = z.x + z.w / 2, ly = z.y + z.h - 16;
+    var tw = g.measureText(st.label).width + 30;
+    rr(g, lx - tw / 2, ly - 24, tw, 32, 16);
+    g.fillStyle = "rgba(30,18,8,.72)"; g.fill();
+    g.fillStyle = "#fff6e8";
+    g.fillText(st.label, lx, ly);
+  }
+
   function drawHole(g, hole){
     var r = hole.r;
     // 掘り込んだ縁の影と、木がめくれた明るいリム
@@ -2072,6 +2792,9 @@
     drawStartMark(g, c);
     drawGoalBase(g, c);
     c.holes.forEach(function(hole){ drawHole(g, hole); });
+    // 重力区画は穴の上から半透明で重ねる（ラベルが穴に隠れないように）。
+    // 壁はこの後で描くので、区画が壁に重なる部分は壁に隠れる
+    (c.gravZones || []).forEach(function(z){ drawGravZone(g, z); });
     c.walls.forEach(function(r){ drawWallRail(g, r, courseIdx + 1); });
     c.pegs.forEach(function(p){ drawPeg(g, p); });
     drawFrame(g, courseIdx + 1);
@@ -2374,6 +3097,12 @@
   function drawBumper(bp, t){
     var p = proj(bp.x, bp.y);
     var R = bp.r * p.s;
+    var bPulse = reducedMotion ? .5 : .5 + .5 * Math.sin(t * 6);
+    var bGlow = ctx.createRadialGradient(p.x, p.y, R * .6, p.x, p.y, R * 2.1);
+    bGlow.addColorStop(0, "rgba(255,110,70," + (.20 + bPulse * .18) + ")");
+    bGlow.addColorStop(1, "rgba(255,110,70,0)");
+    ctx.fillStyle = bGlow;
+    ctx.beginPath(); ctx.arc(p.x, p.y, R * 2.1, 0, Math.PI * 2); ctx.fill();
     softShadow(ctx, p.x + 5 * p.s, p.y + R * .82, R * 1.18, R * .5, .42);
     // ポップバンパーのスカート（台座）
     var skirt = ctx.createLinearGradient(0, p.y + R * .45, 0, p.y + R * 1.05);
@@ -2555,6 +3284,30 @@
       });
       motifEllipse(f, 0, 0.30, 0.50, 0.38, 0, "#fffaf8", 0.55); // 白いマズル
     }
+    // 模様（水玉／星／桜）
+    if(st.pattern === "dots"){
+      [[-0.62,-0.42],[0.58,-0.55],[-0.78,0.42],[0.74,0.52],[0,-0.72]].forEach(function(d){
+        motifEllipse(f, d[0], d[1], 0.13, 0.13, 0, "#ffffff", 0.55);
+      });
+    } else if(st.pattern === "stars"){
+      [[-0.60,-0.45],[0.62,-0.38],[-0.72,0.48],[0.70,0.55]].forEach(function(d){
+        motifPoly(f, [[d[0],d[1]-0.16],[d[0]+0.05,d[1]-0.05],[d[0]+0.16,d[1]-0.04],
+                      [d[0]+0.07,d[1]+0.04],[d[0]+0.10,d[1]+0.15],[d[0],d[1]+0.08],
+                      [d[0]-0.10,d[1]+0.15],[d[0]-0.07,d[1]+0.04],[d[0]-0.16,d[1]-0.04],
+                      [d[0]-0.05,d[1]-0.05]], "#ffe9a8", 0.9);
+      });
+      motifEllipse(f, 0.1, -0.74, 0.05, 0.05, 0, "#ffffff", 0.9);
+      motifEllipse(f, -0.3, 0.68, 0.045, 0.045, 0, "#ffffff", 0.85);
+    } else if(st.pattern === "sakura"){
+      [[-0.62,-0.40],[0.60,-0.52],[-0.74,0.46],[0.72,0.50]].forEach(function(d){
+        for(var petal = 0; petal < 5; petal++){
+          var pa = petal / 5 * Math.PI * 2;
+          motifEllipse(f, d[0] + Math.cos(pa) * 0.09, d[1] + Math.sin(pa) * 0.09,
+                       0.075, 0.055, pa, "#ffffff", 0.75);
+        }
+        motifEllipse(f, d[0], d[1], 0.045, 0.045, 0, "#ffd166", 0.9);
+      });
+    }
     // ほっぺ
     [-1, 1].forEach(function(s){
       motifEllipse(f, s * 0.60, 0.20, 0.20, 0.15, 0, "#ff7d96", 0.5);
@@ -2571,6 +3324,26 @@
     if(st.kind === "rabbit"){
       motifPoly(f, [[-0.12, 0.36], [0.12, 0.36], [0.105, 0.56], [-0.105, 0.56]], "#ffffff", 0.97);
       motifLine(f, [[0, 0.37], [0, 0.55]], "rgba(140,105,85,0.8)", 1.4, 0.9);
+    }
+    // アクセサリー
+    if(st.accessory === "crown"){
+      motifPoly(f, [[-0.34,-0.62],[-0.30,-0.94],[-0.12,-0.72],[0,-1.0],
+                    [0.12,-0.72],[0.30,-0.94],[0.34,-0.62]], "#f5b921", 0.98);
+      motifEllipse(f, 0, -0.70, 0.07, 0.07, 0, "#ff5d8f", 0.95);
+      motifEllipse(f, -0.20, -0.70, 0.05, 0.05, 0, "#17a2ae", 0.95);
+      motifEllipse(f, 0.20, -0.70, 0.05, 0.05, 0, "#17a2ae", 0.95);
+    } else if(st.accessory === "ribbon"){
+      motifPoly(f, [[0.52,-0.58],[0.86,-0.78],[0.84,-0.38]], "#ff5d8f", 0.97);
+      motifPoly(f, [[0.52,-0.58],[0.22,-0.80],[0.24,-0.36]], "#ff7ba9", 0.97);
+      motifEllipse(f, 0.52, -0.58, 0.11, 0.11, 0, "#e23a6e", 0.98);
+    } else if(st.accessory === "starpin"){
+      motifPoly(f, [[0.58,-0.82],[0.65,-0.64],[0.84,-0.62],[0.69,-0.51],
+                    [0.74,-0.33],[0.58,-0.43],[0.42,-0.33],[0.47,-0.51],
+                    [0.32,-0.62],[0.51,-0.64]], "#ffd166", 0.98);
+    } else if(st.accessory === "bell"){
+      motifEllipse(f, 0, 0.72, 0.17, 0.17, 0, "#f5b921", 0.98);
+      motifLine(f, [[-0.14,0.78],[0.14,0.78]], "rgba(122,78,6,0.95)", 2, 0.95);
+      motifEllipse(f, 0, 0.84, 0.04, 0.04, 0, "#7a4e06", 0.95);
     }
     if(st.kind === "cat"){
       [-1, 1].forEach(function(s){
@@ -2670,6 +3443,14 @@
       ctx.setLineDash([]);
     });
     // 裏・横・上下の模様（どの向きに転がっても模様が流れ続ける）
+    if(st.pattern === "dots" || st.pattern === "stars" || st.pattern === "sakura"){
+      [BALL_FACES.back, BALL_FACES.left, BALL_FACES.right].forEach(function(face){
+        var col = st.pattern === "stars" ? "#ffe9a8" : "#ffffff";
+        [[-0.55,-0.5],[0.55,-0.35],[-0.4,0.55],[0.5,0.6],[0,-0.75]].forEach(function(d){
+          motifEllipse(face, d[0], d[1], 0.11, 0.11, 0, col, 0.55);
+        });
+      });
+    }
     drawPawMotif(BALL_FACES.back, st, 1.05);
     drawPawMotif(BALL_FACES.left, st, 0.9);
     drawPawMotif(BALL_FACES.right, st, 0.9);
@@ -2704,13 +3485,267 @@
     ctx.restore();
   }
 
+  /* ---------- 仕掛けの動的描画 ---------- */
+  function drawBoostPad(pad, t){
+    var cx = pad.x + pad.w / 2, cy = pad.y + pad.h / 2;
+    var p = proj(cx, cy);
+    var dir = BOOST_DIR[pad.dir] || [1, 0];
+    var ang = Math.atan2(dir[1], dir[0]);
+    var w = pad.w * p.s, h = pad.h * p.s;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    // 発光
+    var pulse = reducedMotion ? .5 : .5 + .5 * Math.sin(t * 6);
+    var glow = ctx.createRadialGradient(0, 0, 8, 0, 0, w * .72);
+    glow.addColorStop(0, "rgba(255,196,64," + (.22 + pulse * .16) + ")");
+    glow.addColorStop(1, "rgba(255,196,64,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, w * .72, 0, Math.PI * 2); ctx.fill();
+    ctx.rotate(ang);
+    // パネル本体（黄色い金属板）
+    var grad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    grad.addColorStop(0, "#ffe066"); grad.addColorStop(.5, "#ffb703");
+    grad.addColorStop(1, "#e07f00");
+    rr(ctx, -w / 2, -h / 2, w, h, 14 * p.s);
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.strokeStyle = "rgba(110,62,0,.85)"; ctx.lineWidth = 3 * p.s; ctx.stroke();
+    ctx.save();
+    rr(ctx, -w / 2, -h / 2, w, h, 14 * p.s); ctx.clip();
+    // 流れるシェブロン（加速方向へ動く）
+    var flow = reducedMotion ? 0 : (t * 130 * p.s) % (34 * p.s);
+    ctx.strokeStyle = "rgba(120,58,0,.9)";
+    ctx.lineWidth = 9 * p.s; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for(var i = -2; i < 4; i++){
+      var ox = -w / 2 + i * 34 * p.s + flow;
+      ctx.beginPath();
+      ctx.moveTo(ox, -h * .30);
+      ctx.lineTo(ox + 17 * p.s, 0);
+      ctx.lineTo(ox, h * .30);
+      ctx.stroke();
+    }
+    // 上面の光沢
+    var sheen = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    sheen.addColorStop(0, "rgba(255,255,255,.55)");
+    sheen.addColorStop(.4, "rgba(255,255,255,0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+    screw(ctx, -w / 2 + 11 * p.s, -h / 2 + 11 * p.s, 4.6 * p.s, .7);
+    screw(ctx, -w / 2 + 11 * p.s, h / 2 - 11 * p.s, 4.6 * p.s, 2.1);
+    ctx.restore();
+  }
+
+  function drawWarpPortal(pt, isExit, t){
+    var p = proj(pt.x, pt.y);
+    var R = 36 * p.s;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    var glow = ctx.createRadialGradient(0, 0, 4, 0, 0, R * 1.9);
+    glow.addColorStop(0, isExit ? "rgba(80,240,190,.40)" : "rgba(190,130,255,.42)");
+    glow.addColorStop(1, isExit ? "rgba(80,240,190,0)" : "rgba(190,130,255,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, R * 1.9, 0, Math.PI * 2); ctx.fill();
+    // 渦巻き（入口は吸い込む向き、出口は吐き出す向きに回る）
+    var spin = reducedMotion ? 0 : t * (isExit ? -2.6 : 2.6);
+    for(var ring = 0; ring < 3; ring++){
+      var rr2 = R * (1 - ring * .26);
+      ctx.strokeStyle = isExit
+        ? "rgba(" + (40 + ring * 40) + ",230,180," + (.95 - ring * .18) + ")"
+        : "rgba(" + (150 + ring * 34) + ",90,255," + (.95 - ring * .18) + ")";
+      ctx.lineWidth = (7 - ring * 1.6) * p.s;
+      ctx.lineCap = "round";
+      for(var arc = 0; arc < 3; arc++){
+        var a0 = spin + arc * Math.PI * 2 / 3 + ring * .7;
+        ctx.beginPath();
+        ctx.arc(0, 0, rr2, a0, a0 + Math.PI * 1.15);
+        ctx.stroke();
+      }
+    }
+    var core = ctx.createRadialGradient(0, 0, 1, 0, 0, R * .42);
+    core.addColorStop(0, "#ffffff");
+    core.addColorStop(.55, isExit ? "#a7f3d0" : "#e9d5ff");
+    core.addColorStop(1, isExit ? "rgba(16,185,129,0)" : "rgba(147,51,234,0)");
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(0, 0, R * .42, 0, Math.PI * 2); ctx.fill();
+    // ラベル
+    ctx.font = "800 " + Math.round(19 * p.s) + "px 'M PLUS Rounded 1c', sans-serif";
+    ctx.textAlign = "center";
+    var label = isExit ? "出口" : "ワープ";
+    var tw = ctx.measureText(label).width + 22 * p.s;
+    var ly = -R - 16 * p.s;
+    rr(ctx, -tw / 2, ly - 15 * p.s, tw, 30 * p.s, 15 * p.s);
+    ctx.fillStyle = isExit ? "rgba(6,78,59,.88)" : "rgba(59,24,110,.88)";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(label, 0, ly + 6 * p.s);
+    ctx.restore();
+  }
+
+  function drawMover(m, t){
+    var mp = moverPos(m, t);
+    // 移動範囲を示すレール
+    var c0 = {x:m.x + m.w / 2, y:m.y + m.h / 2};
+    var a = {x:c0.x - (m.axis === "x" ? m.amp : 0), y:c0.y - (m.axis === "y" ? m.amp : 0)};
+    var b = {x:c0.x + (m.axis === "x" ? m.amp : 0), y:c0.y + (m.axis === "y" ? m.amp : 0)};
+    var pa = proj(a.x, a.y), pb = proj(b.x, b.y);
+    ctx.strokeStyle = "rgba(40,26,12,.55)";
+    ctx.lineWidth = 7 * pa.s; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,230,190,.5)";
+    ctx.lineWidth = 2.4 * pa.s;
+    ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+    // 本体（鋼鉄のスライド壁＋警告ストライプ）
+    var tl = proj(mp.x, mp.y), tr = proj(mp.x + mp.w, mp.y);
+    var br = proj(mp.x + mp.w, mp.y + mp.h), bl = proj(mp.x, mp.y + mp.h);
+    var s = tl.s;
+    softShadow(ctx, (tl.x + br.x) / 2 + 5 * s, br.y + 10 * s,
+               mp.w * .52 * s, 16 * s, .42);
+    var grad = ctx.createLinearGradient(0, tl.y, 0, bl.y);
+    grad.addColorStop(0, "#d7dee5"); grad.addColorStop(.45, "#93a3b0");
+    grad.addColorStop(.8, "#5d6d7a"); grad.addColorStop(1, "#3d4a55");
+    polyPath(ctx, [tl, tr, br, bl]);
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.save();
+    polyPath(ctx, [tl, tr, br, bl]); ctx.clip();
+    // 警告ストライプ（上下の縁）
+    [tl.y, bl.y - 9 * s].forEach(function(sy){
+      for(var sx = tl.x - 20 * s; sx < tr.x + 20 * s; sx += 26 * s){
+        ctx.fillStyle = "rgba(245,179,1,.92)";
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + 9 * s);
+        ctx.lineTo(sx + 13 * s, sy);
+        ctx.lineTo(sx + 26 * s, sy);
+        ctx.lineTo(sx + 13 * s, sy + 9 * s);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(30,34,40,.92)";
+        ctx.beginPath();
+        ctx.moveTo(sx + 13 * s, sy + 9 * s);
+        ctx.lineTo(sx + 26 * s, sy);
+        ctx.lineTo(sx + 39 * s, sy);
+        ctx.lineTo(sx + 26 * s, sy + 9 * s);
+        ctx.closePath(); ctx.fill();
+      }
+    });
+    var sheen = ctx.createLinearGradient(0, tl.y, 0, bl.y);
+    sheen.addColorStop(0, "rgba(255,255,255,.5)");
+    sheen.addColorStop(.4, "rgba(255,255,255,0)");
+    sheen.addColorStop(1, "rgba(10,16,22,.35)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(tl.x, tl.y, tr.x - tl.x, bl.y - tl.y);
+    ctx.restore();
+    polyPath(ctx, [tl, tr, br, bl]);
+    ctx.strokeStyle = "rgba(24,32,40,.8)"; ctx.lineWidth = 2.6 * s; ctx.stroke();
+    screw(ctx, tl.x + 14 * s, (tl.y + bl.y) / 2, 5.4 * s, 1.1);
+    screw(ctx, tr.x - 14 * s, (tr.y + br.y) / 2, 5.4 * s, 2.4);
+  }
+
+  function drawRotor(rotor, t){
+    var p = proj(rotor.x, rotor.y);
+    var R = rotor.len / 2 * p.s;
+    // 回転範囲の警告リング
+    ctx.strokeStyle = "rgba(232,72,47,.4)";
+    ctx.lineWidth = 3 * p.s;
+    ctx.setLineDash([10 * p.s, 8 * p.s]);
+    ctx.beginPath(); ctx.arc(p.x, p.y, R + rotor.thick / 2 * p.s, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    // 当たり判定とずれないよう、動きを減らす設定でも実際の角度で描く
+    var ang = rotor.phase + rotor.speed * t;
+    var hx = Math.cos(ang) * R, hy = Math.sin(ang) * R;
+    softShadow(ctx, p.x + 5 * p.s, p.y + R * .55, R * .95, R * .34, .34);
+    // 棒（赤白ストライプ）
+    var segs = 6;
+    ctx.lineCap = "round";
+    for(var i = 0; i < segs; i++){
+      var t0 = -1 + i * 2 / segs, t1 = -1 + (i + 1) * 2 / segs;
+      ctx.strokeStyle = (i % 2 === 0) ? "#e8482f" : "#fff7ea";
+      ctx.lineWidth = rotor.thick * p.s;
+      ctx.beginPath();
+      ctx.moveTo(p.x + hx * t0, p.y + hy * t0);
+      ctx.lineTo(p.x + hx * t1, p.y + hy * t1);
+      ctx.stroke();
+    }
+    // 棒の陰影と縁
+    ctx.strokeStyle = "rgba(90,20,8,.45)";
+    ctx.lineWidth = rotor.thick * p.s;
+    ctx.globalAlpha = .28;
+    ctx.beginPath();
+    ctx.moveTo(p.x - hx, p.y - hy + rotor.thick * .3 * p.s);
+    ctx.lineTo(p.x + hx, p.y + hy + rotor.thick * .3 * p.s);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    // 先端の球
+    [-1, 1].forEach(function(side){
+      var ex = p.x + hx * side, ey = p.y + hy * side;
+      var eg = ctx.createRadialGradient(ex - 4 * p.s, ey - 5 * p.s, 2, ex, ey, rotor.thick * .72 * p.s);
+      eg.addColorStop(0, "#ffd9c9"); eg.addColorStop(.5, "#e8482f"); eg.addColorStop(1, "#8f2115");
+      ctx.fillStyle = eg;
+      ctx.beginPath(); ctx.arc(ex, ey, rotor.thick * .62 * p.s, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(90,18,8,.6)"; ctx.lineWidth = 2 * p.s; ctx.stroke();
+    });
+    // 軸（ハブ）
+    var hub = ctx.createRadialGradient(p.x - 6 * p.s, p.y - 7 * p.s, 2, p.x, p.y, 20 * p.s);
+    hub.addColorStop(0, "#f4f6f8"); hub.addColorStop(.55, "#9aa7b1"); hub.addColorStop(1, "#424c54");
+    ctx.fillStyle = hub;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 17 * p.s, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(24,32,38,.65)"; ctx.lineWidth = 2.2 * p.s; ctx.stroke();
+    screw(ctx, p.x, p.y, 8 * p.s, ang);
+  }
+
+  /* ピンボール台の枠をぐるっと囲む電球。順に光が走る */
+  var LAMP_COLORS = ["255,201,60", "23,199,190", "255,93,143", "255,138,61"];
+  function drawPinballLamps(t){
+    var pts = [];
+    var x, y;
+    for(x = 44; x <= W - 44; x += 56) pts.push([x, 13]);
+    for(y = 70; y <= H - 70; y += 64) pts.push([W - 13, y]);
+    for(x = W - 44; x >= 44; x -= 56) pts.push([x, H - 13]);
+    for(y = H - 70; y >= 70; y -= 64) pts.push([13, y]);
+    pts.forEach(function(pt, i){
+      var p = proj(pt[0], pt[1]);
+      var phase = reducedMotion ? 0.75
+        : 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * 5.2 - i * 0.85), 2);
+      var col = LAMP_COLORS[i % LAMP_COLORS.length];
+      var r = 7.5 * p.s;
+      var glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 3.4);
+      glow.addColorStop(0, "rgba(" + col + "," + (0.55 * phase) + ")");
+      glow.addColorStop(1, "rgba(" + col + ",0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.4, 0, Math.PI * 2); ctx.fill();
+      var bulb = ctx.createRadialGradient(p.x - r * .35, p.y - r * .4, 1, p.x, p.y, r * 1.15);
+      bulb.addColorStop(0, "rgba(255,255,255," + (0.55 + 0.45 * phase) + ")");
+      bulb.addColorStop(0.45, "rgba(" + col + "," + (0.45 + 0.55 * phase) + ")");
+      bulb.addColorStop(1, "rgba(" + col + ",0.25)");
+      ctx.fillStyle = bulb;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(60,36,8,.55)"; ctx.lineWidth = 1.4; ctx.stroke();
+    });
+  }
+
   function draw(){
     resizeCanvas();
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     var c = currentCourse();
     var t = (state === "playing" && run) ? run.elapsed : idleT;
+    // 仕掛けの位置は物理と同じ時刻で描く（カウントダウンや一時停止で
+    // 位置が跳ばないように）。ランプや星の瞬きは idleT のまま
+    var gt = run ? run.elapsed : idleT;
 
     ctx.drawImage(sceneLayer(c, courseList[roundIdx]), 0, 0, W, H);
+    drawPinballLamps(idleT);
+
+    // ワープ（入口と出口を点線でつないで行き先が分かるように）
+    (c.warps || []).forEach(function(warp){
+      var pf = proj(warp.from.x, warp.from.y), pt2 = proj(warp.to.x, warp.to.y);
+      ctx.strokeStyle = "rgba(220,190,255,.4)";
+      ctx.lineWidth = 3; ctx.setLineDash([4, 10]); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(pf.x, pf.y); ctx.lineTo(pt2.x, pt2.y); ctx.stroke();
+      ctx.setLineDash([]);
+      drawWarpPortal(warp.from, false, gt);
+      drawWarpPortal(warp.to, true, gt);
+    });
+    (c.boosts || []).forEach(function(pad){ drawBoostPad(pad, gt); });
+    (c.movers || []).forEach(function(m){ drawMover(m, gt); });
+    (c.rotors || []).forEach(function(r){ drawRotor(r, gt); });
 
     // ゴールの脈動する光
     if(!reducedMotion){
@@ -2737,7 +3772,7 @@
                     reducedMotion ? 0 : Math.sin(t * 2 + i) * .16, t, i);
     });
 
-    if(c.bumper) drawBumper(bumperPos(c, t), t);
+    if(c.bumper) drawBumper(bumperPos(c, gt), t);
 
     // 衝撃リングと粒子（バンパー・星・チェックポイント・ゴール）
     var nowMs = performance.now();
@@ -2785,12 +3820,17 @@
 
     // 軌跡（盤面に残る柔らかい影）
     if(state === "playing" && trail.length > 1){
+      var trailGlow = PLAYER_STYLE[players.length ? currentPlayerIdx() : 0].glow;
       trail.forEach(function(p, i){
         var k = i / trail.length;
         var tp = proj(p.x, p.y);
         softShadow(ctx, tp.x + 4 * tp.s, tp.y + BALL_R * .7 * tp.s,
                    BALL_R * (.4 + .55 * k) * tp.s,
                    BALL_R * .3 * (.4 + .55 * k) * tp.s, .16 * k);
+        ctx.fillStyle = trailGlow + (0.20 * k) + ")";
+        ctx.beginPath();
+        ctx.arc(tp.x, tp.y, BALL_R * 0.55 * k * tp.s, 0, Math.PI * 2);
+        ctx.fill();
       });
     }
 
@@ -2798,7 +3838,10 @@
     if(!blink && state !== "final"){
       var pIdx = players.length ? currentPlayerIdx() : 0;
       var bpj = proj(ball.x, ball.y);
-      drawBall(bpj.x, bpj.y, ball.scale * bpj.s, ball.spin, pIdx, t);
+      // 加速中は少し浮いて大きく見える（穴を飛び越えている合図）
+      var lift = (run && run.boostT > 0) ? Math.min(1, run.boostT / 0.3) : 0;
+      drawBall(bpj.x, bpj.y - lift * 13 * bpj.s,
+               ball.scale * bpj.s * (1 + lift * 0.15), ball.spin, pIdx, t);
     }
 
     if(confetti.length){
@@ -2874,23 +3917,126 @@
     requestAnimationFrame(loop);
   }
 
+  /* ---------------- ストーリー／着せ替えUI ---------------- */
+  function skinPreviewSvg(sk){
+    var acc = "";
+    if(sk.accessory === "crown"){
+      acc = '<path d="M16 13 L19 5 L24 11 L29 5 L32 13 Z" fill="#f5b921" stroke="#9a6a08" stroke-width="1.4"/>';
+    } else if(sk.accessory === "ribbon"){
+      acc = '<path d="M33 12 L40 7 L40 17 Z M33 12 L26 7 L26 17 Z" fill="#ff5d8f"/><circle cx="33" cy="12" r="2.6" fill="#e23a6e"/>';
+    } else if(sk.accessory === "starpin"){
+      acc = '<path d="M34 5 L36 10 L41 10 L37 13 L38.5 18 L34 15 L29.5 18 L31 13 L27 10 L32 10 Z" fill="#ffd166" stroke="#b97f0e" stroke-width="1"/>';
+    } else if(sk.accessory === "bell"){
+      acc = '<circle cx="24" cy="41" r="4" fill="#f5b921" stroke="#9a6a08" stroke-width="1.2"/><path d="M20.5 42.5 H27.5" stroke="#9a6a08" stroke-width="1.4"/>';
+    }
+    var pat = "";
+    if(sk.pattern === "dots"){
+      pat = '<circle cx="14" cy="24" r="2.6" fill="#ffffff" opacity=".75"/><circle cx="34" cy="30" r="2.2" fill="#ffffff" opacity=".75"/><circle cx="30" cy="17" r="1.8" fill="#ffffff" opacity=".75"/>';
+    } else if(sk.pattern === "stars"){
+      pat = '<path d="M14 20 l1 2.4 2.6.2 -2 1.7 .7 2.5 -2.3-1.4 -2.3 1.4 .7-2.5 -2-1.7 2.6-.2Z" fill="#ffe9a8"/><circle cx="35" cy="31" r="1.7" fill="#ffe9a8"/>';
+    } else if(sk.pattern === "sakura"){
+      pat = '<circle cx="14" cy="22" r="3" fill="#ffffff" opacity=".8"/><circle cx="35" cy="30" r="2.5" fill="#ffffff" opacity=".8"/>';
+    } else if(sk.pattern === "stripe"){
+      pat = '<path d="M19 13 q1 3.4 0 6 M24 12 q0 3.4 0 6 M29 13 q-1 3.4 0 6" stroke="' + sk.dark + '" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".65"/>';
+    }
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+      '<path d="M11 17 L9 6 L20 11 Z" fill="' + sk.ear + '"/><path d="M37 17 L39 6 L28 11 Z" fill="' + sk.ear + '"/>' +
+      '<circle cx="24" cy="27" r="16.5" fill="' + sk.body + '"/>' + pat +
+      '<ellipse cx="17.5" cy="19" rx="5.4" ry="3.2" fill="rgba(255,255,255,.75)" transform="rotate(-24 17.5 19)"/>' +
+      '<circle cx="18" cy="26" r="2.3" fill="#241407"/><circle cx="30" cy="26" r="2.3" fill="#241407"/>' +
+      '<path d="M21 32 Q24 35 27 32" stroke="#241407" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="13.5" cy="31" r="2.8" fill="#ff9d9d" opacity=".8"/><circle cx="34.5" cy="31" r="2.8" fill="#ff9d9d" opacity=".8"/>' +
+      acc + '</svg>';
+  }
+  function refreshStoryUI(){
+    var row = $("stageRow");
+    if(!row) return;
+    var clearedCount = saveData.story.cleared.filter(Boolean).length;
+    var totalStars = saveData.story.bestStars.reduce(function(a,b){ return a + b; }, 0);
+    $("storyProgress").textContent =
+      "クリア " + clearedCount + " / " + COURSES.length + " ステージ ・ 集めた星 " +
+      totalStars + " / " + (COURSES.length * 3) + "。" +
+      "選んだステージから順に進みます。クリアで次のステージが解放されます。";
+    row.innerHTML = "";
+    for(var i = 0; i < COURSES.length; i++){
+      (function(i){
+        var unlocked = i < saveData.story.unlocked;
+        var btn = document.createElement("button");
+        btn.className = "stage-btn";
+        btn.disabled = !unlocked;
+        btn.setAttribute("aria-pressed", storyStart === i ? "true" : "false");
+        var stars = "";
+        for(var k = 0; k < 3; k++) stars += k < saveData.story.bestStars[i] ? "★" : "☆";
+        btn.innerHTML = "ステージ" + (i + 1) + "<small>" +
+          (unlocked
+            ? COURSES[i].name + "<br>" + stars +
+              (saveData.story.best[i] > 0 ? " ・ ベスト " + saveData.story.best[i] : "")
+            : "ロック中<br>前をクリアで解放") + "</small>";
+        btn.addEventListener("click", function(){
+          storyStart = i;
+          ensureAudio(); sfx.click();
+          refreshStoryUI();
+          if(state === "setup"){ courseList = [storyStart]; roundIdx = 0; resetBallToStart(); updateHUD(); }
+        });
+        row.appendChild(btn);
+      })(i);
+    }
+  }
+  function refreshSkinUI(){
+    var row = $("skinRow");
+    if(!row) return;
+    row.innerHTML = "";
+    SKINS.forEach(function(sk){
+      var unlocked = saveData.skins.unlocked.indexOf(sk.id) >= 0;
+      var btn = document.createElement("button");
+      btn.className = "skin-btn";
+      btn.disabled = !unlocked;
+      btn.setAttribute("aria-pressed", saveData.skins.selected === sk.id ? "true" : "false");
+      btn.innerHTML = skinPreviewSvg(sk) + escapeHtml(sk.name) +
+        "<small>" + (unlocked ? (saveData.skins.selected === sk.id ? "着用中" : "タップで着替え")
+                              : sk.unlock) + "</small>";
+      btn.addEventListener("click", function(){
+        saveData.skins.selected = sk.id;
+        persistSave();
+        applySkin(sk.id);
+        ensureAudio(); sfx.star(); buzz(20);
+        refreshSkinUI();
+      });
+      row.appendChild(btn);
+    });
+    var cur = skinById(saveData.skins.selected);
+    $("skinDesc").textContent = "「" + cur.name + "」" + cur.desc +
+      "（解放 " + saveData.skins.unlocked.length + " / " + SKINS.length + "）";
+  }
+  function setMode(next){
+    mode = next;
+    $("modeStory").setAttribute("aria-pressed", mode === "story" ? "true" : "false");
+    $("modeVersus").setAttribute("aria-pressed", mode === "versus" ? "true" : "false");
+    $("modeSolo").setAttribute("aria-pressed", mode === "solo" ? "true" : "false");
+    $("name2Field").style.display = (mode === "versus") ? "" : "none";
+    $("storyPanel").hidden = (mode !== "story");
+    $("versusNote").hidden = (mode !== "versus");
+    $("versusNoteSub").textContent =
+      "全" + COURSES.length + "ステージからランダムで3ステージが選ばれます" +
+      "（同じステージは重なりません）。もう一度対戦すると引き直しだよ。";
+    // 対戦は常にランダム3ステージ。長さの選択はひとり練習だけ
+    $("lengthWrap").hidden = (mode !== "solo");
+    $("startMatchBtn").textContent =
+      mode === "story" ? "ストーリースタート" :
+      mode === "solo" ? "練習スタート" : "対戦スタート";
+    if(mode === "story"){ courseList = [storyStart]; roundIdx = 0; resetBallToStart(); }
+    refreshStoryUI();
+    updateHUD();
+  }
+
   /* ---------------- UIイベント ---------------- */
   function setSeg(onBtn, offBtn){
     onBtn.setAttribute("aria-pressed", "true");
     offBtn.setAttribute("aria-pressed", "false");
   }
-  $("modeVersus").addEventListener("click", function(){
-    mode = "versus"; setSeg(this, $("modeSolo"));
-    $("name2Field").style.display = "";
-    $("startMatchBtn").textContent = "対戦スタート";
-    ensureAudio(); sfx.click(); updateHUD();
-  });
-  $("modeSolo").addEventListener("click", function(){
-    mode = "solo"; setSeg(this, $("modeVersus"));
-    $("name2Field").style.display = "none";
-    $("startMatchBtn").textContent = "練習スタート";
-    ensureAudio(); sfx.click(); updateHUD();
-  });
+  $("modeStory").addEventListener("click", function(){ setMode("story"); ensureAudio(); sfx.click(); });
+  $("modeVersus").addEventListener("click", function(){ setMode("versus"); ensureAudio(); sfx.click(); });
+  $("modeSolo").addEventListener("click", function(){ setMode("solo"); ensureAudio(); sfx.click(); });
   $("lenShort").addEventListener("click", function(){
     matchLength = "short"; setSeg(this, $("lenFull")); ensureAudio(); sfx.click();
   });
@@ -2990,6 +4136,10 @@
   /* ---------------- 初期化 ---------------- */
   players = [{name:"プレイヤー1", total:0, results:[]},
              {name:"プレイヤー2", total:0, results:[]}];
+  applySkin(saveData.skins.selected);
+  refreshStoryUI();
+  refreshSkinUI();
+  setMode(mode);
   resetBallToStart();
   if(sensorUnavailable()) sensor.permission = "unavailable";
   else if(!needsSensorPermission()) sensor.permission = "not-needed";
