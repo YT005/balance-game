@@ -1,0 +1,3011 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>傾けバランス対戦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#4a2f1b; --dot:rgba(255,220,170,.08);
+    --panel:#fff7e8; --panel2:#f4e4c6;
+    --ink:#33200f; --muted:#755a3d; --line:#dcbd8f;
+    --teal:#0f7a72; --teal-dark:#0a5750; --coral:#f2604d; --gold:#e9a812;
+    --p1:#ff8a3d; --p2:#ff5d8f;
+    --shadow:0 18px 38px rgba(20,10,2,.45);
+    --btn-shadow:0 4px 0 var(--teal-dark);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#20130a; --dot:rgba(255,220,170,.06);
+      --panel:#2f2114; --panel2:#241910;
+      --ink:#f7ead2; --muted:#cdb294; --line:#5a4126;
+      --teal:#1aa79b; --teal-dark:#0d6e66;
+      --shadow:0 18px 38px rgba(0,0,0,.6);
+      --btn-shadow:0 4px 0 #073f3a;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+    background:var(--bg);
+    background-image:
+      radial-gradient(110% 62% at 50% -8%,rgba(255,214,150,.42),rgba(255,214,150,0) 56%),
+      radial-gradient(120% 90% at 50% 112%,rgba(0,0,0,.55),rgba(0,0,0,0) 62%),
+      repeating-linear-gradient(0deg,transparent 0 116px,rgba(0,0,0,.34) 116px 119px,rgba(255,220,170,.10) 119px 121px),
+      repeating-linear-gradient(93deg,rgba(255,226,180,.045) 0 3px,transparent 3px 26px,rgba(0,0,0,.05) 26px 28px,transparent 28px 54px),
+      linear-gradient(180deg,#5d3b20,#3c2512 58%,#2a180a);
+    background-size:auto,auto,auto,auto,auto;
+    color:var(--ink);
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:44px}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .app{max-width:560px;margin:0 auto;padding:12px 12px 16px}
+  @media (min-width:900px){
+    .app{max-width:980px;padding-top:20px}
+    .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+    .side{position:sticky;top:20px}
+  }
+
+  /* ---------- HUD / scoreboard ---------- */
+  .hud{
+    background:var(--panel);
+    background-image:
+      repeating-linear-gradient(91deg,rgba(146,96,44,.022) 0 2px,transparent 2px 22px),
+      linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 42%,rgba(120,72,24,.10));
+    border:2px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 5px rgba(120,72,24,.18);
+    padding:10px 12px;margin-bottom:12px;
+  }
+  .hud-top{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .hud-top.solo{grid-template-columns:1fr auto}
+  .chip{
+    display:flex;align-items:center;gap:6px;min-width:0;
+    background:var(--panel2);
+    background-image:linear-gradient(180deg,rgba(120,72,24,.14),rgba(255,255,255,.28) 55%,rgba(255,255,255,.05));
+    border:2px solid transparent;border-radius:14px;padding:5px 7px;
+    box-shadow:inset 0 2px 6px rgba(90,54,16,.28),inset 0 -1px 0 rgba(255,255,255,.6);
+  }
+  .chip.p2{flex-direction:row-reverse;text-align:right}
+  .chip.active{border-color:var(--gold);box-shadow:inset 0 2px 6px rgba(90,54,16,.22),0 0 0 2px rgba(233,168,18,.35),0 4px 14px rgba(233,168,18,.35)}
+  .chip .who{min-width:0}
+  .chip .name{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip .score{font-weight:800;font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .chip .score small{font-size:11px;color:var(--muted);font-weight:700}
+  .avatar{flex:0 0 auto;width:26px;height:26px}
+  .hud-mid{text-align:center;min-width:68px}
+  .hud-mid .course{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.04em;white-space:nowrap}
+  .hud-mid .timer{font-size:20px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+  @media (min-width:900px){
+    .hud-top,.hud-top.solo{grid-template-columns:1fr}
+    .chip{padding:8px 12px;gap:10px}
+    .chip.p2{flex-direction:row;text-align:left}
+    .chip .name{font-size:15px}
+    .chip .score{font-size:20px}
+    .avatar{width:38px;height:38px}
+    .hud-mid{padding:2px 0}
+    .hud-mid .course{font-size:12.5px}
+    .hud-mid .timer{font-size:26px}
+  }
+  .hud-sub{
+    display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+    margin-top:8px;padding-top:8px;border-top:2px dashed var(--line);
+    font-size:13px;font-weight:700;color:var(--muted);
+  }
+  .hud-sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .hud-sub .stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+  .hud-sub .stars .off{color:rgba(146,96,44,.45)}
+  .side-note{display:none}
+  @media (min-width:900px){
+    .side-note{
+      display:block;background:var(--panel);
+      background-image:repeating-linear-gradient(91deg,rgba(146,96,44,.022) 0 2px,transparent 2px 22px),linear-gradient(180deg,rgba(255,255,255,.45),rgba(120,72,24,.08));
+      border:2px solid var(--line);border-radius:20px;
+      box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.7);padding:16px 18px;margin-top:12px;font-size:14px;line-height:1.75;color:var(--muted);
+    }
+    .side-note h2{margin:0 0 6px;font-size:16px;color:var(--ink)}
+    .side-note ul{margin:0;padding-left:1.2em}
+  }
+
+  /* ---------- Board ---------- */
+  .board-wrap{
+    position:relative;margin:0 auto;
+    width:min(100%,480px,calc((100dvh - 252px)*0.75));
+    min-width:min(100%,300px);
+  }
+  @media (min-width:900px){
+    .board-wrap{width:min(100%,540px,calc((100dvh - 150px)*0.75))}
+  }
+  canvas#board{
+    display:block;width:100%;aspect-ratio:3/4;border-radius:20px;
+    box-shadow:0 34px 64px rgba(0,0,0,.58),0 10px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,230,190,.35);
+    touch-action:none;background:#2a1a0e;
+  }
+  .countdown{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    font-size:clamp(72px,22vw,128px);font-weight:800;color:#fff;pointer-events:none;
+    text-shadow:0 3px 0 #8a5c0e,0 7px 0 rgba(74,44,8,.75),0 16px 38px rgba(0,0,0,.55);
+  }
+  .countdown.show{display:flex}
+  .wind-banner{
+    position:absolute;top:12px;left:50%;transform:translateX(-50%);
+    background:rgba(43,26,12,.93);border:1px solid rgba(233,190,110,.65);color:#ffe9bd;font-weight:800;font-size:15px;
+    box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,190,.35);
+    padding:7px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;
+    opacity:0;transition:opacity .18s;
+  }
+  .wind-banner.show{opacity:1}
+
+  /* ---------- Controls under board ---------- */
+  .controls{
+    display:flex;align-items:center;gap:10px;margin:12px auto 0;
+    width:min(100%,480px);
+  }
+  @media (min-width:900px){.controls{width:min(100%,540px)}}
+  .ctl-btn{
+    background:var(--panel);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(120,72,24,.12));
+    border:2px solid var(--line);border-radius:14px;color:var(--ink);
+    font-weight:800;font-size:14px;padding:8px 16px;
+    box-shadow:0 3px 0 rgba(90,54,16,.55),0 8px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .ctl-btn:active{transform:translateY(2px);box-shadow:none}
+  .ctl-btn:disabled{opacity:.45;cursor:default}
+  .tilt-box{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;font-weight:700;color:#f0d9b5;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .tilt-level{
+    position:relative;width:44px;height:44px;border-radius:50%;flex:0 0 auto;
+    background:radial-gradient(circle at 34% 28%,#fffdf4,#f4e4c6 58%,#cda66b);
+    border:3px solid #c99a4a;
+    box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 2px 7px rgba(90,54,16,.4),inset 0 -2px 4px rgba(255,255,255,.65);
+  }
+  .tilt-level::before,.tilt-level::after{content:"";position:absolute;background:rgba(146,96,44,.55)}
+  .tilt-level::before{left:50%;top:5px;bottom:5px;width:2px;transform:translateX(-50%)}
+  .tilt-level::after{top:50%;left:5px;right:5px;height:2px;transform:translateY(-50%)}
+  .tilt-dot{
+    position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#ffd9d2,#ff6b5e 52%,#b92f22);
+    transform:translate(-50%,-50%);
+    box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 -3px 4px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.55);
+  }
+  .hint{text-align:center;color:#f0d9b5;text-shadow:0 1px 3px rgba(0,0,0,.65);font-size:12.5px;font-weight:700;margin:10px 4px 0;line-height:1.6}
+
+  /* ---------- Overlay cards ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:20;display:none;
+    align-items:center;justify-content:center;padding:14px;
+    background:rgba(24,12,4,.62);backdrop-filter:blur(3px);
+    padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .overlay.show{display:flex}
+  .card{
+    background:var(--panel);
+    background-image:
+      repeating-linear-gradient(91deg,rgba(146,96,44,.022) 0 2px,transparent 2px 22px),
+      linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(120,72,24,.10));
+    border:3px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -3px 8px rgba(120,72,24,.16);
+    width:min(100%,440px);max-height:94dvh;overflow-y:auto;
+    padding:22px 22px 20px;text-align:center;
+  }
+  .card[hidden]{display:none}
+  .card h1{font-size:26px;margin:0 0 8px;line-height:1.35}
+  .card h2{font-size:23px;margin:0 0 8px;line-height:1.4}
+  .card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.75;font-weight:500}
+  .card p b{color:var(--ink)}
+  .big-btn{
+    display:block;width:100%;border:none;border-radius:18px;padding:15px 18px;
+    background:var(--teal);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 48%,rgba(0,0,0,.14));
+    color:#fff;font-size:18px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.28);
+    box-shadow:var(--btn-shadow),inset 0 1px 0 rgba(255,255,255,.55);margin-top:14px;
+  }
+  .big-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-dark)}
+  .big-btn.coral{background-color:var(--coral);box-shadow:0 4px 0 #c24338,inset 0 1px 0 rgba(255,255,255,.55)}
+  .big-btn.coral:active{box-shadow:0 1px 0 #c24338}
+  .ghost-btn{
+    display:block;width:100%;border:2px solid var(--line);border-radius:16px;padding:12px;
+    background:transparent;font-weight:800;font-size:15px;margin-top:10px;color:var(--muted);
+  }
+  .seg{display:flex;background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:4px;gap:4px;margin:0 0 14px}
+  .seg button{
+    flex:1;border:none;background:transparent;border-radius:12px;padding:10px 6px;
+    font-weight:800;font-size:15px;color:var(--muted);min-height:44px;
+  }
+  .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(16,55,64,.18)}
+  .field-label{display:block;text-align:left;font-size:13px;font-weight:800;color:var(--muted);margin:0 0 6px}
+  .name-row{display:flex;gap:10px;margin-bottom:14px}
+  .name-field{flex:1;min-width:0;text-align:left}
+  .name-field .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin-bottom:6px}
+  .dot{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+  .name-field input{
+    width:100%;border:2px solid var(--line);border-radius:14px;background:var(--panel2);
+    box-shadow:inset 0 2px 6px rgba(90,54,16,.25),inset 0 -1px 0 rgba(255,255,255,.55);
+    padding:11px 12px;font-weight:800;font-size:16px;min-height:48px;
+  }
+  .sens-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .sens-row input[type=range]{flex:1;accent-color:var(--teal);height:36px}
+  .sens-row .sens-val{font-weight:800;font-size:14px;min-width:74px;text-align:right}
+  .howto{
+    text-align:left;background:var(--panel2);border-radius:16px;padding:12px 16px;
+    font-size:13.5px;line-height:1.8;color:var(--muted);font-weight:500;margin-top:12px;
+  }
+  .howto b{color:var(--ink)}
+  .turn-who{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 6px}
+  .turn-who .avatar{width:56px;height:56px}
+  .turn-who .tname{font-size:26px;font-weight:800}
+  .course-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .meta-pill{background:var(--panel2);border:2px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:800;color:var(--muted)}
+  .meta-pill b{color:var(--ink)}
+  .calib-status{font-size:13px;font-weight:700;color:var(--muted);min-height:20px;margin:8px 0 0}
+  .sensor-art{display:block;width:132px;height:auto;margin:2px auto 6px}
+  .sensor-status{font-size:13.5px;font-weight:800;color:var(--teal);min-height:22px;margin:10px 0 0}
+  .sensor-status.ng{color:var(--coral)}
+  .sensor-help{
+    text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:16px;
+    padding:12px 16px;margin-top:12px;font-size:13.5px;line-height:1.75;color:var(--muted);font-weight:500;
+  }
+  .sensor-help b{color:var(--ink)}
+  .sensor-help ol{margin:6px 0;padding-left:1.4em}
+  .sensor-help .err{font-size:12px}
+  .big-btn:disabled{opacity:.55;cursor:default}
+  .sensor-row{
+    display:flex;align-items:center;gap:10px;text-align:left;
+    background:var(--panel2);border:2px dashed var(--line);border-radius:16px;
+    padding:10px 12px;margin-top:14px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.55;
+  }
+  .sensor-row span{flex:1;min-width:0}
+  .sensor-row b{color:var(--ink)}
+  .sensor-btn{
+    flex:0 0 auto;border:2px solid var(--teal);border-radius:12px;background:var(--panel);
+    color:var(--teal);font-weight:800;font-size:13.5px;padding:8px 12px;min-height:44px;
+  }
+  .sensor-btn:active{transform:translateY(2px)}
+  .breakdown{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+  .breakdown td{padding:8px 4px;border-bottom:2px dashed var(--line);font-weight:700;color:var(--muted);text-align:left}
+  .breakdown td:last-child{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  .breakdown tr.total td{border-bottom:none;font-size:19px;font-weight:800;color:var(--ink);padding-top:12px}
+  .breakdown tr.total td:last-child{color:var(--teal)}
+  .score-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 4px}
+  .score-table th,.score-table td{padding:8px 4px;border-bottom:2px dashed var(--line);font-variant-numeric:tabular-nums}
+  .score-table th{color:var(--muted);font-size:12.5px}
+  .score-table td{font-weight:700}
+  .score-table tr:last-child td{border-bottom:none;font-size:17px;font-weight:800}
+  .winner-line{font-size:15px;font-weight:800;color:var(--teal);margin:0 0 2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){
+    .wind-banner{transition:none}
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="layout">
+    <div class="side">
+      <section class="hud" aria-label="スコアボード">
+        <div class="hud-top" id="hudTop">
+          <div class="chip p1" id="chip1">
+            <svg class="avatar" viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <radialGradient id="catFur" cx="36%" cy="28%" r="82%">
+                  <stop offset="0%" stop-color="#fff6e8"/><stop offset="34%" stop-color="#ffb066"/>
+                  <stop offset="72%" stop-color="#ff8a3d"/><stop offset="100%" stop-color="#9c4a12"/>
+                </radialGradient>
+                <radialGradient id="rabbitFur" cx="36%" cy="28%" r="82%">
+                  <stop offset="0%" stop-color="#fff5f8"/><stop offset="34%" stop-color="#ffb3cd"/>
+                  <stop offset="72%" stop-color="#ff5d8f"/><stop offset="100%" stop-color="#a12c56"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="24" cy="44" rx="15" ry="3.4" fill="rgba(60,32,8,.35)"/>
+              <path d="M10 16 L8 4 L20 10 Z" fill="#e06f22"/><path d="M38 16 L40 4 L28 10 Z" fill="#e06f22"/>
+              <path d="M12 14 L11 8 L17 11 Z" fill="#ffd7de"/><path d="M36 14 L37 8 L31 11 Z" fill="#ffd7de"/>
+              <circle cx="24" cy="27" r="17" fill="url(#catFur)"/>
+              <path d="M19 12 q1 4 0 7 M24 11 q0 4 0 7 M29 12 q-1 4 0 7" stroke="rgba(156,74,18,.65)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="17" cy="17" rx="6" ry="3.6" fill="rgba(255,255,255,.75)" transform="rotate(-24 17 17)"/>
+              <circle cx="18" cy="25" r="2.4" fill="#173042"/><circle cx="30" cy="25" r="2.4" fill="#173042"/>
+              <path d="M21 31 Q24 34 27 31" stroke="#173042" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <circle cx="13" cy="30" r="3" fill="#ff9d9d" opacity=".8"/><circle cx="35" cy="30" r="3" fill="#ff9d9d" opacity=".8"/>
+            </svg>
+            <div class="who">
+              <div class="name" id="hudName1">プレイヤー1</div>
+              <div class="score"><span id="hudScore1">0</span><small> 点</small></div>
+            </div>
+          </div>
+          <div class="hud-mid">
+            <div class="course" id="hudCourse">コース 1 / 3</div>
+            <div class="timer" id="hudTimer">0:00.0</div>
+          </div>
+          <div class="chip p2" id="chip2">
+            <svg class="avatar" viewBox="0 0 48 48" aria-hidden="true">
+              <ellipse cx="16" cy="10" rx="5" ry="10" fill="#ff5d8f" transform="rotate(-10 16 10)"/>
+              <ellipse cx="32" cy="10" rx="5" ry="10" fill="#ff5d8f" transform="rotate(10 32 10)"/>
+              <ellipse cx="16" cy="11" rx="2.4" ry="6.4" fill="#ffd3e2" transform="rotate(-10 16 11)"/>
+              <ellipse cx="32" cy="11" rx="2.4" ry="6.4" fill="#ffd3e2" transform="rotate(10 32 11)"/>
+              <ellipse cx="24" cy="45" rx="14" ry="3.2" fill="rgba(60,32,8,.35)"/>
+              <circle cx="24" cy="30" r="16" fill="url(#rabbitFur)"/>
+              <ellipse cx="17" cy="20" rx="5.6" ry="3.4" fill="rgba(255,255,255,.75)" transform="rotate(-24 17 20)"/>
+              <circle cx="18" cy="28" r="2.4" fill="#173042"/><circle cx="30" cy="28" r="2.4" fill="#173042"/>
+              <path d="M21 34 Q24 37 27 34" stroke="#173042" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <circle cx="13" cy="33" r="3" fill="#ff8fab" opacity=".85"/><circle cx="35" cy="33" r="3" fill="#ff8fab" opacity=".85"/>
+            </svg>
+            <div class="who">
+              <div class="name" id="hudName2">プレイヤー2</div>
+              <div class="score"><span id="hudScore2">0</span><small> 点</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="hud-sub">
+          <span>星 <span class="stars" id="hudStars">★★★</span></span>
+          <span>落下 <b id="hudFalls">0</b> 回</span>
+          <span>スコア見込み <b id="hudLive">—</b></span>
+        </div>
+      </section>
+      <section class="side-note" aria-label="あそびかた">
+        <h2>あそびかた</h2>
+        <ul>
+          <li>スマホを傾けるとボールが転がります。穴を避けてゴールへ。</li>
+          <li>ボールには慣性があります。傾けを戻してもすぐには止まらず、壁やバンパーで跳ね返ります。速すぎると穴の縁を飛び越えることも。</li>
+          <li>星は1つ <b>+250点</b>、速いほどタイムボーナス、穴に落ちると <b>−150点</b>。</li>
+          <li>同じコースを交代でプレイして、合計点で勝負。先攻はコースごとに交代します。</li>
+          <li>センサーが使えないときは、画面ドラッグや矢印キーでも転がせます。</li>
+        </ul>
+      </section>
+    </div>
+
+    <div>
+      <div class="board-wrap">
+        <canvas id="board" role="img" aria-label="傾けバランス対戦のゲーム盤。スマホを傾けるか画面をドラッグしてボールをゴールまで運びます。"></canvas>
+        <div class="wind-banner" id="windBanner" aria-hidden="true"></div>
+        <div class="countdown" id="countdown" aria-hidden="true"></div>
+      </div>
+      <div class="controls">
+        <button class="ctl-btn" id="pauseBtn" disabled>一時停止</button>
+        <button class="ctl-btn" id="soundBtn" aria-pressed="true">音 ON</button>
+        <div class="tilt-box">
+          <span>傾き</span>
+          <div class="tilt-level" aria-hidden="true"><div class="tilt-dot" id="tiltDot"></div></div>
+        </div>
+      </div>
+      <p class="hint">スマホを傾けて転がそう。ボールは慣性で転がり続け、壁で跳ね返るよ。画面ドラッグ／矢印キーでもOK。</p>
+    </div>
+  </div>
+</main>
+
+<div class="overlay show" id="overlay">
+  <!-- センサー許可（最初に） -->
+  <section class="card" id="cardSensor" aria-labelledby="sensorTitle">
+    <svg class="sensor-art" viewBox="0 0 160 120" aria-hidden="true">
+      <path d="M18 34 Q34 14 58 12" fill="none" stroke="#0e7c86" stroke-width="5" stroke-linecap="round"/>
+      <path d="M52 4 L60 12 L48 18" fill="none" stroke="#0e7c86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M142 86 Q126 106 102 108" fill="none" stroke="#0e7c86" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108 116 L100 108 L112 102" fill="none" stroke="#0e7c86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(-14 80 60)">
+        <rect x="56" y="18" width="48" height="84" rx="10" fill="#fffdf7" stroke="#173042" stroke-width="4"/>
+        <rect x="63" y="30" width="34" height="54" rx="5" fill="#dff0ec"/>
+        <circle cx="80" cy="94" r="3.4" fill="#173042"/>
+        <circle cx="90" cy="66" r="10" fill="#ffb066" stroke="#ff8a3d" stroke-width="3"/>
+        <circle cx="86.5" cy="64" r="1.7" fill="#173042"/><circle cx="93.5" cy="64" r="1.7" fill="#173042"/>
+        <path d="M87 69 Q90 72 93 69" stroke="#173042" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1 id="sensorTitle">まず、傾きセンサーを許可してね</h1>
+    <p>このゲームは<b>スマホを傾けて</b>ボールを転がします。始める前に、傾きを読み取る許可をお願いします。使うのは傾きだけです。</p>
+    <button class="big-btn coral" id="sensorAllowBtn">センサーを許可する</button>
+    <p class="sensor-status" id="sensorStatus" aria-live="polite"></p>
+    <div class="sensor-help" id="sensorHelp" hidden></div>
+    <button class="ghost-btn" id="sensorSkipBtn">許可せずに遊ぶ（画面ドラッグ操作）</button>
+  </section>
+
+  <!-- 設定 -->
+  <section class="card" id="cardSetup" hidden aria-labelledby="setupTitle">
+    <h1 id="setupTitle">どっちがうまく運べる？</h1>
+    <p>スマホを傾けて、どうぶつボールを<b>穴に落とさずゴール</b>へ。星を集めるほど高得点、落ちると減点。1台を交代で持って、同じコースでスコア勝負！</p>
+    <div class="seg" role="group" aria-label="モード">
+      <button id="modeVersus" aria-pressed="true">2人対戦</button>
+      <button id="modeSolo" aria-pressed="false">ひとり練習</button>
+    </div>
+    <div class="name-row">
+      <div class="name-field">
+        <span class="tag"><span class="dot" style="background:var(--p1)"></span>ねこ</span>
+        <input id="name1" type="text" maxlength="8" value="プレイヤー1" aria-label="プレイヤー1の名前" autocomplete="off" />
+      </div>
+      <div class="name-field" id="name2Field">
+        <span class="tag"><span class="dot" style="background:var(--p2)"></span>うさぎ</span>
+        <input id="name2" type="text" maxlength="8" value="プレイヤー2" aria-label="プレイヤー2の名前" autocomplete="off" />
+      </div>
+    </div>
+    <span class="field-label">勝負の長さ</span>
+    <div class="seg" role="group" aria-label="勝負の長さ">
+      <button id="lenShort" aria-pressed="false">ショート（1コース）</button>
+      <button id="lenFull" aria-pressed="true">しっかり（3コース）</button>
+    </div>
+    <span class="field-label">傾きの感度</span>
+    <div class="sens-row">
+      <span style="font-size:13px;font-weight:700;color:var(--muted)">ゆるやか</span>
+      <input id="sens" type="range" min="0.7" max="1.5" step="0.1" value="1" aria-label="傾きの感度" />
+      <span class="sens-val" id="sensVal">ふつう</span>
+    </div>
+    <div class="sensor-row" id="setupSensorRow">
+      <span id="setupSensorStatus">傾きセンサー：確認中…</span>
+      <button class="sensor-btn" id="setupSensorBtn" hidden>センサーを許可</button>
+    </div>
+    <div class="sensor-help" id="setupSensorHelp" hidden></div>
+    <button class="big-btn coral" id="startMatchBtn">対戦スタート</button>
+    <div class="howto">
+      <b>操作：</b>スマホを傾ける（センサーの許可は最初にお願いします）。許可しない場合や傾けられない環境では、画面ドラッグ／矢印キーでも遊べます。<br />
+      <b>得点：</b>基本1000点＋星1つ250点＋速さボーナス−落下1回150点。<br />
+      <b>物理：</b>猫ボールは表面の模様ごと実際に回転します。勢いがつくと止まりにくく、穴の縁では吸い込まれたり、速ければ飛び越えたりします。
+    </div>
+  </section>
+
+  <!-- ターン開始 -->
+  <section class="card" id="cardTurn" hidden aria-labelledby="turnTitle">
+    <p class="winner-line" id="turnCourseLabel">コース1</p>
+    <h2 id="turnTitle">はじめての坂道</h2>
+    <p id="turnDesc"></p>
+    <div class="turn-who">
+      <span id="turnAvatar"></span>
+      <span class="tname" id="turnName">プレイヤー1</span>
+      <span style="font-size:18px;font-weight:800;color:var(--muted)">の番</span>
+    </div>
+    <p id="turnPass" style="margin-bottom:4px">スマホを渡して、持ちやすい角度で構えてね。</p>
+    <div class="course-meta" id="turnMeta"></div>
+    <p class="calib-status" id="calibStatus">傾きセンサーを確認中…</p>
+    <button class="ghost-btn" id="calibBtn">この角度を「水平」にセット</button>
+    <button class="big-btn coral" id="startRunBtn">よーい、スタート！</button>
+  </section>
+
+  <!-- ターン結果 -->
+  <section class="card" id="cardResult" hidden aria-labelledby="resultTitle">
+    <h2 id="resultTitle">ゴール！</h2>
+    <p id="resultSub" style="margin-bottom:4px"></p>
+    <table class="breakdown" id="resultTable"></table>
+    <button class="big-btn" id="nextBtn">つぎへ</button>
+  </section>
+
+  <!-- 一時停止 -->
+  <section class="card" id="cardPause" hidden aria-labelledby="pauseTitle">
+    <h2 id="pauseTitle">一時停止中</h2>
+    <p>ひと息ついて、持ち直してから再開しよう。</p>
+    <button class="big-btn" id="resumeBtn">再開する</button>
+    <button class="ghost-btn" id="retireBtn">このターンをリタイアする</button>
+    <button class="ghost-btn" id="quitBtn">設定に戻る</button>
+  </section>
+
+  <!-- 最終結果 -->
+  <section class="card" id="cardFinal" hidden aria-labelledby="finalTitle">
+    <p class="winner-line" id="finalKicker">結果発表</p>
+    <h2 id="finalTitle">勝者は…</h2>
+    <p id="finalSub" style="margin-bottom:2px"></p>
+    <table class="score-table" id="finalTable"></table>
+    <button class="big-btn coral" id="rematchBtn">もう一度対戦</button>
+    <button class="ghost-btn" id="finalSetupBtn">設定に戻る</button>
+  </section>
+</div>
+
+<p class="sr-only" aria-live="polite" id="liveRegion"></p>
+
+<script>
+(function(){
+  "use strict";
+  var W = 720, H = 960, BALL_R = 26;
+  var $ = function(id){ return document.getElementById(id); };
+  var canvas = $("board"), ctx = canvas.getContext("2d");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- コース定義 ---------------- */
+  var COURSES = [
+    {
+      name:"はじめての坂道", par:35,
+      desc:"まずは基本。星はわざわざ遠回りした先にあるよ。欲張るか、安全に行くか。",
+      start:{x:110,y:855}, goal:{x:610,y:105},
+      walls:[
+        {x:-10,y:700,w:510,h:28},{x:220,y:520,w:510,h:28},
+        {x:-10,y:340,w:510,h:28},{x:220,y:180,w:510,h:28}
+      ],
+      holes:[{x:430,y:612,r:38},{x:250,y:432,r:38},{x:430,y:262,r:38},{x:305,y:95,r:36}],
+      stars:[{x:612,y:795},{x:105,y:612},{x:105,y:258}],
+      checkpoints:[{x:612,y:612},{x:108,y:432},{x:612,y:262}],
+      pegs:[{x:360,y:798,r:24},{x:360,y:432,r:24}],
+      ice:[], bumper:null, wind:false
+    },
+    {
+      name:"ぐるぐる渦巻き", par:45,
+      desc:"真ん中の通路では、しましまバンパーが行ったり来たり。タイミングを見てすり抜けよう。",
+      start:{x:612,y:855}, goal:{x:612,y:105},
+      walls:[
+        {x:140,y:760,w:590,h:28},{x:-10,y:580,w:590,h:28},
+        {x:140,y:400,w:590,h:28},{x:-10,y:220,w:590,h:28},
+        // 真ん中の四角は上の壁寄せ。下側に80pxの通路を確保（ボール直径52）
+        {x:330,y:618,w:62,h:62}
+      ],
+      holes:[{x:360,y:855,r:38},{x:448,y:672,r:38},{x:238,y:492,r:38},{x:448,y:312,r:38},{x:300,y:112,r:36}],
+      stars:[{x:105,y:672},{x:612,y:492},{x:105,y:312}],
+      checkpoints:[{x:108,y:672},{x:612,y:492},{x:108,y:312}],
+      pegs:[{x:360,y:160,r:24}],
+      ice:[],
+      bumper:{x:360,y:492,axis:"x",amp:175,speed:1.15,phase:0,r:34},
+      wind:false
+    },
+    {
+      name:"氷と風の山", par:55,
+      desc:"水色の氷の上は止まれない。ときどき横風も吹く。星は3つとも危険地帯の向こう側。",
+      start:{x:110,y:882}, goal:{x:612,y:88},
+      walls:[
+        {x:-10,y:800,w:470,h:28},{x:260,y:640,w:470,h:28},
+        {x:-10,y:480,w:470,h:28},{x:260,y:320,w:470,h:28},
+        {x:-10,y:170,w:470,h:28},
+        // 四角ブロックは上の壁寄せ。下側に70px以上の通路を確保（ボール直径52）
+        {x:326,y:676,w:68,h:44},{x:326,y:356,w:68,h:44},{x:326,y:206,w:68,h:44}
+      ],
+      holes:[
+        {x:305,y:882,r:38},{x:448,y:722,r:38},{x:238,y:562,r:38},
+        {x:448,y:402,r:38},{x:238,y:246,r:38},{x:368,y:88,r:36}
+      ],
+      stars:[{x:612,y:882},{x:105,y:562},{x:612,y:246}],
+      checkpoints:[{x:612,y:722},{x:108,y:562},{x:612,y:402},{x:108,y:246}],
+      pegs:[],
+      ice:[
+        {x:170,y:656,w:380,h:128},{x:170,y:336,w:380,h:128},{x:170,y:24,w:330,h:128}
+      ],
+      bumper:{x:360,y:562,axis:"x",amp:165,speed:1.35,phase:1.6,r:32},
+      wind:true
+    }
+  ];
+
+  var PLAYER_STYLE = [
+    {body:"#ffb066", ear:"#ff8a3d", light:"#fff3df", dark:"#9c4a12", cream:"#fff6e8", kind:"cat"},
+    {body:"#ffb3cd", ear:"#ff5d8f", light:"#fff0f5", dark:"#a12c56", cream:"#fff7fa", kind:"rabbit"}
+  ];
+
+  /* ---------------- 状態 ---------------- */
+  var mode = "versus";           // versus | solo
+  var matchLength = "full";      // full | short
+  var sensitivity = 1;
+  var players = [];
+  var courseList = [0,1,2];
+  var roundIdx = 0;              // courseList 内の位置
+  var turnOrder = [0,1];
+  var turnPos = 0;
+  var state = "setup";           // setup|turnIntro|countdown|playing|paused|result|final
+  var run = null;                // 現在のターンの記録
+  var ball = {x:110,y:855,vx:0,vy:0,scale:1,spin:0,
+              q:{w:1,x:0,y:0,z:0}, squash:0, squashAngle:0, dip:0};
+  var trail = [];
+  var confetti = [];
+  var effects = [];   // バンパー等の衝撃リング（盤面座標）
+  var particles = []; // 星・衝突の粒子（盤面座標）
+  var idleT = 0;
+
+  function currentCourse(){ return COURSES[courseList[roundIdx]]; }
+  function currentPlayerIdx(){ return turnOrder[turnPos]; }
+
+  /* ---------------- 入力（傾き／ドラッグ／キー） ---------------- */
+  var sensor = {seen:false, beta:0, gamma:0, neutralBeta:null, neutralGamma:null,
+                calibratedThisTurn:false, permission:"unknown", pendingCalibrate:false,
+                noEvents:false, lastError:"", instantDeny:false};
+  // 共有ページなどに埋め込まれて表示されているか。埋め込み（iframe）内では
+  // Safariがセンサー許可のポップアップを出さずに即拒否することがある。
+  var inFrame = false;
+  try{ inFrame = (window.self !== window.top); }catch(e){ inFrame = true; }
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isMobile = isIOS || /Android/.test(ua);
+  var inAppName =
+    /Line\//i.test(ua) ? "LINE" :
+    /Instagram/i.test(ua) ? "Instagram" :
+    /FBAN|FBAV/i.test(ua) ? "Facebook" :
+    /Twitter/i.test(ua) ? "X（Twitter）" :
+    /MicroMessenger/i.test(ua) ? "WeChat" : null;
+  var drag = {active:false, dx:0, dy:0, startX:0, startY:0};
+  var keys = {};
+  var inputVec = {x:0,y:0};
+  var lastTiltX = 99, lastTiltY = 99;
+
+  function onOrientation(e){
+    if(e.beta === null || e.gamma === null) return;
+    sensor.seen = true;
+    sensor.beta = e.beta; sensor.gamma = e.gamma;
+    if(sensor.noEvents){ sensor.noEvents = false; updateSensorUI(); }
+    if(sensor.permission === "unavailable"){
+      // 値が届いた＝このブラウザでも傾きが使える
+      sensor.permission = "not-needed";
+      updateSensorUI();
+      if(currentCard === "sensor") showCard("setup");
+    }
+    if(sensor.pendingCalibrate){
+      sensor.pendingCalibrate = false;
+      calibrate();
+    }
+    if(state === "turnIntro") updateCalibStatus();
+  }
+  window.addEventListener("deviceorientation", onOrientation);
+
+  function orientationPermissionApi(){
+    return (typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function")
+      ? DeviceOrientationEvent : null;
+  }
+  function motionPermissionApi(){
+    return (typeof DeviceMotionEvent !== "undefined" &&
+      typeof DeviceMotionEvent.requestPermission === "function")
+      ? DeviceMotionEvent : null;
+  }
+  function needsSensorPermission(){
+    return !!(orientationPermissionApi() || motionPermissionApi());
+  }
+  function sensorUnavailable(){
+    // iOS Safariには必ず requestPermission がある。無いのにiPhoneやアプリ内
+    // ブラウザなら、LINE等のアプリ内ブラウザで許可画面自体を出せない環境とみなす。
+    return !needsSensorPermission() && (isIOS || !!inAppName);
+  }
+  // 許可APIを1つ呼ぶ。戻り値は {result:"granted"|"denied"|例外名|"APIなし", ms}
+  // 呼び出し自体は同期的に行う（タップ処理の中で呼ばれる前提）。
+  function callPermissionApi(api){
+    if(!api) return Promise.resolve({result:"APIなし", ms:0});
+    var start = performance.now(), req = null;
+    try{ req = api.requestPermission(); }
+    catch(err){
+      return Promise.resolve({result:(err && err.name) || "Error",
+                              ms:Math.round(performance.now() - start)});
+    }
+    if(!req || typeof req.then !== "function"){
+      return Promise.resolve({result:"Error", ms:Math.round(performance.now() - start)});
+    }
+    return req.then(function(res){
+      return {result:(res === "granted") ? "granted" : "denied",
+              ms:Math.round(performance.now() - start)};
+    }).catch(function(err){
+      return {result:(err && err.name) || "Error",
+              ms:Math.round(performance.now() - start)};
+    });
+  }
+  // 呼び出し元のタップ処理の1行目から同期的にここへ来る前提。
+  // await・音再生・UI更新などを挟むとユーザー操作とみなされず
+  // NotAllowedError になるため、まず許可APIそのものを呼ぶ。
+  // 向き（DeviceOrientationEvent）と動き（DeviceMotionEvent）の両方を呼ぶ：
+  // 環境によっては片方だけでは許可が通らない／イベントが流れないため。
+  // 向きが即座に拒否された場合でも、タップの効力が残っているうちに
+  // 動き側も呼ぶ。向きが許可された場合は動き側も確認だけする
+  // （許可は共通なので、通常ポップアップは1回だけ）。
+  function requestSensor(){
+    var orientationApi = orientationPermissionApi();
+    var motionApi = motionPermissionApi();
+    sensor.instantDeny = false;
+    if(!orientationApi && !motionApi){
+      // 許可APIが無い環境（Android・PC、またはLINE等のアプリ内ブラウザ）
+      if(sensorUnavailable() && !sensor.seen){
+        sensor.permission = "unavailable";
+        sensor.instantDeny = true;
+        updateSensorUI();
+        return Promise.resolve(false);
+      }
+      if(sensor.permission === "unknown" || sensor.permission === "unavailable"){
+        sensor.permission = "not-needed";
+      }
+      updateSensorUI();
+      return Promise.resolve(true);
+    }
+    var first = orientationApi
+      ? callPermissionApi(orientationApi)
+      : Promise.resolve({result:"APIなし", ms:0});
+    return first.then(function(o){
+      if(!motionApi){
+        return {orientation:o, motion:{result:"APIなし", ms:0}};
+      }
+      return callPermissionApi(motionApi).then(function(m){
+        return {orientation:o, motion:m};
+      });
+    }).then(function(both){
+      var granted = both.orientation.result === "granted" ||
+                    both.motion.result === "granted";
+      var firstResult = orientationApi ? both.orientation : both.motion;
+      // 数百ms以内の拒否は、ポップアップが表示されずに拒否された可能性が高い
+      // （埋め込み表示でのブロック、または以前の拒否が記録されている場合）。
+      sensor.instantDeny = !granted && firstResult.ms < 400;
+      sensor.permission = granted ? "granted" : "denied";
+      sensor.lastError = granted ? "" :
+        (firstResult.result !== "denied" && firstResult.result !== "APIなし"
+          ? firstResult.result : "");
+      updateSensorUI();
+      return granted;
+    });
+  }
+  function waitForSensorEvent(timeoutMs){
+    return new Promise(function(resolve){
+      if(sensor.seen){ resolve(true); return; }
+      var waited = 0;
+      var iv = setInterval(function(){
+        waited += 100;
+        if(sensor.seen){ clearInterval(iv); resolve(true); }
+        else if(waited >= timeoutMs){ clearInterval(iv); resolve(false); }
+      }, 100);
+    });
+  }
+
+  function calibrate(){
+    if(!sensor.seen) return false;
+    sensor.neutralBeta = sensor.beta;
+    sensor.neutralGamma = sensor.gamma;
+    sensor.calibratedThisTurn = true;
+    return true;
+  }
+
+  function computeInput(){
+    var x = 0, y = 0;
+    if(drag.active){
+      x = clamp(drag.dx / 85, -1, 1);
+      y = clamp(drag.dy / 85, -1, 1);
+    } else if(keys.left || keys.right || keys.up || keys.down){
+      x = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      y = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+      var m = Math.hypot(x, y);
+      if(m > 1){ x /= m; y /= m; }
+    } else if(sensor.seen && sensor.neutralBeta !== null){
+      var maxDeg = 21 / sensitivity;
+      var dg = deadzone(sensor.gamma - sensor.neutralGamma, 1.6);
+      var db = deadzone(sensor.beta - sensor.neutralBeta, 1.6);
+      x = clamp(dg / maxDeg, -1, 1);
+      y = clamp(db / maxDeg, -1, 1);
+      var angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      if(angle === 90){ var t = x; x = -y; y = t; }
+      else if(angle === -90 || angle === 270){ var t2 = x; x = y; y = -t2; }
+      else if(angle === 180){ x = -x; y = -y; }
+    }
+    inputVec.x = x; inputVec.y = y;
+    if(Math.abs(x - lastTiltX) > 0.03 || Math.abs(y - lastTiltY) > 0.03){
+      lastTiltX = x; lastTiltY = y;
+      $("tiltDot").style.transform =
+        "translate(calc(-50% + " + (x * 13) + "px), calc(-50% + " + (y * 13) + "px))";
+    }
+    return inputVec;
+  }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function deadzone(v, dz){ return Math.abs(v) < dz ? 0 : v - Math.sign(v) * dz; }
+
+  canvas.addEventListener("pointerdown", function(e){
+    drag.active = true; drag.startX = e.clientX; drag.startY = e.clientY;
+    drag.dx = 0; drag.dy = 0;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function(e){
+    if(!drag.active) return;
+    drag.dx = e.clientX - drag.startX;
+    drag.dy = e.clientY - drag.startY;
+  });
+  function endDrag(){ drag.active = false; drag.dx = 0; drag.dy = 0; }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  var KEYMAP = {ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right",
+                ArrowUp:"up",w:"up",W:"up",ArrowDown:"down",s:"down",S:"down"};
+  window.addEventListener("keydown", function(e){
+    var k = KEYMAP[e.key];
+    if(k){ keys[k] = true; if(state === "playing") e.preventDefault(); }
+  });
+  window.addEventListener("keyup", function(e){
+    var k = KEYMAP[e.key];
+    if(k) keys[k] = false;
+  });
+
+  /* ---------------- 音 ---------------- */
+  var audioCtx = null, soundOn = true;
+  var noiseBuf = null, rollGain = null, rollFilter = null;
+  function ensureAudio(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    ensureRollSound();
+  }
+  function getNoiseBuf(){
+    if(noiseBuf || !audioCtx) return noiseBuf;
+    var len = audioCtx.sampleRate * 2;
+    noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    var data = noiseBuf.getChannelData(0), last = 0;
+    for(var i = 0; i < len; i++){
+      // 少し茶色寄りのノイズ（木の上を転がるゴロゴロ感）
+      var white = Math.random() * 2 - 1;
+      last = (last + 0.06 * white) / 1.06;
+      data[i] = last * 3.2;
+    }
+    return noiseBuf;
+  }
+  function ensureRollSound(){
+    if(!audioCtx || rollGain) return;
+    var src = audioCtx.createBufferSource();
+    src.buffer = getNoiseBuf(); src.loop = true;
+    rollFilter = audioCtx.createBiquadFilter();
+    rollFilter.type = "bandpass"; rollFilter.frequency.value = 320; rollFilter.Q.value = 0.7;
+    rollGain = audioCtx.createGain(); rollGain.gain.value = 0;
+    src.connect(rollFilter); rollFilter.connect(rollGain);
+    rollGain.connect(audioCtx.destination);
+    src.start();
+  }
+  function updateRollSound(speed, active){
+    if(!audioCtx || !rollGain) return;
+    var target = (soundOn && active && speed > 36)
+      ? Math.min(0.13, (speed - 36) / 700 * 0.15) : 0;
+    rollGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.07);
+    rollFilter.frequency.setTargetAtTime(240 + speed * 0.85, audioCtx.currentTime, 0.09);
+  }
+  function noiseBurst(dur, freq, vol, type){
+    if(!soundOn || !audioCtx) return;
+    var src = audioCtx.createBufferSource();
+    src.buffer = getNoiseBuf();
+    src.playbackRate.value = 1.6 + Math.random() * 0.5;
+    var f = audioCtx.createBiquadFilter();
+    f.type = type || "bandpass"; f.frequency.value = freq; f.Q.value = 0.9;
+    var g = audioCtx.createGain();
+    var t0 = audioCtx.currentTime;
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+    src.start(t0, Math.random() * 1.2); src.stop(t0 + dur + 0.02);
+  }
+  function clack(impact){
+    var k = clamp((impact || 260) / 720, 0, 1);
+    noiseBurst(0.045 + 0.04 * k, 1500 + 1900 * k, 0.04 + 0.15 * k);
+    tone(150 + 130 * k, 0.075, "sine", 0.03 + 0.08 * k, 0, 72);
+  }
+  function tone(freq, dur, type, vol, delay, slideTo){
+    if(!soundOn || !audioCtx) return;
+    var t0 = audioCtx.currentTime + (delay || 0);
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(vol || 0.12, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }
+  var sfx = {
+    click:function(){ tone(660, .07, "triangle", .08); },
+    count:function(){ tone(520, .12, "sine", .12); },
+    go:function(){ tone(880, .28, "sine", .14); tone(1320, .3, "sine", .08, .05); },
+    star:function(){ tone(1046, .12, "triangle", .14); tone(1568, .2, "triangle", .12, .08); },
+    fall:function(){ tone(620, .5, "sine", .14, 0, 120); },
+    thud:function(impact){ clack(impact); },
+    pop:function(impact){
+      var k = clamp((impact || 300) / 720, 0, 1);
+      noiseBurst(0.07, 900 + 700 * k, 0.10 + 0.12 * k);
+      tone(300 + 160 * k, 0.13, "square", 0.05 + 0.05 * k, 0, 110);
+      tone(880, 0.09, "triangle", 0.06, 0.01);
+    },
+    checkpoint:function(){ tone(784, .12, "triangle", .1); tone(1046, .16, "triangle", .1, .09); },
+    goal:function(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.32,"triangle",.14,i*.11); }); },
+    win:function(){ [523,659,784,1046,784,1046,1318].forEach(function(f,i){ tone(f,.36,"triangle",.14,i*.13); }); }
+  };
+  function buzz(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+  /* ---------------- スコア計算 ---------------- */
+  function scoreBreakdown(course, elapsed, stars, falls, retired){
+    if(retired){
+      var rTotal = Math.max(0, stars * 200 - falls * 100);
+      return {base:0, starPts:stars*200, timeBonus:0, fallPenalty:falls*100, total:rTotal, retired:true};
+    }
+    var base = 1000;
+    var starPts = stars * 250;
+    var timeBonus = Math.max(0, Math.round((course.par - elapsed) * 20));
+    var fallPenalty = falls * 150;
+    var total = Math.max(100, base + starPts + timeBonus - fallPenalty);
+    return {base:base, starPts:starPts, timeBonus:timeBonus, fallPenalty:fallPenalty, total:total, retired:false};
+  }
+  function fmtTime(sec){
+    var m = Math.floor(sec / 60), s = sec - m * 60;
+    return m + ":" + (s < 10 ? "0" : "") + s.toFixed(1);
+  }
+
+  /* ---------------- 画面遷移 ---------------- */
+  var overlay = $("overlay");
+  var cards = {sensor:$("cardSensor"), setup:$("cardSetup"), turn:$("cardTurn"),
+               result:$("cardResult"), pause:$("cardPause"), final:$("cardFinal")};
+  var currentCard = null;
+  function showCard(name){
+    currentCard = name;
+    Object.keys(cards).forEach(function(k){ cards[k].hidden = (k !== name); });
+    overlay.classList.toggle("show", !!name);
+  }
+  function announce(msg){ $("liveRegion").textContent = msg; }
+
+  /* 最初にセンサー許可を求める。許可が済んでから設定画面へ進むので、
+     ターン開始時には傾きの値が流れていて水平セットが確実に効く。 */
+  function iosPermissionSteps(){
+    // iOS 13以降、「設定」アプリにモーションのスイッチは無い。
+    // サイトごとに、ボタンタップ直後のSafariのポップアップで許可する方式。
+    return "<ol>" +
+      "<li>Safariでこのページを開く（LINEなどのアプリ内ブラウザなら、メニューから<b>「ブラウザで開く」</b>を選んでSafariへ移る）</li>" +
+      "<li>「センサーを許可する」をタップする</li>" +
+      "<li>Safariのポップアップで<b>「許可」</b>を選ぶ</li></ol>" +
+      "ポップアップが出ない・「許可しない」を選んでしまった場合は、ページを再読み込みして、もう一度「センサーを許可する」をタップしてね。";
+  }
+  function sensorHelpHtml(reason){
+    var browser = isIOS ? "Safari" : "ブラウザ（Chromeなど）";
+    var html = "";
+    if(inAppName){
+      html += "<b>" + inAppName + "のアプリ内ブラウザでは、傾きセンサーを許可できません。</b>" +
+        "画面のメニュー（「…」ボタン）から<b>「ブラウザで開く」</b>を選んで、" + browser + "で開き直してね。" +
+        "開き直したら「センサーを許可する」をタップして、ポップアップで<b>「許可」</b>を選んでください。";
+    } else if(reason === "unavailable"){
+      html += "<b>このブラウザでは傾きセンサーの許可画面を出せません。</b>" +
+        browser + "でこのページを開き直して、「センサーを許可する」をタップし、ポップアップで<b>「許可」</b>を選んでね。";
+    } else if(reason === "no-events"){
+      html += "<b>許可はされましたが、傾きセンサーの値が届いていません。</b>" +
+        "スマホを少し傾けてみてね。届かないときは、次を試してね。";
+      if(isIOS) html += iosPermissionSteps();
+      else html += "ページを再読み込みして、もう一度「センサーを許可する」をタップし、ポップアップで<b>「許可」</b>を選んでください。";
+    } else if(sensor.instantDeny && inFrame){
+      // ポップアップが出ずに即拒否＋埋め込み表示：共有ページの埋め込みでは
+      // Safariが許可ポップアップを出せない可能性が高い。Safariで開き直しても
+      // 埋め込みのままなら結果は同じなので、その旨を正直に伝える。
+      html += "<b>ポップアップが出ずに、すぐに拒否されました。</b>" +
+        "このゲームは共有ページの中に埋め込まれて表示されていて、その埋め込み表示では" +
+        "Safariが傾きセンサーの許可ポップアップを出せない可能性が高いです。" +
+        "Safariで開き直しても、埋め込み表示のままでは同じ結果になります。" +
+        "この場合は傾き操作は使えないので、画面ドラッグで遊んでね。";
+    } else if(sensor.instantDeny && isIOS){
+      // ポップアップが出ずに即拒否＋単独ページ：以前「許可しない」を選んだ
+      // 記録が残っていて、Safariが再び聞かない可能性が高い。
+      html += "<b>ポップアップが出ずに、すぐに拒否されました。</b>" +
+        "前にこのサイトで「許可しない」を選んだ記録が残っていて、Safariがもう一度聞いていない可能性があります。" +
+        "「設定」アプリに探すスイッチはありません。次を順に試してね。" +
+        "<ol><li>ページを再読み込みして、もう一度「センサーを許可する」をタップする</li>" +
+        "<li>Safariを完全に終了してから、このページを開き直してタップする</li>" +
+        "<li>それでも出ない場合は、iPhoneの「設定 → Safari → 詳細 → Webサイトデータ」でこのサイトのデータを削除してから開き直す（ログイン状態などが消える場合があります）</li></ol>";
+    } else if(isIOS){
+      html += "<b>許可されませんでした。</b>「設定」アプリに探すスイッチはなく、許可はこのページのボタンから行います。";
+      html += iosPermissionSteps();
+    } else {
+      html += "<b>許可されませんでした。</b>ページを再読み込みして、もう一度「センサーを許可する」をタップし、ポップアップで<b>「許可」</b>を選んでね。";
+    }
+    if(sensor.lastError){
+      html += '<div class="err">エラー情報：' + escapeHtml(sensor.lastError) + "</div>";
+    }
+    html += "<div>このまま画面ドラッグでも遊べます。</div>";
+    return html;
+  }
+  function updateSensorUI(){
+    var status = $("setupSensorStatus"), btn = $("setupSensorBtn");
+    var gate = $("sensorStatus");
+    var helps = [$("sensorHelp"), $("setupSensorHelp")];
+    var helpHtml = "";
+    btn.hidden = true;
+    $("sensorAllowBtn").style.display = "";
+    gate.classList.remove("ng");
+    if(sensor.permission === "granted" && sensor.noEvents){
+      status.innerHTML = "傾きセンサー：<b>許可済みですが、値が届いていません</b>。";
+      btn.textContent = "もう一度試す"; btn.hidden = false;
+      gate.textContent = "許可されましたが、傾きセンサーの値が届いていません。";
+      gate.classList.add("ng");
+      helpHtml = sensorHelpHtml("no-events");
+    } else if(sensor.permission === "granted"){
+      status.innerHTML = "傾きセンサー：<b>許可済み</b>。スマホを傾けて転がせます。";
+      gate.textContent = "許可されました。ありがとう！";
+    } else if(sensor.permission === "denied"){
+      status.innerHTML = "傾きセンサー：<b>許可されませんでした</b>。画面ドラッグでも遊べます。";
+      btn.textContent = "もう一度試す"; btn.hidden = false;
+      gate.textContent = "許可されませんでした。下の案内を確認してね。";
+      gate.classList.add("ng");
+      helpHtml = sensorHelpHtml("denied");
+    } else if(sensor.permission === "unavailable"){
+      status.innerHTML = "傾きセンサー：<b>このブラウザでは使えません</b>。画面ドラッグでも遊べます。";
+      gate.textContent = "このブラウザでは傾きセンサーを許可できません。";
+      gate.classList.add("ng");
+      helpHtml = sensorHelpHtml("unavailable");
+    } else if(sensor.permission === "skipped"){
+      status.innerHTML = "傾きセンサー：<b>オフ</b>（画面ドラッグ操作）。";
+      btn.textContent = "やっぱり許可する"; btn.hidden = false;
+    } else if(sensor.permission === "not-needed"){
+      if(sensor.noEvents){
+        status.innerHTML = "傾きセンサー：<b>値が届いていません</b>。画面ドラッグでも遊べます。";
+        helpHtml = sensorHelpHtml("no-events");
+      } else {
+        status.innerHTML = (typeof DeviceOrientationEvent === "undefined")
+          ? "傾きセンサー：<b>この端末では使えません</b>。画面ドラッグ／矢印キーで遊べます。"
+          : "傾きセンサー：<b>許可は不要</b>です。対応端末では傾けて転がせます。";
+      }
+    } else {
+      status.innerHTML = "傾きセンサー：<b>まだ許可されていません</b>。";
+      btn.textContent = "センサーを許可"; btn.hidden = false;
+      if(inAppName) helpHtml = sensorHelpHtml("denied");
+    }
+    helps.forEach(function(el){
+      el.innerHTML = helpHtml;
+      el.hidden = !helpHtml;
+    });
+  }
+  // タップ処理の1行目で許可リクエストを同期的に呼ぶ（音やUI操作を挟まない）
+  function askSensorFirst(){
+    var req = requestSensor();
+    var allowBtn = $("sensorAllowBtn"), skipBtn = $("sensorSkipBtn");
+    ensureAudio();
+    allowBtn.disabled = true; skipBtn.disabled = true;
+    $("sensorStatus").textContent = "許可の確認中…";
+    $("sensorStatus").classList.remove("ng");
+    req.then(function(granted){
+      if(!granted){
+        allowBtn.disabled = false; skipBtn.disabled = false;
+        // requestSensor() が同期で unavailable／denied を確定した場合、その案内表示は
+        // 直後の「許可の確認中…」で上書きされている。ここで再表示して復旧する。
+        updateSensorUI();
+        announce("傾きセンサーは許可されませんでした。画面ドラッグでも遊べます。");
+        return;
+      }
+      $("sensorStatus").textContent = "許可されました。傾きが届くか確認中…";
+      waitForSensorEvent(1800).then(function(seen){
+        allowBtn.disabled = false; skipBtn.disabled = false;
+        if(seen){
+          sensor.noEvents = false;
+          updateSensorUI();
+          sfx.checkpoint(); buzz(25);
+          announce("傾きセンサーが許可されました。");
+          setTimeout(function(){ showCard("setup"); }, 500);
+        } else {
+          sensor.noEvents = true;
+          updateSensorUI();
+          announce("許可されましたが、傾きセンサーの値が届いていません。案内を確認してください。");
+        }
+      });
+    });
+  }
+
+  function updateHUD(){
+    var solo = (mode === "solo");
+    $("hudTop").classList.toggle("solo", solo);
+    $("chip2").style.display = solo ? "none" : "";
+    if(players[0]){
+      $("hudName1").textContent = players[0].name;
+      $("hudScore1").textContent = players[0].total;
+    }
+    if(players[1]){
+      $("hudName2").textContent = players[1].name;
+      $("hudScore2").textContent = players[1].total;
+    }
+    $("hudCourse").textContent = "コース " + (roundIdx + 1) + " / " + courseList.length;
+    var activeIdx = (state === "playing" || state === "countdown" || state === "paused" || state === "turnIntro")
+      ? currentPlayerIdx() : -1;
+    $("chip1").classList.toggle("active", activeIdx === 0);
+    $("chip2").classList.toggle("active", activeIdx === 1);
+    var starsGot = run ? run.stars : 0;
+    var starHtml = "";
+    for(var i = 0; i < 3; i++){
+      starHtml += (i < starsGot) ? "★" : '<span class="off">★</span>';
+    }
+    $("hudStars").innerHTML = starHtml;
+    $("hudFalls").textContent = run ? run.falls : 0;
+    if(run && (state === "playing" || state === "paused" || state === "countdown")){
+      $("hudTimer").textContent = fmtTime(run.elapsed);
+      $("hudLive").textContent = scoreBreakdown(currentCourse(), run.elapsed, run.stars, run.falls, false).total;
+    } else {
+      $("hudTimer").textContent = "0:00.0";
+      $("hudLive").textContent = "—";
+    }
+    $("pauseBtn").disabled = (state !== "playing");
+  }
+
+  function resetBallToStart(){
+    var c = currentCourse();
+    ball.x = c.start.x; ball.y = c.start.y;
+    ball.vx = 0; ball.vy = 0; ball.scale = 1; ball.spin = 0;
+    ball.q = {w:1,x:0,y:0,z:0}; ball.squash = 0; ball.dip = 0;
+    trail = [];
+  }
+
+  function setupTurn(){
+    state = "turnIntro";
+    var c = currentCourse();
+    var pIdx = currentPlayerIdx();
+    run = {
+      player:pIdx, elapsed:0, stars:0, falls:0,
+      starsTaken:c.stars.map(function(){ return false; }),
+      checkpointIdx:-1, respawn:{x:c.start.x, y:c.start.y},
+      falling:0, fallHole:null, invuln:0, startStamp:0, pauseStamp:0
+    };
+    sensor.calibratedThisTurn = false;
+    sensor.pendingCalibrate = false;
+    resetBallToStart();
+    $("turnCourseLabel").textContent =
+      "コース " + (roundIdx + 1) + " / " + courseList.length +
+      (mode === "versus" ? (turnPos === 0 ? "（先攻）" : "（後攻）") : "");
+    $("turnTitle").textContent = c.name;
+    $("turnDesc").textContent = c.desc;
+    $("turnName").textContent = players[pIdx].name;
+    $("turnAvatar").innerHTML = avatarSvg(pIdx, 56);
+    $("turnPass").textContent = (mode === "versus" && turnPos === 1)
+      ? "スマホを渡してね。相手の記録を超えられるかな？"
+      : "スマホを持って、持ちやすい角度で構えてね。";
+    var meta = "";
+    meta += '<span class="meta-pill">目安タイム <b>' + c.par + '秒</b></span>';
+    meta += '<span class="meta-pill">星 <b>3つ</b>（各+250）</span>';
+    meta += '<span class="meta-pill">穴 <b>' + c.holes.length + '個</b>（落下−150）</span>';
+    if(c.wind) meta += '<span class="meta-pill">横風あり</span>';
+    if(c.bumper) meta += '<span class="meta-pill">動くバンパーあり</span>';
+    $("turnMeta").innerHTML = meta;
+    updateCalibStatus();
+    showCard("turn");
+    updateHUD();
+    announce(players[pIdx].name + "の番です。コース「" + c.name + "」");
+  }
+
+  function avatarSvg(idx, size){
+    if(idx === 0){
+      return '<svg class="avatar" style="width:' + size + 'px;height:' + size + 'px" viewBox="0 0 48 48" aria-hidden="true">' +
+        '<ellipse cx="24" cy="44" rx="15" ry="3.4" fill="rgba(60,32,8,.35)"/>' +
+        '<path d="M10 16 L8 4 L20 10 Z" fill="#e06f22"/><path d="M38 16 L40 4 L28 10 Z" fill="#e06f22"/>' +
+        '<path d="M12 14 L11 8 L17 11 Z" fill="#ffd7de"/><path d="M36 14 L37 8 L31 11 Z" fill="#ffd7de"/>' +
+        '<circle cx="24" cy="27" r="17" fill="url(#catFur)"/>' +
+        '<path d="M19 12 q1 4 0 7 M24 11 q0 4 0 7 M29 12 q-1 4 0 7" stroke="rgba(156,74,18,.65)" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="17" cy="17" rx="6" ry="3.6" fill="rgba(255,255,255,.75)" transform="rotate(-24 17 17)"/>' +
+        '<circle cx="18" cy="25" r="2.4" fill="#173042"/><circle cx="30" cy="25" r="2.4" fill="#173042"/>' +
+        '<path d="M21 31 Q24 34 27 31" stroke="#173042" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="13" cy="30" r="3" fill="#ff9d9d" opacity=".8"/><circle cx="35" cy="30" r="3" fill="#ff9d9d" opacity=".8"/></svg>';
+    }
+    return '<svg class="avatar" style="width:' + size + 'px;height:' + size + 'px" viewBox="0 0 48 48" aria-hidden="true">' +
+      '<ellipse cx="16" cy="10" rx="5" ry="10" fill="#ff5d8f" transform="rotate(-10 16 10)"/>' +
+      '<ellipse cx="32" cy="10" rx="5" ry="10" fill="#ff5d8f" transform="rotate(10 32 10)"/>' +
+      '<ellipse cx="16" cy="11" rx="2.4" ry="6.4" fill="#ffd3e2" transform="rotate(-10 16 11)"/>' +
+      '<ellipse cx="32" cy="11" rx="2.4" ry="6.4" fill="#ffd3e2" transform="rotate(10 32 11)"/>' +
+      '<ellipse cx="24" cy="45" rx="14" ry="3.2" fill="rgba(60,32,8,.35)"/>' +
+      '<circle cx="24" cy="30" r="16" fill="url(#rabbitFur)"/>' +
+      '<ellipse cx="17" cy="20" rx="5.6" ry="3.4" fill="rgba(255,255,255,.75)" transform="rotate(-24 17 20)"/>' +
+      '<circle cx="18" cy="28" r="2.4" fill="#173042"/><circle cx="30" cy="28" r="2.4" fill="#173042"/>' +
+      '<path d="M21 34 Q24 37 27 34" stroke="#173042" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="13" cy="33" r="3" fill="#ff8fab" opacity=".85"/><circle cx="35" cy="33" r="3" fill="#ff8fab" opacity=".85"/></svg>';
+  }
+
+  function updateCalibStatus(){
+    var el = $("calibStatus");
+    if(sensor.calibratedThisTurn){
+      el.textContent = "水平セット完了。そのままの角度でスタートしてね。";
+    } else if(sensor.permission === "denied" || sensor.permission === "unavailable"){
+      el.textContent = inAppName
+        ? "傾きセンサーを許可できませんでした。" + inAppName + "のメニューから「ブラウザで開く」で" +
+          (isIOS ? "Safari" : "ブラウザ") + "で開き直してね。そのまま画面ドラッグでも遊べます。"
+        : (sensor.instantDeny && inFrame)
+        ? "ポップアップが出ずに拒否されました。共有ページの埋め込み表示では、Safariが傾きセンサーの許可を出せない可能性が高いです。そのまま画面ドラッグで遊んでね。"
+        : "傾きセンサーを許可できませんでした。" + (isIOS ? "Safari" : "ブラウザ") + "で開き直して「センサーを許可する」をタップし、ポップアップで「許可」を選んでね。ポップアップが出ない・拒否してしまった場合は、ページを再読み込みしてもう一度タップしてね。そのまま画面ドラッグでも遊べます。";
+    } else if(sensor.permission === "skipped"){
+      el.textContent = "センサーはオフです。画面ドラッグ／矢印キーで転がしてね（下のボタンで許可し直すこともできます）。";
+    } else if(sensor.noEvents){
+      el.textContent = "許可はされましたが、傾きセンサーの値が届いていません。スマホを少し傾けてみてね。届かない場合は、ページを再読み込みして「センサーを許可する」をタップし、ポップアップで「許可」を選ぶか、画面ドラッグで遊んでね。";
+    } else if(sensor.seen){
+      el.textContent = "傾きセンサーOK。スタートした瞬間の角度が「水平」になります。";
+    } else if(sensor.pendingCalibrate){
+      el.textContent = "傾きを検出したら、その角度を「水平」にセットします…";
+    } else {
+      el.textContent = "傾きセンサーの値を待っています。スマホを少し動かしてみてね。画面ドラッグでも遊べます。";
+    }
+  }
+
+  // 許可は最初に済んでいるはず。未確認のときだけここで聞き、オフ（不許可／
+  // スキップ）を選んだ人には繰り返し求めない。リクエストは1行目で同期的に呼ぶ。
+  function startRun(){
+    var gate = (sensor.permission === "unknown") ? requestSensor() : Promise.resolve(sensor.permission === "granted");
+    ensureAudio();
+    gate.then(function(){
+      if(sensor.seen && !sensor.calibratedThisTurn) calibrate();
+      else if(!sensor.seen && sensor.permission !== "denied" && sensor.permission !== "skipped"){
+        // 許可直後でまだ値が来ていない場合は、最初の値で水平セットする
+        sensor.pendingCalibrate = true;
+      }
+      showCard(null);
+      state = "countdown";
+      resetBallToStart();
+      updateHUD();
+      var cd = $("countdown");
+      var steps = ["3","2","1","GO!"];
+      var i = 0;
+      cd.classList.add("show");
+      function tick(){
+        if(state !== "countdown"){ cd.classList.remove("show"); return; }
+        if(i < steps.length){
+          cd.textContent = steps[i];
+          if(steps[i] === "GO!") sfx.go(); else sfx.count();
+          i++;
+          setTimeout(tick, steps[i-1] === "GO!" ? 420 : 650);
+        } else {
+          cd.classList.remove("show");
+          state = "playing";
+          run.startStamp = performance.now();
+          run.elapsed = 0;
+          updateHUD();
+        }
+      }
+      tick();
+    });
+  }
+
+  function finishRun(retired){
+    state = "result";
+    var c = currentCourse();
+    var pIdx = currentPlayerIdx();
+    var bd = scoreBreakdown(c, run.elapsed, run.stars, run.falls, retired);
+    players[pIdx].total += bd.total;
+    players[pIdx].results[roundIdx] = {
+      score:bd.total, time:run.elapsed, stars:run.stars, falls:run.falls, retired:retired
+    };
+    if(!retired){ sfx.goal(); buzz([60,40,60]); }
+    $("resultTitle").textContent = retired ? "リタイア…" : "ゴール！";
+    $("resultSub").textContent = players[pIdx].name + " ・ " + c.name +
+      (retired ? "" : " ・ タイム " + fmtTime(run.elapsed));
+    var rows = "";
+    if(retired){
+      rows += row("集めた星（" + run.stars + "個 × 200）", "+" + bd.starPts);
+      rows += row("落下（" + run.falls + "回 × 100）", "−" + bd.fallPenalty);
+    } else {
+      rows += row("基本点", "+" + bd.base);
+      rows += row("星（" + run.stars + "個 × 250）", "+" + bd.starPts);
+      rows += row("タイムボーナス（目安" + c.par + "秒）", "+" + bd.timeBonus);
+      rows += row("落下（" + run.falls + "回 × 150）", "−" + bd.fallPenalty);
+    }
+    rows += '<tr class="total"><td>このコースの得点</td><td>' + bd.total + ' 点</td></tr>';
+    rows += row("合計スコア", players[pIdx].total + " 点");
+    $("resultTable").innerHTML = rows;
+
+    var isLastTurnOfRound = (turnPos === turnOrder.length - 1);
+    var isLastRound = (roundIdx === courseList.length - 1);
+    var nextLabel;
+    if(!isLastTurnOfRound){
+      nextLabel = players[turnOrder[turnPos + 1]].name + "の番へ";
+    } else if(!isLastRound){
+      nextLabel = "つぎのコースへ";
+    } else {
+      nextLabel = mode === "versus" ? "結果発表！" : "結果を見る";
+    }
+    $("nextBtn").textContent = nextLabel;
+    showCard("result");
+    updateHUD();
+    announce(players[pIdx].name + "、" + bd.total + "点。合計" + players[pIdx].total + "点。");
+    function row(label, val){ return "<tr><td>" + label + "</td><td>" + val + "</td></tr>"; }
+  }
+
+  function advance(){
+    var isLastTurnOfRound = (turnPos === turnOrder.length - 1);
+    if(!isLastTurnOfRound){
+      turnPos++;
+      setupTurn();
+      return;
+    }
+    if(roundIdx < courseList.length - 1){
+      roundIdx++;
+      turnPos = 0;
+      // 先攻を交代して公平に
+      turnOrder = (mode === "versus" && roundIdx % 2 === 1) ? [1,0] : [0];
+      if(mode === "versus" && roundIdx % 2 === 0) turnOrder = [0,1];
+      setupTurn();
+      return;
+    }
+    showFinal();
+  }
+
+  function showFinal(){
+    state = "final";
+    run = null;
+    var title, sub;
+    if(mode === "solo"){
+      title = players[0].name + "、おつかれさま！";
+      sub = "合計 " + players[0].total + " 点。星を全部集めて、落下ゼロを目指そう。";
+      $("finalKicker").textContent = "練習結果";
+    } else {
+      var a = players[0], b = players[1];
+      $("finalKicker").textContent = "結果発表";
+      if(a.total === b.total){
+        title = "まさかの同点！";
+        sub = "2人とも " + a.total + " 点。もう一戦で決着つけよう。";
+      } else {
+        var winner = a.total > b.total ? a : b;
+        var loser = a.total > b.total ? b : a;
+        title = winner.name + " の勝ち！";
+        sub = winner.total + " 点 対 " + loser.total + " 点（" +
+              (winner.total - loser.total) + "点差）";
+      }
+      sfx.win(); buzz([80,50,80,50,160]);
+      if(!reducedMotion) spawnConfetti();
+    }
+    $("finalTitle").textContent = title;
+    $("finalSub").textContent = sub;
+
+    var html = "<tr><th>コース</th>";
+    players.forEach(function(p){ html += "<th>" + escapeHtml(p.name) + "</th>"; });
+    html += "</tr>";
+    courseList.forEach(function(ci, ri){
+      html += "<tr><td>" + COURSES[ci].name + "</td>";
+      players.forEach(function(p){
+        var r = p.results[ri];
+        html += "<td>" + (r ? r.score + "点" +
+          '<br><span style="color:var(--muted);font-size:12px">' +
+          (r.retired ? "リタイア" : fmtTime(r.time)) + " ・ 星" + r.stars + " ・ 落下" + r.falls +
+          "</span>" : "—") + "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "<tr><td>合計</td>";
+    players.forEach(function(p){ html += "<td>" + p.total + "点</td>"; });
+    html += "</tr>";
+    $("finalTable").innerHTML = html;
+    showCard("final");
+    updateHUD();
+    announce(title + " " + sub);
+  }
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, function(ch){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+    });
+  }
+
+  // 何らかの理由で最初の許可ステップを通っていない場合の保険。
+  // リクエストはタップ処理の1行目で同期的に呼ぶ（iOSの要件）。
+  function startMatch(){
+    var req = (sensor.permission === "unknown" && needsSensorPermission()) ? requestSensor() : null;
+    if(req){
+      ensureAudio();
+      req.then(function(){ beginMatch(); });
+      return;
+    }
+    ensureAudio();
+    beginMatch();
+  }
+  function beginMatch(){
+    sfx.click();
+    var n1 = $("name1").value.trim() || "プレイヤー1";
+    var n2 = $("name2").value.trim() || "プレイヤー2";
+    players = [{name:n1, total:0, results:[]}];
+    if(mode === "versus") players.push({name:n2, total:0, results:[]});
+    courseList = (matchLength === "short") ? [0] : [0,1,2];
+    roundIdx = 0; turnPos = 0;
+    turnOrder = (mode === "versus") ? [0,1] : [0];
+    confetti = [];
+    setupTurn();
+  }
+
+  function backToSetup(){
+    state = "setup";
+    run = null;
+    sensor.pendingCalibrate = false;
+    roundIdx = 0;
+    courseList = (matchLength === "short") ? [0] : [0,1,2];
+    resetBallToStart();
+    showCard("setup");
+    updateHUD();
+  }
+
+  /* ---------------- 物理 ---------------- */
+  var lastThud = 0;
+  function thud(impact){
+    var now = performance.now();
+    if(now - lastThud > 90){ lastThud = now; sfx.thud(impact); }
+  }
+  function spawnRing(x, y, colorPrefix, maxR){
+    effects.push({x:x, y:y, born:performance.now(), color:colorPrefix, maxR:maxR});
+    if(effects.length > 24) effects.shift();
+  }
+  function spawnParticles(x, y, n, colorPrefix, speed){
+    for(var i = 0; i < n; i++){
+      var a = Math.random() * Math.PI * 2;
+      var v = speed * (0.35 + Math.random() * 0.85);
+      particles.push({x:x, y:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 40,
+                      born:performance.now(), life:340 + Math.random() * 320,
+                      size:2.4 + Math.random() * 3.6, color:colorPrefix});
+    }
+    if(particles.length > 160) particles.splice(0, particles.length - 160);
+  }
+  /* 滑らずに転がる球の回転：角速度 ω = (n × v) / r（n は盤面の法線 +z）。
+     姿勢はクォータニオンで保持し、表面の模様がそのまま回っていく。 */
+  function qRotateBall(dt){
+    var sp = Math.hypot(ball.vx, ball.vy);
+    if(sp < 0.5 || dt <= 0) return;
+    var ox = -ball.vy / BALL_R, oy = ball.vx / BALL_R;
+    var om = Math.hypot(ox, oy), ang = om * dt;
+    var s = Math.sin(ang / 2) / om;
+    var dw = Math.cos(ang / 2), dx = ox * s, dy = oy * s;
+    var q = ball.q;
+    var nw = dw * q.w - dx * q.x - dy * q.y;
+    var nx = dw * q.x + dx * q.w + dy * q.z;
+    var ny = dw * q.y - dx * q.z + dy * q.w;
+    var nz = dw * q.z + dx * q.y - dy * q.x;
+    var len = Math.hypot(nw, nx, ny, nz) || 1;
+    ball.q = {w:nw / len, x:nx / len, y:ny / len, z:nz / len};
+  }
+  function registerImpact(nx, ny, impact, kind){
+    if(impact < 140) return;
+    ball.squash = Math.min(0.24, impact / 2400);
+    ball.squashAngle = Math.atan2(ny, nx);
+    if(kind === "bumper"){
+      sfx.pop(impact); buzz(18);
+      spawnRing(ball.x, ball.y, "rgba(255,122,80,", 92);
+      spawnParticles(ball.x - nx * BALL_R, ball.y - ny * BALL_R, 8, "rgba(255,190,110,", 170);
+    } else {
+      thud(impact);
+      if(impact > 360){
+        spawnParticles(ball.x - nx * BALL_R, ball.y - ny * BALL_R, 6, "rgba(216,178,118,", 100);
+      }
+    }
+  }
+  /* 法線方向は反発係数で跳ね返し、接線方向は摩擦で少し失う */
+  function collidePlane(nx, ny, restitution, tangFriction, kind){
+    var vn = ball.vx * nx + ball.vy * ny;
+    if(vn >= 0) return;
+    var impact = -vn;
+    var tx = -ny, ty = nx;
+    // 接線摩擦は衝突の強さに比例させる（壁に沿って滑る接地で
+    // 240Hzぶん摩擦が重なって張り付くのを防ぐ）
+    var tangK = 1 - (1 - tangFriction) * clamp(impact / 260, 0, 1);
+    var vt = (ball.vx * tx + ball.vy * ty) * tangK;
+    var vn2 = impact * restitution;
+    if(vn2 < 30) vn2 = 0; // 弱い跳ね返りは接地として吸収（震え防止）
+    ball.vx = nx * vn2 + tx * vt;
+    ball.vy = ny * vn2 + ty * vt;
+    registerImpact(nx, ny, impact, kind || "wall");
+  }
+  function collideRect(r){
+    var cx = clamp(ball.x, r.x, r.x + r.w);
+    var cy = clamp(ball.y, r.y, r.y + r.h);
+    var dx = ball.x - cx, dy = ball.y - cy;
+    var d2 = dx * dx + dy * dy;
+    if(d2 >= BALL_R * BALL_R) return;
+    if(d2 < 0.0001){
+      var left = ball.x - r.x, right = r.x + r.w - ball.x;
+      var top = ball.y - r.y, bottom = r.y + r.h - ball.y;
+      var m = Math.min(left, right, top, bottom);
+      if(m === left){ ball.x = r.x - BALL_R; collidePlane(-1, 0, 0.52, 0.93); }
+      else if(m === right){ ball.x = r.x + r.w + BALL_R; collidePlane(1, 0, 0.52, 0.93); }
+      else if(m === top){ ball.y = r.y - BALL_R; collidePlane(0, -1, 0.52, 0.93); }
+      else { ball.y = r.y + r.h + BALL_R; collidePlane(0, 1, 0.52, 0.93); }
+      return;
+    }
+    var d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+    ball.x = cx + nx * BALL_R;
+    ball.y = cy + ny * BALL_R;
+    collidePlane(nx, ny, 0.52, 0.93);
+  }
+  function collideCircle(cx, cy, cr, cvx, cvy, restitution, tangFriction, kind){
+    var dx = ball.x - cx, dy = ball.y - cy;
+    var minD = BALL_R + cr;
+    var d = Math.hypot(dx, dy);
+    if(d >= minD || d < 0.0001) return;
+    var nx = dx / d, ny = dy / d;
+    ball.x = cx + nx * minD;
+    ball.y = cy + ny * minD;
+    var rvx = ball.vx - cvx, rvy = ball.vy - cvy;
+    var vn = rvx * nx + rvy * ny;
+    if(vn >= 0) return;
+    var impact = -vn;
+    var tx = -ny, ty = nx;
+    var tangK = 1 - (1 - tangFriction) * clamp(impact / 260, 0, 1);
+    var vt = (rvx * tx + rvy * ty) * tangK;
+    var vn2 = impact * restitution;
+    if(kind === "bumper"){
+      // ピンボールのポップバンパー：当たると能動的に弾き飛ばす
+      vn2 += 290 + Math.min(230, impact * 0.38);
+    } else if(vn2 < 30){
+      vn2 = 0;
+    }
+    ball.vx = cvx + nx * vn2 + tx * vt;
+    ball.vy = cvy + ny * vn2 + ty * vt;
+    registerImpact(nx, ny, impact, kind);
+  }
+
+  /* ボールの中心が氷の区画の上にあるか（摩擦の切り替えに使う） */
+  function onIce(c){
+    for(var i = 0; i < c.ice.length; i++){
+      var r = c.ice[i];
+      if(ball.x >= r.x && ball.x <= r.x + r.w &&
+         ball.y >= r.y && ball.y <= r.y + r.h) return true;
+    }
+    return false;
+  }
+  /* 横風の状態：穏やか→予告（2秒）→突風（3秒）を繰り返し、向きは交互に変わる */
+  function windState(c, elapsed){
+    if(!c.wind) return {phase:"calm", dir:1};
+    var period = 15;
+    var cycle = Math.floor(elapsed / period);
+    var t = elapsed - cycle * period;
+    var dir = (cycle % 2 === 0) ? 1 : -1;
+    if(t >= 8 && t < 10) return {phase:"warn", dir:dir};
+    if(t >= 10 && t < 13) return {phase:"gust", dir:dir};
+    return {phase:"calm", dir:dir};
+  }
+  /* 動くバンパーの現在位置と速度（正弦運動）。衝突の相対速度に使う */
+  function bumperPos(c, elapsed){
+    var b = c.bumper;
+    var ang = elapsed * b.speed + b.phase;
+    var offset = Math.sin(ang) * b.amp;
+    var vel = Math.cos(ang) * b.amp * b.speed;
+    if(b.axis === "y"){
+      return {x:b.x, y:b.y + offset, r:b.r, vx:0, vy:vel};
+    }
+    return {x:b.x + offset, y:b.y, r:b.r, vx:vel, vy:0};
+  }
+
+  function stepPhysics(dt){
+    var c = currentCourse();
+    run.elapsed = (performance.now() - run.startStamp) / 1000;
+
+    if(run.falling > 0){
+      run.falling -= dt;
+      ball.scale = Math.max(0, run.falling / 0.45);
+      // 落ちながらも回転は続く（勢いが残ったまま吸い込まれる）
+      var fdamp = Math.exp(-2.6 * dt);
+      ball.vx *= fdamp; ball.vy *= fdamp;
+      qRotateBall(dt);
+      if(run.fallHole){
+        ball.x += (run.fallHole.x - ball.x) * Math.min(1, dt * 10);
+        ball.y += (run.fallHole.y - ball.y) * Math.min(1, dt * 10);
+      }
+      if(run.falling <= 0){
+        ball.x = run.respawn.x; ball.y = run.respawn.y;
+        ball.vx = 0; ball.vy = 0; ball.scale = 1; ball.spin = 0;
+        ball.q = {w:1,x:0,y:0,z:0}; ball.dip = 0; ball.squash = 0;
+        run.invuln = 1.0;
+        trail = [];
+      }
+      updateWindBanner(c);
+      return;
+    }
+    if(run.invuln > 0) run.invuln -= dt;
+
+    var inp = computeInput();
+    var ice = onIce(c);
+    // 傾けた盤面の重力成分。氷でも重力は同じで、違うのは摩擦だけ。
+    var accel = 1320;
+    ball.vx += inp.x * accel * dt;
+    ball.vy += inp.y * accel * dt;
+
+    var wind = windState(c, run.elapsed);
+    if(wind.phase === "gust") ball.vx += wind.dir * 520 * dt;
+    updateWindBanner(c, wind);
+
+    var speed = Math.hypot(ball.vx, ball.vy);
+    // 穴の縁では吸い込まれる。速ければ縁をかすめて飛び越えられる。
+    ball.dip = 0;
+    if(run.invuln <= 0){
+      for(var hi = 0; hi < c.holes.length; hi++){
+        var hole = c.holes[hi];
+        var hdx = hole.x - ball.x, hdy = hole.y - ball.y;
+        var hd = Math.hypot(hdx, hdy);
+        var reach = hole.r + BALL_R * 0.5;
+        if(hd < reach && hd > 0.01){
+          var k = 1 - hd / reach;
+          var pull = 700 * k + 2500 * k * k;
+          ball.vx += hdx / hd * pull * dt;
+          ball.vy += hdy / hd * pull * dt;
+          ball.dip = Math.max(ball.dip, k * clamp(1 - speed / 950, 0.2, 1));
+        }
+      }
+    }
+    // ゴールのカップにも軽く引き込まれる
+    var gdx = c.goal.x - ball.x, gdy = c.goal.y - ball.y;
+    var gd = Math.hypot(gdx, gdy);
+    if(gd < 86 && gd > 0.01){
+      var gpull = 620 * (1 - gd / 86);
+      ball.vx += gdx / gd * gpull * dt;
+      ball.vy += gdy / gd * gpull * dt;
+    }
+
+    // 転がり抵抗：粘性（速度比例）＋クーロン摩擦（一定の減速）。
+    // 木の上でも慣性でしばらく転がり続け、氷の上ではほぼ止まれない。
+    var damp = Math.exp(-(ice ? 0.16 : 0.82) * dt);
+    ball.vx *= damp; ball.vy *= damp;
+    speed = Math.hypot(ball.vx, ball.vy);
+    if(speed > 0){
+      var ns = Math.max(0, speed - (ice ? 14 : 78) * dt);
+      ball.vx *= ns / speed; ball.vy *= ns / speed;
+      speed = ns;
+    }
+    if(speed < 7 && Math.hypot(inp.x, inp.y) < 0.09){
+      ball.vx = 0; ball.vy = 0; speed = 0; // 静止摩擦でぴたりと止まる
+    }
+    var MAX = 730;
+    if(speed > MAX){ ball.vx *= MAX / speed; ball.vy *= MAX / speed; }
+
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    // 外壁
+    if(ball.x < BALL_R + 14){ ball.x = BALL_R + 14; collidePlane(1, 0, 0.54, 0.94); }
+    if(ball.x > W - BALL_R - 14){ ball.x = W - BALL_R - 14; collidePlane(-1, 0, 0.54, 0.94); }
+    if(ball.y < BALL_R + 14){ ball.y = BALL_R + 14; collidePlane(0, 1, 0.54, 0.94); }
+    if(ball.y > H - BALL_R - 14){ ball.y = H - BALL_R - 14; collidePlane(0, -1, 0.54, 0.94); }
+
+    for(var i = 0; i < c.walls.length; i++) collideRect(c.walls[i]);
+    for(var j = 0; j < c.pegs.length; j++){
+      collideCircle(c.pegs[j].x, c.pegs[j].y, c.pegs[j].r, 0, 0, 0.74, 0.97, "peg");
+    }
+    if(c.bumper){
+      var bp = bumperPos(c, run.elapsed);
+      collideCircle(bp.x, bp.y, bp.r, bp.vx, bp.vy, 0.86, 0.98, "bumper");
+    }
+    speed = Math.hypot(ball.vx, ball.vy);
+    if(speed > 840){ ball.vx *= 840 / speed; ball.vy *= 840 / speed; speed = 840; }
+
+    // 衝突後の速度で転がす（跳ね返れば回転方向も自然に逆転する）
+    qRotateBall(dt);
+
+    trail.push({x:ball.x, y:ball.y});
+    if(trail.length > 14) trail.shift();
+
+    var nextCp = c.checkpoints[run.checkpointIdx + 1];
+    if(nextCp && Math.hypot(ball.x - nextCp.x, ball.y - nextCp.y) < 78){
+      run.checkpointIdx++;
+      run.respawn = {x:nextCp.x, y:nextCp.y};
+      sfx.checkpoint();
+      spawnRing(nextCp.x, nextCp.y, "rgba(90,200,130,", 64);
+    }
+    for(var s = 0; s < c.stars.length; s++){
+      if(!run.starsTaken[s] &&
+         Math.hypot(ball.x - c.stars[s].x, ball.y - c.stars[s].y) < BALL_R + 24){
+        run.starsTaken[s] = true;
+        run.stars++;
+        sfx.star(); buzz(30);
+        spawnRing(c.stars[s].x, c.stars[s].y, "rgba(255,196,64,", 78);
+        spawnParticles(c.stars[s].x, c.stars[s].y, 14, "rgba(255,214,110,", 210);
+        updateHUD();
+      }
+    }
+    // 穴への落下：中心に近く、勢いが弱いときだけ落ちる
+    if(run.invuln <= 0){
+      for(var h = 0; h < c.holes.length; h++){
+        var hole2 = c.holes[h];
+        var hd2 = Math.hypot(ball.x - hole2.x, ball.y - hole2.y);
+        if((hd2 < hole2.r * 0.60 && speed < 560) ||
+           (hd2 < hole2.r * 0.20 && speed < 700)){
+          run.falls++;
+          run.falling = 0.45;
+          run.fallHole = hole2;
+          ball.dip = 1;
+          sfx.fall(); buzz(90);
+          updateHUD();
+          return;
+        }
+      }
+    }
+    gd = Math.hypot(ball.x - c.goal.x, ball.y - c.goal.y);
+    if(gd < 46 && (speed < 680 || gd < 32)){
+      spawnRing(c.goal.x, c.goal.y, "rgba(255,204,80,", 110);
+      spawnParticles(c.goal.x, c.goal.y, 22, "rgba(255,220,130,", 260);
+      finishRun(false);
+    }
+  }
+
+  var lastWindPhase = "";
+  function updateWindBanner(c, wind){
+    var banner = $("windBanner");
+    if(!c.wind || state !== "playing"){
+      banner.classList.remove("show"); lastWindPhase = ""; return;
+    }
+    wind = wind || windState(c, run ? run.elapsed : 0);
+    var key = wind.phase + wind.dir;
+    if(key !== lastWindPhase){
+      lastWindPhase = key;
+      if(wind.phase === "warn"){
+        banner.textContent = "まもなく横風 " + (wind.dir > 0 ? "→" : "←");
+        banner.classList.add("show");
+      } else if(wind.phase === "gust"){
+        banner.textContent = "横風！ " + (wind.dir > 0 ? "→ → →" : "← ← ←");
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+  }
+
+  /* ---------------- 描画（写実寄りの質感） ----------------
+     盤面・壁・穴など動かない部分は木目や陰影まで描き込んだ
+     静的レイヤーにキャッシュし、毎フレームはボール・星・
+     バンパーなど動くものだけを重ねる。光源は左上。 */
+  function resizeCanvas(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if(w > 0 && (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr))){
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+  }
+  window.addEventListener("resize", resizeCanvas);
+
+  function rr(g, x, y, w, h, r){
+    g.beginPath();
+    rrPath(g, x, y, w, h, r);
+  }
+  function rrPath(g, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function rng(seed){
+    var a = seed >>> 0;
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function softShadow(g, x, y, rx, ry, alpha){
+    var grad = g.createRadialGradient(x, y, 1, x, y, rx);
+    grad.addColorStop(0, "rgba(38,20,8," + alpha + ")");
+    grad.addColorStop(0.65, "rgba(38,20,8," + (alpha * 0.45) + ")");
+    grad.addColorStop(1, "rgba(38,20,8,0)");
+    g.save();
+    g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y);
+    g.fillStyle = grad;
+    g.beginPath(); g.arc(x, y, rx, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  function screw(g, x, y, r, angle){
+    var grad = g.createRadialGradient(x - r * .4, y - r * .45, r * .15, x, y, r * 1.15);
+    grad.addColorStop(0, "#f4f6f8"); grad.addColorStop(.45, "#b9c2ca");
+    grad.addColorStop(.8, "#6e7a84"); grad.addColorStop(1, "#424c54");
+    g.fillStyle = grad;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(20,26,32,.55)"; g.lineWidth = 1.2; g.stroke();
+    g.save(); g.translate(x, y); g.rotate(angle);
+    g.strokeStyle = "rgba(28,34,40,.8)"; g.lineWidth = r * .34; g.lineCap = "round";
+    g.beginPath(); g.moveTo(-r * .62, 0); g.lineTo(r * .62, 0); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(-r * .62, r * .3); g.lineTo(r * .62, r * .3); g.stroke();
+    g.restore();
+  }
+  /* 木目：横方向のうねる線＋節。clip 済みの領域に描く前提 */
+  function woodGrain(g, x, y, w, h, rand, dark, light, lines){
+    var i, gy, amp, phase;
+    for(i = 0; i < lines; i++){
+      gy = y + (i + rand() * .8) * h / lines;
+      amp = 1.5 + rand() * 4; phase = rand() * 9;
+      g.strokeStyle = (i % 3 === 0) ? light : dark;
+      g.globalAlpha = .10 + rand() * .22;
+      g.lineWidth = .8 + rand() * 2.1;
+      g.beginPath();
+      for(var px = 0; px <= w; px += 36){
+        var py = gy + Math.sin(px / 130 + phase) * amp + Math.sin(px / 41 + phase * 2) * amp * .35;
+        if(px === 0) g.moveTo(x + px, py); else g.lineTo(x + px, py);
+      }
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+    var knots = Math.floor(w / 260);
+    for(i = 0; i < knots; i++){
+      if(rand() < .35) continue;
+      var kx = x + 40 + rand() * (w - 80), ky = y + 14 + rand() * (h - 28);
+      for(var ring = 5; ring >= 1; ring--){
+        g.strokeStyle = dark; g.globalAlpha = .16 + (5 - ring) * .07;
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.ellipse(kx, ky, ring * 4.6, ring * 2.5, .12, 0, Math.PI * 2);
+        g.stroke();
+      }
+      g.globalAlpha = .55; g.fillStyle = dark;
+      g.beginPath(); g.ellipse(kx, ky, 3.4, 2, .12, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = 1;
+    }
+  }
+
+  function drawFloor(g, seed){
+    var rand = rng(seed * 7919 + 13);
+    var plankH = 120;
+    for(var y = 0; y < H; y += plankH){
+      var tone = rand();
+      var grad = g.createLinearGradient(0, y, 0, y + plankH);
+      grad.addColorStop(0, tone < .5 ? "#c99a63" : "#d2a56c");
+      grad.addColorStop(.5, tone < .5 ? "#bd8c55" : "#c6955c");
+      grad.addColorStop(1, tone < .5 ? "#a97a46" : "#b4834e");
+      g.fillStyle = grad;
+      g.fillRect(0, y, W, plankH);
+      g.save();
+      g.beginPath(); g.rect(0, y, W, plankH); g.clip();
+      woodGrain(g, -10, y + 4, W + 20, plankH - 8, rand, "#7c5327", "#eec98f", 15);
+      g.restore();
+      // 板の継ぎ目：溝と下側の照り返し
+      g.fillStyle = "rgba(74,45,18,.75)"; g.fillRect(0, y + plankH - 3, W, 3);
+      g.fillStyle = "rgba(255,230,190,.35)"; g.fillRect(0, y, W, 2);
+      // 縦の継ぎ目（板ごとにずらす）
+      var seamX = 120 + rand() * 480;
+      g.fillStyle = "rgba(74,45,18,.55)"; g.fillRect(seamX, y, 3, plankH);
+      g.fillStyle = "rgba(255,230,190,.28)"; g.fillRect(seamX + 3, y, 2, plankH);
+    }
+    // 木の細かい斑点
+    for(var i = 0; i < 900; i++){
+      g.fillStyle = rand() < .5 ? "rgba(90,55,22,.14)" : "rgba(255,226,178,.13)";
+      g.fillRect(rand() * W, rand() * H, 1.6 + rand() * 3, 1.2);
+    }
+  }
+
+  function drawIce(g, r, seed){
+    var rand = rng(seed * 104729 + Math.floor(r.x + r.y));
+    softShadow(g, r.x + r.w / 2 + 5, r.y + r.h / 2 + 9, r.w / 2, r.h / 2, .30);
+    var grad = g.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h);
+    grad.addColorStop(0, "rgba(224,246,255,.92)");
+    grad.addColorStop(.38, "rgba(168,220,248,.88)");
+    grad.addColorStop(.72, "rgba(126,196,238,.90)");
+    grad.addColorStop(1, "rgba(96,168,224,.92)");
+    rr(g, r.x, r.y, r.w, r.h, 20); g.fillStyle = grad; g.fill();
+    g.save(); rr(g, r.x, r.y, r.w, r.h, 20); g.clip();
+    // 内部のひび
+    for(var i = 0; i < 9; i++){
+      var cx = r.x + rand() * r.w, cy = r.y + rand() * r.h;
+      g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1.3;
+      var ang = rand() * Math.PI * 2;
+      for(var b = 0; b < 4; b++){
+        var a = ang + b * 1.7 + rand() * .6, len = 22 + rand() * 55;
+        g.beginPath(); g.moveTo(cx, cy);
+        g.lineTo(cx + Math.cos(a) * len * .55, cy + Math.sin(a) * len * .55);
+        g.lineTo(cx + Math.cos(a + .35) * len, cy + Math.sin(a + .35) * len);
+        g.stroke();
+      }
+    }
+    // 気泡と霜
+    for(i = 0; i < 130; i++){
+      g.fillStyle = "rgba(255,255,255," + (.12 + rand() * .4) + ")";
+      g.beginPath();
+      g.arc(r.x + rand() * r.w, r.y + rand() * r.h, .8 + rand() * 2.6, 0, Math.PI * 2);
+      g.fill();
+    }
+    // 斜めの反射
+    var sheen = g.createLinearGradient(r.x, r.y, r.x + r.w * .8, r.y + r.h);
+    sheen.addColorStop(0, "rgba(255,255,255,.50)");
+    sheen.addColorStop(.28, "rgba(255,255,255,.06)");
+    sheen.addColorStop(.55, "rgba(255,255,255,.30)");
+    sheen.addColorStop(.8, "rgba(255,255,255,0)");
+    g.fillStyle = sheen; g.fillRect(r.x, r.y, r.w, r.h);
+    g.restore();
+    // ふちのベベル
+    rr(g, r.x + 1.5, r.y + 1.5, r.w - 3, r.h - 3, 19);
+    g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 2.5; g.stroke();
+    rr(g, r.x + 4, r.y + 4, r.w - 8, r.h - 8, 16);
+    g.strokeStyle = "rgba(70,140,200,.45)"; g.lineWidth = 2; g.stroke();
+    g.font = "800 20px 'M PLUS Rounded 1c', sans-serif"; g.textAlign = "center";
+    g.fillStyle = "rgba(255,255,255,.75)";
+    g.fillText("つるつる", r.x + r.w / 2, r.y + 31);
+    g.fillStyle = "rgba(38,104,158,.72)";
+    g.fillText("つるつる", r.x + r.w / 2, r.y + 29.5);
+  }
+
+  function drawHole(g, hole){
+    var r = hole.r;
+    // 掘り込んだ縁の影と、木がめくれた明るいリム
+    softShadow(g, hole.x + 3, hole.y + 7, r * 1.22, r * .9, .38);
+    var rim = g.createRadialGradient(hole.x - r * .35, hole.y - r * .4, r * .2, hole.x, hole.y, r * 1.14);
+    rim.addColorStop(0, "#8a5a30"); rim.addColorStop(.78, "#6d431f"); rim.addColorStop(1, "#4e2e12");
+    g.fillStyle = rim;
+    g.beginPath(); g.arc(hole.x, hole.y, r * 1.09, 0, Math.PI * 2); g.fill();
+    // 深い内壁：上側が暗く、下側の壁に光が回る
+    var inner = g.createRadialGradient(hole.x, hole.y + r * .42, r * .1, hole.x, hole.y, r * 1.02);
+    inner.addColorStop(0, "#000000"); inner.addColorStop(.6, "#010308");
+    inner.addColorStop(.85, "#070c15"); inner.addColorStop(.96, "#1d293c");
+    inner.addColorStop(1, "#33455e");
+    g.fillStyle = inner;
+    g.beginPath(); g.arc(hole.x, hole.y, r, 0, Math.PI * 2); g.fill();
+    // 奥壁の三日月状の照り返し
+    g.strokeStyle = "rgba(190,214,240,.38)"; g.lineWidth = 4.5; g.lineCap = "round";
+    g.beginPath(); g.arc(hole.x, hole.y, r - 4, Math.PI * .18, Math.PI * .82); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(hole.x, hole.y, r * 1.06, Math.PI * 1.08, Math.PI * 1.62); g.stroke();
+    g.strokeStyle = "rgba(30,16,5,.65)"; g.lineWidth = 3;
+    g.beginPath(); g.arc(hole.x, hole.y, r * 1.06, Math.PI * .08, Math.PI * .92); g.stroke();
+  }
+
+  function drawWallRail(g, r, seed){
+    var rand = rng(seed * 31 + Math.floor(r.x * 3 + r.y * 7));
+    var horiz = r.w >= r.h;
+    // 落ち影
+    g.save();
+    g.shadowColor = "rgba(40,22,6,.48)"; g.shadowBlur = 14;
+    g.shadowOffsetX = 5; g.shadowOffsetY = 11;
+    rr(g, r.x, r.y, r.w, r.h, Math.min(13, r.h / 2));
+    g.fillStyle = "#5d3c1c"; g.fill();
+    g.restore();
+    // 側面（厚み）
+    var side = g.createLinearGradient(0, r.y, 0, r.y + r.h + 9);
+    side.addColorStop(0, "#7b5228"); side.addColorStop(1, "#4a2c11");
+    rr(g, r.x, r.y + 7, r.w, r.h, Math.min(13, r.h / 2));
+    g.fillStyle = side; g.fill();
+    // 上面
+    var top = g.createLinearGradient(0, r.y, 0, r.y + r.h);
+    top.addColorStop(0, "#e2b47c"); top.addColorStop(.35, "#d3a266");
+    top.addColorStop(.78, "#bc864c"); top.addColorStop(1, "#a26f39");
+    rr(g, r.x, r.y, r.w, r.h, Math.min(13, r.h / 2));
+    g.fillStyle = top; g.fill();
+    g.save();
+    rr(g, r.x, r.y, r.w, r.h, Math.min(13, r.h / 2)); g.clip();
+    if(horiz){
+      woodGrain(g, r.x - 6, r.y + 3, r.w + 12, r.h - 6, rand, "#8a5a2b", "#f6d9a8", 7);
+    } else {
+      g.translate(r.x + r.w / 2, r.y + r.h / 2); g.rotate(Math.PI / 2);
+      woodGrain(g, -r.h / 2 - 6, -r.w / 2 + 3, r.h + 12, r.w - 6, rand, "#8a5a2b", "#f6d9a8", 7);
+    }
+    g.restore();
+    // 上面のベベル光と下縁の影
+    rr(g, r.x + 2, r.y + 2, r.w - 4, r.h - 4, Math.min(11, r.h / 2));
+    g.strokeStyle = "rgba(255,238,200,.65)"; g.lineWidth = 2.4; g.stroke();
+    g.strokeStyle = "rgba(62,36,12,.55)"; g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(r.x + 8, r.y + r.h - 1.5); g.lineTo(r.x + r.w - 8, r.y + r.h - 1.5);
+    g.stroke();
+    // 見えている端にネジ
+    var cy = r.y + r.h / 2;
+    if(r.x > 18) screw(g, r.x + 20, cy, 6.5, rand() * 3);
+    if(r.x + r.w < W - 18) screw(g, r.x + r.w - 20, cy, 6.5, rand() * 3);
+    if(!horiz && r.h > 90){
+      screw(g, r.x + r.w / 2, r.y + 20, 6.5, rand() * 3);
+      screw(g, r.x + r.w / 2, r.y + r.h - 20, 6.5, rand() * 3);
+    }
+  }
+
+  function drawPeg(g, p){
+    softShadow(g, p.x + 4, p.y + 9, p.r * 1.25, p.r * .8, .4);
+    // 金属の台座リング
+    var base = g.createRadialGradient(p.x - p.r * .4, p.y - p.r * .45, p.r * .2, p.x, p.y, p.r * 1.2);
+    base.addColorStop(0, "#eef2f5"); base.addColorStop(.55, "#9aa7b1"); base.addColorStop(1, "#4c585f");
+    g.fillStyle = base;
+    g.beginPath(); g.arc(p.x, p.y, p.r * 1.1, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(24,32,38,.6)"; g.lineWidth = 1.6; g.stroke();
+    var grad = g.createRadialGradient(p.x - p.r * .38, p.y - p.r * .42, p.r * .12, p.x, p.y, p.r * 1.12);
+    grad.addColorStop(0, "#ffd9c9"); grad.addColorStop(.28, "#ff8a70");
+    grad.addColorStop(.68, "#e04a38"); grad.addColorStop(1, "#8f2115");
+    g.fillStyle = grad;
+    g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(90,18,8,.6)"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "rgba(255,255,255,.85)";
+    g.beginPath();
+    g.ellipse(p.x - p.r * .36, p.y - p.r * .44, p.r * .3, p.r * .17, -.6, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = "rgba(255,190,160,.7)"; g.lineWidth = 3; g.lineCap = "round";
+    g.beginPath(); g.arc(p.x, p.y, p.r - 3.5, Math.PI * .25, Math.PI * .8); g.stroke();
+  }
+
+  function drawStartMark(g, c){
+    // 彫り込んだ円と真鍮の鋲
+    g.strokeStyle = "rgba(70,42,16,.8)"; g.lineWidth = 5;
+    g.beginPath(); g.arc(c.start.x, c.start.y, 40, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = "rgba(255,232,190,.55)"; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(c.start.x, c.start.y + 2.4, 40, Math.PI * .1, Math.PI * .9); g.stroke();
+    g.strokeStyle = "rgba(14,110,118,.85)"; g.lineWidth = 3; g.setLineDash([9, 8]);
+    g.beginPath(); g.arc(c.start.x, c.start.y, 33, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([]);
+    for(var i = 0; i < 4; i++){
+      var a = i * Math.PI / 2 + Math.PI / 4;
+      screw(g, c.start.x + Math.cos(a) * 40, c.start.y + Math.sin(a) * 40, 4.6, a);
+    }
+    var labelY = c.start.y + 64 > H - 20 ? c.start.y - 52 : c.start.y + 64;
+    g.font = "800 19px 'M PLUS Rounded 1c', sans-serif"; g.textAlign = "center";
+    g.fillStyle = "rgba(255,236,196,.6)"; g.fillText("START", c.start.x, labelY + 1.6);
+    g.fillStyle = "rgba(84,50,20,.9)"; g.fillText("START", c.start.x, labelY);
+  }
+
+  function drawGoalBase(g, c){
+    var x = c.goal.x, y = c.goal.y;
+    softShadow(g, x + 4, y + 10, 60, 42, .42);
+    // 真鍮リング（円周方向に明暗を付けて金属らしく）
+    for(var i = 0; i < 36; i++){
+      var a0 = i / 36 * Math.PI * 2, a1 = (i + 1.04) / 36 * Math.PI * 2;
+      var light = .5 + .5 * Math.cos(a0 + 2.25);
+      g.strokeStyle = "rgb(" + Math.round(150 + light * 105) + "," +
+        Math.round(102 + light * 78) + "," + Math.round(28 + light * 34) + ")";
+      g.lineWidth = 13;
+      g.beginPath(); g.arc(x, y, 45, a0, a1); g.stroke();
+    }
+    g.strokeStyle = "rgba(84,52,10,.75)"; g.lineWidth = 2;
+    g.beginPath(); g.arc(x, y, 51.5, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(x, y, 38.5, 0, Math.PI * 2); g.stroke();
+    // 内側のフェルト
+    var felt = g.createRadialGradient(x - 14, y - 16, 6, x, y, 40);
+    felt.addColorStop(0, "#3f9e6e"); felt.addColorStop(.65, "#237a4e"); felt.addColorStop(1, "#14532f");
+    g.fillStyle = felt;
+    g.beginPath(); g.arc(x, y, 38, 0, Math.PI * 2); g.fill();
+    var rand = rng(4242);
+    for(i = 0; i < 260; i++){
+      var a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * 36;
+      g.fillStyle = rand() < .5 ? "rgba(255,255,255,.10)" : "rgba(0,40,18,.16)";
+      g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, 2.2, 1.3);
+    }
+    g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 5;
+    g.beginPath(); g.arc(x, y, 36, Math.PI * 1.02, Math.PI * 1.98); g.stroke();
+    g.font = "800 20px 'M PLUS Rounded 1c', sans-serif"; g.textAlign = "center";
+    g.fillStyle = "rgba(255,236,196,.6)"; g.fillText("GOAL", x, y + 69.6);
+    g.fillStyle = "rgba(110,66,12,.95)"; g.fillText("GOAL", x, y + 68);
+  }
+
+  function drawFrame(g, seed){
+    var rand = rng(seed * 97 + 5);
+    var grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#6e4520"); grad.addColorStop(.45, "#54331a");
+    grad.addColorStop(1, "#3c2310");
+    g.beginPath();
+    rrPath(g, 0, 0, W, H, 30);
+    rrPath(g, 26, 26, W - 52, H - 52, 18);
+    g.fillStyle = grad; g.fill("evenodd");
+    g.save();
+    g.beginPath(); rrPath(g, 0, 0, W, H, 30); rrPath(g, 26, 26, W - 52, H - 52, 18);
+    g.clip("evenodd");
+    woodGrain(g, -10, 2, W + 20, 22, rand, "#2e1a08", "#9a6a38", 5);
+    woodGrain(g, -10, H - 24, W + 20, 22, rand, "#2e1a08", "#9a6a38", 5);
+    g.save(); g.translate(13, H / 2); g.rotate(Math.PI / 2);
+    woodGrain(g, -H / 2, -11, H, 22, rand, "#2e1a08", "#9a6a38", 5); g.restore();
+    g.save(); g.translate(W - 13, H / 2); g.rotate(Math.PI / 2);
+    woodGrain(g, -H / 2, -11, H, 22, rand, "#2e1a08", "#9a6a38", 5); g.restore();
+    g.restore();
+    // 内側ベベル：上・左が影、下・右が照り返し（彫り込み感）
+    g.strokeStyle = "rgba(20,10,2,.75)"; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(28, H - 30); g.lineTo(28, 30); g.lineTo(W - 30, 30); g.stroke();
+    g.strokeStyle = "rgba(255,220,170,.38)"; g.lineWidth = 3.4;
+    g.beginPath(); g.moveTo(28, H - 28); g.lineTo(W - 28, H - 28); g.lineTo(W - 28, 30); g.stroke();
+    // 外側の面取り光
+    rr(g, 2.5, 2.5, W - 5, H - 5, 28);
+    g.strokeStyle = "rgba(255,226,180,.4)"; g.lineWidth = 3; g.stroke();
+    // 継ぎ目とコーナーのネジ
+    g.strokeStyle = "rgba(24,12,3,.7)"; g.lineWidth = 2.4;
+    [[26,26],[W-26,26],[26,H-26],[W-26,H-26]].forEach(function(p){
+      g.beginPath();
+      g.moveTo(p[0] < W / 2 ? 3 : W - 3, p[1] < H / 2 ? 3 : H - 3);
+      g.lineTo(p[0], p[1]); g.stroke();
+    });
+    screw(g, 15, 15, 6, .7); screw(g, W - 15, 15, 6, 2.1);
+    screw(g, 15, H - 15, 6, 1.4); screw(g, W - 15, H - 15, 6, 2.8);
+  }
+
+  var staticCache = {key:-1, canvas:null};
+  function staticLayer(c, courseIdx){
+    if(staticCache.key === courseIdx && staticCache.canvas) return staticCache.canvas;
+    var off = document.createElement("canvas");
+    off.width = W * 2; off.height = H * 2;
+    var g = off.getContext("2d");
+    g.scale(2, 2);
+    drawFloor(g, courseIdx + 1);
+    c.ice.forEach(function(r){ drawIce(g, r, courseIdx + 1); });
+    drawStartMark(g, c);
+    drawGoalBase(g, c);
+    c.holes.forEach(function(hole){ drawHole(g, hole); });
+    c.walls.forEach(function(r){ drawWallRail(g, r, courseIdx + 1); });
+    c.pegs.forEach(function(p){ drawPeg(g, p); });
+    drawFrame(g, courseIdx + 1);
+    // 全体の光：左上からの柔らかい光と四隅の減光
+    var light = g.createRadialGradient(W * .28, H * .12, 60, W * .5, H * .5, H * .78);
+    light.addColorStop(0, "rgba(255,246,220,.20)");
+    light.addColorStop(.55, "rgba(255,246,220,0)");
+    light.addColorStop(1, "rgba(30,16,4,.26)");
+    g.fillStyle = light; g.fillRect(0, 0, W, H);
+    staticCache = {key:courseIdx, canvas:off};
+    return off;
+  }
+
+  /* ---------- 斜め上から見た木箱（透視投影） ----------
+     盤面の論理座標はそのままに、描画だけを透視投影する。
+     奥ほど狭く小さく、手前ほど広く大きく。木箱の側面・前面・
+     テーブル・落ち影まで含めた静的シーンをキャッシュする。 */
+  function proj(x, y){
+    var t = clamp(y / H, 0, 1);
+    var sx = 0.74 + 0.26 * Math.pow(t, 0.9);
+    return {
+      x: W / 2 + (x - W / 2) * sx,
+      y: 58 + (H - 118) * Math.pow(t, 1.14),
+      s: 0.76 + 0.34 * t,
+      t: t
+    };
+  }
+  function polyPath(g, pts){
+    g.beginPath();
+    pts.forEach(function(pt, i){
+      if(i === 0) g.moveTo(pt.x, pt.y); else g.lineTo(pt.x, pt.y);
+    });
+    g.closePath();
+  }
+  function drawTable(g, seed){
+    var rand = rng(seed * 31337 + 7);
+    var grad = g.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#6b4423"); grad.addColorStop(.42, "#523218");
+    grad.addColorStop(.78, "#3a2210"); grad.addColorStop(1, "#2a180a");
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    for(var y = 0; y < H; y += 132){
+      g.save(); g.beginPath(); g.rect(0, y, W, 132); g.clip();
+      woodGrain(g, -10, y + 4, W + 20, 124, rand, "#241204", "#96683a", 13);
+      g.restore();
+      g.fillStyle = "rgba(12,5,0,.72)"; g.fillRect(0, y + 129, W, 3);
+      g.fillStyle = "rgba(255,220,170,.16)"; g.fillRect(0, y, W, 2);
+    }
+    var pool = g.createRadialGradient(W * .42, H * .34, 60, W * .5, H * .5, H * .72);
+    pool.addColorStop(0, "rgba(255,222,168,.30)");
+    pool.addColorStop(.55, "rgba(255,222,168,.06)");
+    pool.addColorStop(1, "rgba(0,0,0,.30)");
+    g.fillStyle = pool; g.fillRect(0, 0, W, H);
+  }
+  function woodFace(g, pts, seed, c0, c1, vertical){
+    var rand = rng(seed);
+    var xs = pts.map(function(pt){ return pt.x; }), ys = pts.map(function(pt){ return pt.y; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var grad = vertical ? g.createLinearGradient(0, y0, 0, y1)
+                        : g.createLinearGradient(x0, 0, x1, 0);
+    grad.addColorStop(0, c0); grad.addColorStop(1, c1);
+    polyPath(g, pts); g.fillStyle = grad; g.fill();
+    g.save(); polyPath(g, pts); g.clip();
+    woodGrain(g, x0 - 8, y0 + 2, (x1 - x0) + 16, Math.max(10, y1 - y0 - 4),
+              rand, "#2a1606", "#b07f45", 6);
+    g.restore();
+    polyPath(g, pts);
+    g.strokeStyle = "rgba(18,8,1,.65)"; g.lineWidth = 2.4; g.stroke();
+  }
+  function brassPlate(g, x, y, w, h){
+    var grad = g.createLinearGradient(x, y, x + w, y + h);
+    grad.addColorStop(0, "#f2d492"); grad.addColorStop(.45, "#c9963c");
+    grad.addColorStop(.75, "#9a6c20"); grad.addColorStop(1, "#6e4a10");
+    rr(g, x, y, w, h, 7); g.fillStyle = grad; g.fill();
+    g.strokeStyle = "rgba(70,44,6,.8)"; g.lineWidth = 2; g.stroke();
+    rr(g, x + 2.5, y + 2.5, w - 5, h - 5, 5);
+    g.strokeStyle = "rgba(255,244,204,.65)"; g.lineWidth = 1.6; g.stroke();
+    screw(g, x + 9, y + 9, 3.6, .8);
+    screw(g, x + w - 9, y + h - 9, 3.6, 2.2);
+  }
+  var sceneCache = {key:-1, canvas:null};
+  function sceneLayer(c, courseIdx){
+    if(sceneCache.key === courseIdx && sceneCache.canvas) return sceneCache.canvas;
+    var off = document.createElement("canvas");
+    off.width = W * 2; off.height = H * 2;
+    var g = off.getContext("2d");
+    g.scale(2, 2);
+    var tl = proj(0, 0), tr = proj(W, 0), br = proj(W, H), bl = proj(0, H);
+    drawTable(g, courseIdx + 1);
+    // 木箱全体の落ち影
+    g.save();
+    g.shadowColor = "rgba(0,0,0,.62)"; g.shadowBlur = 38;
+    g.shadowOffsetX = 10; g.shadowOffsetY = 26;
+    polyPath(g, [{x:tl.x, y:tl.y + 26}, {x:tr.x, y:tr.y + 26},
+                 {x:br.x, y:952}, {x:bl.x, y:952}]);
+    g.fillStyle = "#180c03"; g.fill();
+    g.restore();
+    // 奥の立ち上がり（背板）と左右の側面
+    woodFace(g, [{x:tl.x - 16, y:tl.y + 4}, {x:tr.x + 16, y:tr.y + 4},
+                 {x:tr.x + 30, y:16}, {x:tl.x - 30, y:16}],
+             courseIdx * 91 + 3, "#7a4e24", "#4a2c11", true);
+    g.strokeStyle = "rgba(255,228,180,.55)"; g.lineWidth = 3; g.lineCap = "round";
+    g.beginPath(); g.moveTo(tl.x - 28, 17.5); g.lineTo(tr.x + 28, 17.5); g.stroke();
+    woodFace(g, [tl, bl, {x:bl.x, y:952}, {x:tl.x, y:tl.y + 30}],
+             courseIdx * 91 + 5, "#5d3a1a", "#2e1a08", false);
+    woodFace(g, [tr, {x:tr.x, y:tr.y + 30}, {x:br.x, y:952}, br],
+             courseIdx * 91 + 9, "#2e1a08", "#54331a", false);
+    // 盤面を横帯ごとに透視ワープして貼る
+    var flat = staticLayer(c, courseIdx);
+    for(var y0 = 0; y0 < H; y0 += 2){
+      var tMid = (y0 + 1) / H;
+      var sx = 0.74 + 0.26 * Math.pow(tMid, 0.9);
+      var dy0 = proj(0, y0).y, dy1 = proj(0, y0 + 2).y;
+      g.drawImage(flat, 0, y0 * 2, W * 2, 4,
+                  W / 2 - W * sx / 2, dy0, W * sx, (dy1 - dy0) + 0.9);
+    }
+    // 盤面の縁の陰影（彫り込み）と奥の霞
+    g.save();
+    polyPath(g, [tl, tr, br, bl]); g.clip();
+    var haze = g.createLinearGradient(0, tl.y, 0, tl.y + 300);
+    haze.addColorStop(0, "rgba(255,244,214,.08)");
+    haze.addColorStop(1, "rgba(255,244,214,0)");
+    g.fillStyle = haze; g.fillRect(0, tl.y, W, 300);
+    var edgeL = g.createLinearGradient(0, 0, 90, 0);
+    edgeL.addColorStop(0, "rgba(30,15,3,.34)"); edgeL.addColorStop(1, "rgba(30,15,3,0)");
+    g.fillStyle = edgeL; g.fillRect(0, 0, 90, H);
+    var edgeR = g.createLinearGradient(W, 0, W - 90, 0);
+    edgeR.addColorStop(0, "rgba(30,15,3,.34)"); edgeR.addColorStop(1, "rgba(30,15,3,0)");
+    g.fillStyle = edgeR; g.fillRect(W - 90, 0, 90, H);
+    var sheen = g.createLinearGradient(0, 0, W, H * .7);
+    sheen.addColorStop(0, "rgba(255,250,230,.07)");
+    sheen.addColorStop(.34, "rgba(255,250,230,0)");
+    sheen.addColorStop(.58, "rgba(255,250,230,.04)");
+    sheen.addColorStop(.82, "rgba(255,250,230,0)");
+    g.fillStyle = sheen; g.fillRect(0, 0, W, H);
+    g.restore();
+    polyPath(g, [tl, tr, br, bl]);
+    g.strokeStyle = "rgba(24,12,3,.7)"; g.lineWidth = 3; g.stroke();
+    // 前面（箱の厚み）と真鍮の金具
+    woodFace(g, [bl, br, {x:br.x, y:952}, {x:bl.x, y:952}],
+             courseIdx * 91 + 13, "#7a4e24", "#3c2310", true);
+    g.strokeStyle = "rgba(255,228,180,.6)"; g.lineWidth = 3.4; g.lineCap = "round";
+    g.beginPath(); g.moveTo(4, bl.y + 2); g.lineTo(W - 4, br.y + 2); g.stroke();
+    brassPlate(g, 14, 908, 40, 36);
+    brassPlate(g, W - 54, 908, 40, 36);
+    brassPlate(g, W / 2 - 52, 912, 104, 30);
+    // 全体の光と周辺減光（写真のような仕上げ）
+    var light = g.createRadialGradient(W * .3, 30, 60, W * .5, H * .52, H * .8);
+    light.addColorStop(0, "rgba(255,246,220,.13)");
+    light.addColorStop(.55, "rgba(255,246,220,0)");
+    light.addColorStop(1, "rgba(16,7,1,.38)");
+    g.fillStyle = light; g.fillRect(0, 0, W, H);
+    sceneCache = {key:courseIdx, canvas:off};
+    return off;
+  }
+
+  function starPath(g, x, y, r, rot){
+    g.beginPath();
+    for(var i = 0; i < 10; i++){
+      var rad = (i % 2 === 0) ? r : r * .48;
+      var a = rot + i * Math.PI / 5 - Math.PI / 2;
+      var px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad;
+      if(i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  }
+  function drawMetalStar(x, y, r, rot, t, i){
+    softShadow(ctx, x + 4, y + 12, r * 1.05, r * .5, .4);
+    var glow = ctx.createRadialGradient(x, y, 2, x, y, r * 1.7);
+    glow.addColorStop(0, "rgba(255,196,64,.34)");
+    glow.addColorStop(1, "rgba(255,196,64,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(x, y, r * 1.7, 0, Math.PI * 2); ctx.fill();
+    // 面ごとに明暗を変えた金属の星
+    var pts = [];
+    for(var k = 0; k < 10; k++){
+      var rad = (k % 2 === 0) ? r : r * .48;
+      var a = rot + k * Math.PI / 5 - Math.PI / 2;
+      pts.push({x:x + Math.cos(a) * rad, y:y + Math.sin(a) * rad});
+    }
+    for(k = 0; k < 10; k++){
+      var p1 = pts[k], p2 = pts[(k + 1) % 10];
+      var midA = Math.atan2((p1.y + p2.y) / 2 - y, (p1.x + p2.x) / 2 - x);
+      var li = .5 + .5 * Math.cos(midA + 2.35);
+      ctx.fillStyle = "rgb(" + Math.round(176 + li * 79) + "," +
+        Math.round(116 + li * 74) + "," + Math.round(14 + li * 40) + ")";
+      ctx.beginPath();
+      ctx.moveTo(x, y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.closePath(); ctx.fill();
+    }
+    starPath(ctx, x, y, r, rot);
+    ctx.strokeStyle = "rgba(120,72,6,.85)"; ctx.lineWidth = 2.6; ctx.lineJoin = "round"; ctx.stroke();
+    starPath(ctx, x, y, r * .62, rot);
+    ctx.strokeStyle = "rgba(255,240,190,.75)"; ctx.lineWidth = 2; ctx.stroke();
+    var spec = ctx.createRadialGradient(x - r * .34, y - r * .4, 1, x - r * .34, y - r * .4, r * .55);
+    spec.addColorStop(0, "rgba(255,255,255,.9)"); spec.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.save(); starPath(ctx, x, y, r, rot); ctx.clip();
+    ctx.fillStyle = spec; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.restore();
+    // きらめき
+    if(!reducedMotion){
+      var tw = Math.max(0, Math.sin(t * 2.6 + i * 2.2));
+      if(tw > .72){
+        var sx = x + r * .52, sy = y - r * .58, sr = 7 + (tw - .72) * 34;
+        ctx.strokeStyle = "rgba(255,252,230," + ((tw - .72) * 3) + ")";
+        ctx.lineWidth = 2.4; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(sx - sr, sy); ctx.lineTo(sx + sr, sy);
+        ctx.moveTo(sx, sy - sr); ctx.lineTo(sx, sy + sr);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawCheckpoint(cp, done, isNext, t){
+    var p = proj(cp.x, cp.y);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.scale(p.s, p.s);
+    softShadow(ctx, 3, 22, 22, 8, .38);
+    if(isNext && !reducedMotion){
+      ctx.strokeStyle = "rgba(255,190,60," + (.55 + .3 * Math.sin(t * 5)) + ")";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 34 + 4 * Math.sin(t * 5), 0, Math.PI * 2); ctx.stroke();
+    }
+    var base = ctx.createRadialGradient(-4, 15, 2, 0, 19, 15);
+    base.addColorStop(0, "#e8edf0"); base.addColorStop(.6, "#98a4ad"); base.addColorStop(1, "#525d66");
+    ctx.fillStyle = base;
+    ctx.beginPath(); ctx.ellipse(0, 19, 14, 6, 0, 0, Math.PI * 2); ctx.fill();
+    var pole = ctx.createLinearGradient(-3, 0, 3, 0);
+    pole.addColorStop(0, "#5c686f"); pole.addColorStop(.38, "#f2f5f7");
+    pole.addColorStop(.62, "#aeb9c0"); pole.addColorStop(1, "#454f57");
+    ctx.fillStyle = pole;
+    ctx.fillRect(-2.6, -24, 5.2, 44);
+    ctx.fillStyle = "#d9a441";
+    ctx.beginPath(); ctx.arc(0, -26, 4.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.beginPath(); ctx.arc(-1.5, -27.5, 1.5, 0, Math.PI * 2); ctx.fill();
+    var wave = reducedMotion ? 0 : Math.sin(t * 6 + cp.x) * 2.4;
+    var cols = done ? ["#2f9e63", "#257f4f", "#1c663e"]
+             : isNext ? ["#ffc93c", "#f5ae14", "#d98f06"]
+                      : ["#aeb9c0", "#8d99a2", "#6f7c85"];
+    for(var i = 0; i < 3; i++){
+      var fx0 = 2 + i * 9, fx1 = fx0 + 9;
+      var taper = i / 3;
+      ctx.fillStyle = cols[i];
+      ctx.beginPath();
+      ctx.moveTo(fx0, -23 + wave * taper);
+      ctx.lineTo(fx1, -21.5 + wave * (taper + .33) - i * 1.6);
+      ctx.lineTo(fx1, -10 + wave * (taper + .33) + i * 1.2);
+      ctx.lineTo(fx0, -7 + wave * taper);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(40,30,10,.35)"; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(2, -23);
+    ctx.lineTo(29, -15 + wave);
+    ctx.lineTo(2, -7);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGoalFlag(c, t){
+    var p = proj(c.goal.x - 7, c.goal.y);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.scale(p.s, p.s);
+    var pole = ctx.createLinearGradient(-3.4, 0, 3.4, 0);
+    pole.addColorStop(0, "#4c565e"); pole.addColorStop(.38, "#f4f7f9");
+    pole.addColorStop(.62, "#aeb9c0"); pole.addColorStop(1, "#3e474f");
+    ctx.fillStyle = pole;
+    ctx.fillRect(-3, -38, 6, 70);
+    var finial = ctx.createRadialGradient(-2, -43, 1, 0, -41, 7);
+    finial.addColorStop(0, "#fff3c4"); finial.addColorStop(.55, "#e3ac3c"); finial.addColorStop(1, "#8a5c0e");
+    ctx.fillStyle = finial;
+    ctx.beginPath(); ctx.arc(0, -41, 6, 0, Math.PI * 2); ctx.fill();
+    var fw = 13.5, fh = 11.5;
+    for(var col = 0; col < 3; col++){
+      var phase = reducedMotion ? 0 : Math.sin(t * 5.2 - col * 1.15) * (1.6 + col * 1.7);
+      var shade = reducedMotion ? 0 : Math.cos(t * 5.2 - col * 1.15) * .16;
+      for(var row = 0; row < 3; row++){
+        var dark = (col + row) % 2 === 0;
+        var v = dark ? 34 + shade * 60 : 246 - Math.abs(shade) * 90;
+        ctx.fillStyle = "rgb(" + Math.round(v) + "," + Math.round(v + (dark ? 6 : 0)) + "," +
+          Math.round(v + (dark ? 12 : 2)) + ")";
+        ctx.beginPath();
+        var x0 = 3 + col * fw, x1 = x0 + fw;
+        var y0 = -36 + row * fh + phase * (col / 3);
+        var y1 = -36 + row * fh + phase * ((col + 1) / 3);
+        ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+        ctx.lineTo(x1, y1 + fh); ctx.lineTo(x0, y0 + fh);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.strokeStyle = "rgba(30,36,44,.45)"; ctx.lineWidth = 1.6;
+    ctx.strokeRect(3, -36, fw * 3, fh * 3);
+    ctx.restore();
+  }
+
+  function drawBumper(bp, t){
+    var p = proj(bp.x, bp.y);
+    var R = bp.r * p.s;
+    softShadow(ctx, p.x + 5 * p.s, p.y + R * .82, R * 1.18, R * .5, .42);
+    // ポップバンパーのスカート（台座）
+    var skirt = ctx.createLinearGradient(0, p.y + R * .45, 0, p.y + R * 1.05);
+    skirt.addColorStop(0, "#f4f6f8"); skirt.addColorStop(.5, "#aeb9c0"); skirt.addColorStop(1, "#5c686f");
+    ctx.fillStyle = skirt;
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y + R * .78, R * 1.1, R * .34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(30,38,44,.55)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, Math.PI * 2); ctx.clip();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(reducedMotion ? 0 : t * 2.4);
+    for(var k = 0; k < 6; k++){
+      var grad = ctx.createLinearGradient(0, -R, 0, R);
+      if(k % 2 === 0){
+        grad.addColorStop(0, "#ff9a82"); grad.addColorStop(.5, "#e8482f"); grad.addColorStop(1, "#9c1f10");
+      } else {
+        grad.addColorStop(0, "#fffaf0"); grad.addColorStop(.5, "#f3e3c8"); grad.addColorStop(1, "#c9ab7d");
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, R + 2, k * Math.PI / 3, (k + 1) * Math.PI / 3);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    var shade = ctx.createRadialGradient(p.x - R * .38, p.y - R * .44, R * .1, p.x, p.y, R * 1.18);
+    shade.addColorStop(0, "rgba(255,255,255,.5)");
+    shade.addColorStop(.42, "rgba(255,255,255,0)");
+    shade.addColorStop(.82, "rgba(40,10,4,.14)");
+    shade.addColorStop(1, "rgba(40,10,4,.48)");
+    ctx.fillStyle = shade;
+    ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(80,26,12,.65)"; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.88)";
+    ctx.beginPath();
+    ctx.ellipse(p.x - R * .38, p.y - R * .48, R * .3, R * .16, -.6, 0, Math.PI * 2);
+    ctx.fill();
+    screw(ctx, p.x, p.y, Math.max(5, 8 * p.s), t);
+  }
+
+  /* ---------- 転がる猫ボール ----------
+     顔・耳・肉球・縞は球面に描かれた模様として保持し、ボールの姿勢
+     クォータニオンで回してから正射影する。光沢と陰影は光源に固定
+     されるので、「模様だけが表面を流れていく」本物の球の転がりに見える。 */
+  var BALL_SPECKLES = (function(){
+    var rand = rng(20261231), pts = [], N = 180;
+    for(var i = 0; i < N; i++){
+      var z = 1 - 2 * (i + 0.5) / N;
+      var r = Math.sqrt(Math.max(0, 1 - z * z));
+      var th = i * 2.399963;
+      pts.push({x:r * Math.cos(th), y:r * Math.sin(th), z:z,
+                size:0.018 + rand() * 0.038, light:rand() < 0.45});
+    }
+    return pts;
+  })();
+  // 模様を置く面：中心 c と接線方向 u（右）・v（下）
+  var BALL_FACES = {
+    front:{c:[0,0,1],   u:[1,0,0],  v:[0,1,0]},
+    back: {c:[0,0,-1],  u:[-1,0,0], v:[0,1,0]},
+    left: {c:[-1,0,0],  u:[0,0,1],  v:[0,1,0]},
+    right:{c:[1,0,0],   u:[0,0,-1], v:[0,1,0]},
+    top:  {c:[0,-1,0],  u:[1,0,0],  v:[0,0,1]},
+    bottom:{c:[0,1,0],  u:[1,0,0],  v:[0,0,-1]}
+  };
+  function qRotateVec(x, y, z){
+    var q = ball.q;
+    var ix = q.w * x + q.y * z - q.z * y;
+    var iy = q.w * y + q.z * x - q.x * z;
+    var iz = q.w * z + q.x * y - q.y * x;
+    var iw = -q.x * x - q.y * y - q.z * z;
+    return {
+      x:ix * q.w + iw * -q.x + iy * -q.z - iz * -q.y,
+      y:iy * q.w + iw * -q.y + iz * -q.x - ix * -q.z,
+      z:iz * q.w + iw * -q.z + ix * -q.y - iy * -q.x
+    };
+  }
+  // 模様面の2D座標 (a,b)（半径=1）→ 球面上の点 → 姿勢回転後の座標
+  function motifPoint(face, a, b){
+    var x = face.c[0] + face.u[0] * a + face.v[0] * b;
+    var y = face.c[1] + face.u[1] * a + face.v[1] * b;
+    var z = face.c[2] + face.u[2] * a + face.v[2] * b;
+    var len = Math.hypot(x, y, z) || 1;
+    return qRotateVec(x / len, y / len, z / len);
+  }
+  function faceAlpha(face){
+    var c = qRotateVec(face.c[0], face.c[1], face.c[2]);
+    return clamp((c.z + 0.02) / 0.5, 0, 1);
+  }
+  function motifEllipse(face, a, b, ra, rb, rot, fill, alpha){
+    var fa = faceAlpha(face);
+    if(fa <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha * fa;
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    for(var i = 0; i <= 24; i++){
+      var t = i / 24 * Math.PI * 2;
+      var ea = Math.cos(t) * ra, eb = Math.sin(t) * rb;
+      var pa = a + ea * Math.cos(rot) - eb * Math.sin(rot);
+      var pb = b + ea * Math.sin(rot) + eb * Math.cos(rot);
+      var pt = motifPoint(face, pa, pb);
+      if(i === 0) ctx.moveTo(pt.x * BALL_R, pt.y * BALL_R);
+      else ctx.lineTo(pt.x * BALL_R, pt.y * BALL_R);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function motifPoly(face, pts, fill, alpha){
+    var fa = faceAlpha(face);
+    if(fa <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha * fa;
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    pts.forEach(function(p, i){
+      var pt = motifPoint(face, p[0], p[1]);
+      if(i === 0) ctx.moveTo(pt.x * BALL_R, pt.y * BALL_R);
+      else ctx.lineTo(pt.x * BALL_R, pt.y * BALL_R);
+    });
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function motifLine(face, pts, stroke, width, alpha){
+    var fa = faceAlpha(face);
+    if(fa <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha * fa;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    var prev = null;
+    pts.forEach(function(p){
+      var pt = motifPoint(face, p[0], p[1]);
+      if(prev && prev.z > 0.01 && pt.z > 0.01){
+        ctx.beginPath();
+        ctx.moveTo(prev.x * BALL_R, prev.y * BALL_R);
+        ctx.lineTo(pt.x * BALL_R, pt.y * BALL_R);
+        ctx.stroke();
+      }
+      prev = pt;
+    });
+    ctx.restore();
+  }
+  function drawPawMotif(face, st, scaleM){
+    var k = scaleM || 1;
+    motifEllipse(face, 0, 0.20 * k, 0.34 * k, 0.26 * k, 0, st.cream, 0.82);
+    [[-0.42,-0.16],[-0.15,-0.30],[0.15,-0.30],[0.42,-0.16]].forEach(function(t){
+      motifEllipse(face, t[0] * k, t[1] * k, 0.115 * k, 0.155 * k, t[0] * 0.5, st.cream, 0.82);
+    });
+  }
+  function drawFaceMotif(st){
+    var f = BALL_FACES.front;
+    if(faceAlpha(f) <= 0.01) return;
+    // おなか側の明るい面
+    motifEllipse(f, 0, 0.46, 0.56, 0.44, 0, st.cream, 0.38);
+    // 耳（球面に描かれた模様として回っていく）
+    if(st.kind === "cat"){
+      [-1, 1].forEach(function(s){
+        motifPoly(f, [[s * 0.66, -0.34], [s * 0.60, -0.92], [s * 0.14, -0.64]], st.ear, 0.95);
+        motifPoly(f, [[s * 0.55, -0.46], [s * 0.52, -0.78], [s * 0.28, -0.60]], "#ffd7de", 0.95);
+      });
+      // 額と頬の縞
+      [-0.30, 0, 0.30].forEach(function(sx){
+        motifLine(f, [[sx, -0.86], [sx * 0.86, -0.66], [sx * 0.76, -0.50]],
+                  "rgba(156,74,18,0.85)", 3.6, 0.75);
+      });
+      [-1, 1].forEach(function(s){
+        motifLine(f, [[s * 0.88, -0.18], [s * 0.66, -0.10], [s * 0.52, -0.06]],
+                  "rgba(156,74,18,0.85)", 3.2, 0.7);
+        motifLine(f, [[s * 0.90, 0.16], [s * 0.68, 0.20], [s * 0.54, 0.22]],
+                  "rgba(156,74,18,0.85)", 3.2, 0.7);
+      });
+    } else {
+      [-1, 1].forEach(function(s){
+        motifEllipse(f, s * 0.36, -0.82, 0.175, 0.46, s * 0.16, st.ear, 0.95);
+        motifEllipse(f, s * 0.36, -0.82, 0.085, 0.33, s * 0.16, "#ffe3ee", 0.95);
+      });
+      motifEllipse(f, 0, 0.30, 0.50, 0.38, 0, "#fffaf8", 0.55); // 白いマズル
+    }
+    // ほっぺ
+    [-1, 1].forEach(function(s){
+      motifEllipse(f, s * 0.60, 0.20, 0.20, 0.15, 0, "#ff7d96", 0.5);
+    });
+    // 目
+    [-1, 1].forEach(function(s){
+      motifEllipse(f, s * 0.34, -0.10, 0.105, 0.145, 0, "#241407", 0.96);
+      motifEllipse(f, s * 0.34 - 0.035, -0.165, 0.038, 0.05, 0, "#ffffff", 0.95);
+    });
+    // 鼻と口
+    motifPoly(f, [[-0.11, 0.10], [0.11, 0.10], [0, 0.24]], "#e2607f", 0.95);
+    motifLine(f, [[0, 0.24], [-0.02, 0.33], [-0.16, 0.34]], "rgba(70,34,16,0.9)", 2.1, 0.9);
+    motifLine(f, [[0, 0.24], [0.02, 0.33], [0.16, 0.34]], "rgba(70,34,16,0.9)", 2.1, 0.9);
+    if(st.kind === "rabbit"){
+      motifPoly(f, [[-0.12, 0.36], [0.12, 0.36], [0.105, 0.56], [-0.105, 0.56]], "#ffffff", 0.97);
+      motifLine(f, [[0, 0.37], [0, 0.55]], "rgba(140,105,85,0.8)", 1.4, 0.9);
+    }
+    if(st.kind === "cat"){
+      [-1, 1].forEach(function(s){
+        for(var wLine = 0; wLine < 3; wLine++){
+          var wy = 0.06 + wLine * 0.13;
+          motifLine(f, [[s * 0.48, wy], [s * 0.78, wy - 0.05], [s * 1.02, wy - 0.09]],
+                    "rgba(255,252,246,0.95)", 1.5, 0.8);
+        }
+      });
+    }
+  }
+  function drawBall(x, y, scale, spin, playerIdx, t){
+    var st = PLAYER_STYLE[playerIdx];
+    var dip = clamp(ball.dip || 0, 0, 1);
+    var effScale = scale * (1 - dip * 0.15);
+    var speed = Math.hypot(ball.vx, ball.vy);
+    // 速度の残像（速いときだけ、進行方向の後ろに薄く伸びる）
+    if(state === "playing" && speed > 440 && !reducedMotion){
+      var ux = ball.vx / speed, uy = ball.vy / speed;
+      ctx.save();
+      ctx.lineCap = "round";
+      for(var gi = 0; gi < 3; gi++){
+        var off = (gi - 1) * BALL_R * 0.55 * effScale;
+        var len = (speed - 380) * 0.16 * effScale;
+        var grad = ctx.createLinearGradient(x - ux * len, y - uy * len, x, y);
+        grad.addColorStop(0, "rgba(255,240,220,0)");
+        grad.addColorStop(1, "rgba(255,240,220," + (0.16 - gi * 0.04) + ")");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = BALL_R * 0.5 * effScale;
+        ctx.beginPath();
+        ctx.moveTo(x - ux * len - uy * off, y - uy * len + ux * off);
+        ctx.lineTo(x - uy * off, y + ux * off);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // 接触影（穴に沈むほど小さく濃くなる）
+    softShadow(ctx, x + 8 * effScale, y + BALL_R * 0.92 * effScale,
+               BALL_R * (1.22 - dip * 0.3) * effScale,
+               BALL_R * 0.44 * effScale, 0.5 + dip * 0.22);
+    softShadow(ctx, x + 3 * effScale, y + BALL_R * 0.96 * effScale,
+               BALL_R * 0.72 * effScale, BALL_R * 0.3 * effScale, 0.48);
+    ctx.save();
+    ctx.translate(x, y + dip * 5 * effScale);
+    // 衝突のつぶれ（法線方向に潰れて、直交方向に膨らむ）
+    if(ball.squash > 0.003){
+      ctx.rotate(ball.squashAngle);
+      ctx.scale(1 - ball.squash, 1 + ball.squash * 0.62);
+      ctx.rotate(-ball.squashAngle);
+    }
+    ctx.scale(effScale, effScale);
+    // 球体ベース（光源は左上に固定）
+    var grad = ctx.createRadialGradient(-10, -12, 4, 2, 3, BALL_R * 1.24);
+    grad.addColorStop(0, st.light);
+    grad.addColorStop(0.26, st.body);
+    grad.addColorStop(0.64, st.ear);
+    grad.addColorStop(0.92, st.dark);
+    grad.addColorStop(1, st.dark);
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(0, 0, BALL_R, 0, Math.PI * 2); ctx.fill();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(0, 0, BALL_R, 0, Math.PI * 2); ctx.clip();
+    // 毛並みの斑点（球面全体に分布し、転がると流れていく）
+    for(var i = 0; i < BALL_SPECKLES.length; i++){
+      var sp = BALL_SPECKLES[i];
+      var rp = qRotateVec(sp.x, sp.y, sp.z);
+      if(rp.z < 0.06) continue;
+      ctx.globalAlpha = 0.08 + rp.z * 0.17;
+      ctx.fillStyle = sp.light ? "#ffffff" : "rgba(70,34,10,1)";
+      ctx.beginPath();
+      ctx.arc(rp.x * BALL_R, rp.y * BALL_R,
+              Math.max(0.7, sp.size * BALL_R * (0.45 + 0.55 * rp.z)), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // 縫い目（大円のステッチ）
+    [[1,0,0, 0,0.55,0.835], [0,1,0, 0.55,0,0.835]].forEach(function(seam){
+      ctx.strokeStyle = "rgba(90,44,14,0.5)";
+      ctx.lineWidth = 1.7; ctx.lineCap = "round";
+      ctx.setLineDash([4.5, 4]);
+      var prev = null;
+      ctx.beginPath();
+      for(var si = 0; si <= 48; si++){
+        var a = si / 48 * Math.PI * 2;
+        var px = Math.cos(a) * seam[0] + Math.sin(a) * seam[3];
+        var py = Math.cos(a) * seam[1] + Math.sin(a) * seam[4];
+        var pz = Math.cos(a) * seam[2] + Math.sin(a) * seam[5];
+        var pl = Math.hypot(px, py, pz) || 1;
+        var pt = qRotateVec(px / pl, py / pl, pz / pl);
+        if(prev && prev.z > 0.02 && pt.z > 0.02){
+          ctx.moveTo(prev.x * BALL_R, prev.y * BALL_R);
+          ctx.lineTo(pt.x * BALL_R, pt.y * BALL_R);
+        }
+        prev = pt;
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    // 裏・横・上下の模様（どの向きに転がっても模様が流れ続ける）
+    drawPawMotif(BALL_FACES.back, st, 1.05);
+    drawPawMotif(BALL_FACES.left, st, 0.9);
+    drawPawMotif(BALL_FACES.right, st, 0.9);
+    motifEllipse(BALL_FACES.top, 0, 0, 0.42, 0.42, 0, st.cream, 0.4);
+    motifEllipse(BALL_FACES.top, 0, 0, 0.24, 0.24, 0, st.dark, 0.35);
+    motifEllipse(BALL_FACES.bottom, 0, 0, 0.42, 0.42, 0, st.cream, 0.4);
+    motifEllipse(BALL_FACES.bottom, 0, 0, 0.24, 0.24, 0, st.dark, 0.35);
+    drawFaceMotif(st);
+    // 球面の陰影（模様の上から、光源に固定して重ねる）
+    var shade = ctx.createRadialGradient(-9, -11, BALL_R * 0.25, 3, 4, BALL_R * 1.18);
+    shade.addColorStop(0, "rgba(255,255,255,0.20)");
+    shade.addColorStop(0.45, "rgba(255,255,255,0)");
+    shade.addColorStop(0.8, "rgba(50,22,4,0.10)");
+    shade.addColorStop(1, "rgba(50,22,4,0.42)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(-BALL_R, -BALL_R, BALL_R * 2, BALL_R * 2);
+    // 下側の照り返し（盤面からの反射光）
+    ctx.strokeStyle = "rgba(255,214,170,0.7)";
+    ctx.lineWidth = 3.2; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, 0, BALL_R - 2.6, Math.PI * 0.24, Math.PI * 0.76); ctx.stroke();
+    ctx.restore();
+    // クリアコートの光沢（回転しても光源の位置に残る）
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.beginPath(); ctx.ellipse(-10.5, -13, 8.6, 5.2, -0.62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.beginPath(); ctx.ellipse(-15.5, -6, 3.6, 2.2, -0.62, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.lineWidth = 2.2; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, 0, BALL_R - 3.4, Math.PI * 1.12, Math.PI * 1.52); ctx.stroke();
+    ctx.strokeStyle = "rgba(60,28,8,0.5)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, BALL_R - 0.8, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function draw(){
+    resizeCanvas();
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    var c = currentCourse();
+    var t = (state === "playing" && run) ? run.elapsed : idleT;
+
+    ctx.drawImage(sceneLayer(c, courseList[roundIdx]), 0, 0, W, H);
+
+    // ゴールの脈動する光
+    if(!reducedMotion){
+      var pulse = .5 + .5 * Math.sin(t * 4);
+      var gp = proj(c.goal.x, c.goal.y);
+      var glow = ctx.createRadialGradient(gp.x, gp.y, 24 * gp.s, gp.x, gp.y, 80 * gp.s);
+      glow.addColorStop(0, "rgba(255,204,80," + (.10 + pulse * .13) + ")");
+      glow.addColorStop(1, "rgba(255,204,80,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(gp.x, gp.y, 80 * gp.s, 0, Math.PI * 2); ctx.fill();
+    }
+    drawGoalFlag(c, t);
+
+    c.checkpoints.forEach(function(cp, i){
+      drawCheckpoint(cp, !!(run && i <= run.checkpointIdx),
+                     !!(run && i === run.checkpointIdx + 1), t);
+    });
+
+    c.stars.forEach(function(star, i){
+      if(run && run.starsTaken[i]) return;
+      var sp = proj(star.x, star.y);
+      var bob = reducedMotion ? 0 : Math.sin(t * 3 + i * 2.1) * 4 * sp.s;
+      drawMetalStar(sp.x, sp.y + bob, 25 * sp.s,
+                    reducedMotion ? 0 : Math.sin(t * 2 + i) * .16, t, i);
+    });
+
+    if(c.bumper) drawBumper(bumperPos(c, t), t);
+
+    // 衝撃リングと粒子（バンパー・星・チェックポイント・ゴール）
+    var nowMs = performance.now();
+    effects.forEach(function(e){
+      var age = (nowMs - e.born) / 460;
+      if(age < 0 || age > 1) return;
+      var ep = proj(e.x, e.y);
+      ctx.strokeStyle = e.color + ((1 - age) * 0.85) + ")";
+      ctx.lineWidth = 1 + 5 * (1 - age) * ep.s;
+      ctx.beginPath();
+      ctx.arc(ep.x, ep.y, (14 + (e.maxR - 14) * (1 - Math.pow(1 - age, 2))) * ep.s,
+              0, Math.PI * 2);
+      ctx.stroke();
+    });
+    particles.forEach(function(pt){
+      var age2 = (nowMs - pt.born) / pt.life;
+      if(age2 < 0 || age2 > 1) return;
+      var pp = proj(pt.x, pt.y);
+      ctx.fillStyle = pt.color + ((1 - age2) * 0.9) + ")";
+      ctx.beginPath();
+      ctx.arc(pp.x, pp.y, Math.max(0.8, pt.size * (1 - age2 * 0.6) * pp.s), 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // 横風の流れ
+    if(c.wind && state === "playing" && run){
+      var wind = windState(c, run.elapsed);
+      if(wind.phase === "gust" && !reducedMotion){
+        ctx.lineCap = "round";
+        for(var wi = 0; wi < 7; wi++){
+          var wy = 90 + wi * 130;
+          var wx = ((t * 620 * wind.dir + wi * 173) % (W + 260) + W + 260) % (W + 260) - 130;
+          var streak = ctx.createLinearGradient(wx, wy, wx + wind.dir * 110, wy);
+          streak.addColorStop(0, "rgba(220,242,255,0)");
+          streak.addColorStop(.55, "rgba(220,242,255,.65)");
+          streak.addColorStop(1, "rgba(220,242,255,0)");
+          ctx.strokeStyle = streak; ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.quadraticCurveTo(wx + wind.dir * 55, wy - 7, wx + wind.dir * 110, wy);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 軌跡（盤面に残る柔らかい影）
+    if(state === "playing" && trail.length > 1){
+      trail.forEach(function(p, i){
+        var k = i / trail.length;
+        var tp = proj(p.x, p.y);
+        softShadow(ctx, tp.x + 4 * tp.s, tp.y + BALL_R * .7 * tp.s,
+                   BALL_R * (.4 + .55 * k) * tp.s,
+                   BALL_R * .3 * (.4 + .55 * k) * tp.s, .16 * k);
+      });
+    }
+
+    var blink = run && run.invuln > 0 && Math.floor(performance.now() / 110) % 2 === 0;
+    if(!blink && state !== "final"){
+      var pIdx = players.length ? currentPlayerIdx() : 0;
+      var bpj = proj(ball.x, ball.y);
+      drawBall(bpj.x, bpj.y, ball.scale * bpj.s, ball.spin, pIdx, t);
+    }
+
+    if(confetti.length){
+      confetti.forEach(function(p){
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        ctx.fillStyle = "rgba(255,255,255,.42)";
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size / 2, p.size / 2);
+        ctx.fillStyle = "rgba(0,0,0,.20)";
+        ctx.fillRect(0, -p.size / 4, p.size / 2, p.size / 2);
+        ctx.restore();
+      });
+    }
+  }
+
+  function spawnConfetti(){
+    var colors = ["#ff6b5e","#ffb703","#17a2ae","#ff5d8f","#7bd88f"];
+    confetti = [];
+    for(var i = 0; i < 130; i++){
+      confetti.push({
+        x:Math.random() * W, y:-30 - Math.random() * 320,
+        vx:(Math.random() - 0.5) * 90, vy:150 + Math.random() * 190,
+        rot:Math.random() * Math.PI, vr:(Math.random() - 0.5) * 7,
+        size:11 + Math.random() * 13,
+        color:colors[i % colors.length]
+      });
+    }
+  }
+
+  /* ---------------- メインループ ---------------- */
+  var lastFrame = performance.now();
+  var hudTick = 0;
+  function loop(now){
+    var dt = Math.min(0.033, (now - lastFrame) / 1000);
+    lastFrame = now;
+    idleT += dt;
+    if(state === "playing" && run){
+      // 物理は240Hzで刻む：高速でも壁抜けせず、跳ね返りが安定する
+      var steps = Math.max(1, Math.min(10, Math.ceil(dt / (1 / 240))));
+      var sdt = dt / steps;
+      for(var i = 0; i < steps && state === "playing"; i++) stepPhysics(sdt);
+      hudTick += dt;
+      if(hudTick > 0.08){ hudTick = 0; updateHUD(); }
+    } else {
+      computeInput();
+    }
+    ball.squash *= Math.exp(-11 * dt);
+    if(ball.squash < 0.003) ball.squash = 0;
+    updateRollSound(
+      (state === "playing" && run && run.falling <= 0)
+        ? Math.hypot(ball.vx, ball.vy) : 0,
+      state === "playing");
+    var nowMs = performance.now();
+    if(effects.length) effects = effects.filter(function(e){ return nowMs - e.born < 480; });
+    if(particles.length){
+      particles.forEach(function(pt){
+        pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+        pt.vy += 320 * dt; // 盤面に落ちる粒子
+        pt.vx *= Math.exp(-2.2 * dt);
+      });
+      particles = particles.filter(function(pt){ return nowMs - pt.born < pt.life; });
+    }
+    if(confetti.length){
+      confetti.forEach(function(p){
+        p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        p.vx += Math.sin(idleT * 3 + p.rot) * 26 * dt;
+      });
+      confetti = confetti.filter(function(p){ return p.y < H + 40; });
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- UIイベント ---------------- */
+  function setSeg(onBtn, offBtn){
+    onBtn.setAttribute("aria-pressed", "true");
+    offBtn.setAttribute("aria-pressed", "false");
+  }
+  $("modeVersus").addEventListener("click", function(){
+    mode = "versus"; setSeg(this, $("modeSolo"));
+    $("name2Field").style.display = "";
+    $("startMatchBtn").textContent = "対戦スタート";
+    ensureAudio(); sfx.click(); updateHUD();
+  });
+  $("modeSolo").addEventListener("click", function(){
+    mode = "solo"; setSeg(this, $("modeVersus"));
+    $("name2Field").style.display = "none";
+    $("startMatchBtn").textContent = "練習スタート";
+    ensureAudio(); sfx.click(); updateHUD();
+  });
+  $("lenShort").addEventListener("click", function(){
+    matchLength = "short"; setSeg(this, $("lenFull")); ensureAudio(); sfx.click();
+  });
+  $("lenFull").addEventListener("click", function(){
+    matchLength = "full"; setSeg(this, $("lenShort")); ensureAudio(); sfx.click();
+  });
+  $("sens").addEventListener("input", function(){
+    sensitivity = parseFloat(this.value);
+    $("sensVal").textContent =
+      sensitivity <= 0.8 ? "ゆるやか" :
+      sensitivity <= 1.1 ? "ふつう" :
+      sensitivity <= 1.3 ? "きびきび" : "超きびきび";
+  });
+
+  $("sensorAllowBtn").addEventListener("click", askSensorFirst);
+  $("sensorSkipBtn").addEventListener("click", function(){
+    ensureAudio(); sfx.click();
+    if(sensor.permission !== "denied" && sensor.permission !== "unavailable"){
+      sensor.permission = "skipped";
+    }
+    updateSensorUI();
+    showCard("setup");
+  });
+  $("setupSensorBtn").addEventListener("click", function(){
+    var req = requestSensor();
+    var btn = this;
+    ensureAudio();
+    btn.disabled = true;
+    req.then(function(granted){
+      if(!granted){ btn.disabled = false; return; }
+      waitForSensorEvent(1800).then(function(seen){
+        btn.disabled = false;
+        sensor.noEvents = !seen;
+        updateSensorUI();
+        if(seen){ sfx.checkpoint(); buzz(25); }
+      });
+    });
+  });
+  $("startMatchBtn").addEventListener("click", startMatch);
+  // このボタンを押すこと自体が「センサーを使いたい」意思表示なので、オフでも聞き直す。
+  $("calibBtn").addEventListener("click", function(){
+    var req = requestSensor();
+    ensureAudio();
+    req.then(function(granted){
+      if(granted && calibrate()){ sfx.checkpoint(); buzz(25); }
+      else if(granted && !sensor.seen){
+        sensor.pendingCalibrate = true;
+        waitForSensorEvent(1800).then(function(seen){
+          sensor.noEvents = !seen;
+          updateSensorUI();
+          updateCalibStatus();
+        });
+      }
+      updateCalibStatus();
+    });
+  });
+  $("startRunBtn").addEventListener("click", startRun);
+  $("nextBtn").addEventListener("click", function(){ ensureAudio(); sfx.click(); advance(); });
+  $("rematchBtn").addEventListener("click", startMatch);
+  $("finalSetupBtn").addEventListener("click", function(){ sfx.click(); backToSetup(); });
+  $("quitBtn").addEventListener("click", function(){ sfx.click(); backToSetup(); });
+
+  $("pauseBtn").addEventListener("click", function(){
+    if(state !== "playing") return;
+    state = "paused";
+    run.pauseStamp = performance.now();
+    showCard("pause");
+    updateHUD();
+  });
+  $("resumeBtn").addEventListener("click", function(){
+    if(state !== "paused") return;
+    run.startStamp += performance.now() - run.pauseStamp;
+    state = "playing";
+    showCard(null);
+    updateHUD();
+  });
+  $("retireBtn").addEventListener("click", function(){
+    if(state !== "paused") return;
+    finishRun(true);
+  });
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "音 ON" : "音 OFF";
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if(soundOn){ ensureAudio(); sfx.click(); }
+  });
+
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden && state === "playing"){
+      state = "paused";
+      run.pauseStamp = performance.now();
+      showCard("pause");
+      updateHUD();
+    }
+  });
+
+  /* ---------------- 初期化 ---------------- */
+  players = [{name:"プレイヤー1", total:0, results:[]},
+             {name:"プレイヤー2", total:0, results:[]}];
+  resetBallToStart();
+  if(sensorUnavailable()) sensor.permission = "unavailable";
+  else if(!needsSensorPermission()) sensor.permission = "not-needed";
+  updateSensorUI();
+  // 許可が要る端末（と、許可画面を出せないアプリ内ブラウザ）では、設定より先に案内する
+  showCard((sensor.permission === "unknown" || sensor.permission === "unavailable")
+    ? "sensor" : "setup");
+  if(sensor.permission === "not-needed" && isMobile){
+    // 許可不要でも値が来ない端末向けの検出（来たら onOrientation で解除される）
+    waitForSensorEvent(4000).then(function(seen){
+      if(!seen){ sensor.noEvents = true; updateSensorUI(); }
+    });
+  }
+  updateHUD();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
