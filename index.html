@@ -414,9 +414,9 @@
           <li>スマホを傾けるとボールが転がります。穴を避けてゴールへ。</li>
           <li>ボールには慣性があります。傾けを戻してもすぐには止まらず、壁やバンパーで跳ね返ります。速すぎると穴の縁を飛び越えることも。</li>
           <li>星は1つ <b>+250点</b>、速いほどタイムボーナス、穴に落ちると <b>−150点</b>。</li>
-          <li>2人対戦は全6ステージからランダムで3ステージ。同じコースを交代でプレイして合計点で勝負し、先攻はコースごとに交代します。</li>
-          <li>仕掛けもいろいろ：黄色い<b>加速パネル</b>、渦巻き<b>ワープ</b>（緑が出口）、<b>動く壁</b>と<b>回転盤</b>、傾けの効きが変わる<b>重力区画</b>（おもい／かるい／ぎゃくてん）。</li>
-          <li>ストーリーは全6章。クリアすると次のステージが解放され、進行はブラウザに保存されます。</li>
+          <li>2人対戦は全12ステージからランダムで3ステージ。同じコースを交代でプレイして合計点で勝負し、先攻はコースごとに交代します。後半のステージほど難しくなります。</li>
+          <li>仕掛けもいろいろ：黄色い<b>加速パネル</b>、渦巻き<b>ワープ</b>（緑が出口）、<b>動く壁</b>と<b>回転盤</b>、傾けの効きが変わる<b>重力区画</b>（おもい／かるい／ぎゃくてん）、風で押し流す<b>送風機</b>、開いたり閉じたりする<b>開閉ホール</b>。</li>
+          <li>ストーリーは全12章。クリアすると次のステージが解放され、進行はブラウザに保存されます。ステージごとに盤面のテーマも変わります。</li>
           <li>センサーが使えないときは、画面ドラッグや矢印キーでも転がせます。</li>
         </ul>
       </section>
@@ -470,7 +470,7 @@
   <!-- 設定 -->
   <section class="card" id="cardSetup" hidden aria-labelledby="setupTitle">
     <h1 id="setupTitle">どっちがうまく運べる？</h1>
-    <p>スマホを傾けて、どうぶつボールを<b>穴に落とさずゴール</b>へ。星を集めるほど高得点、落ちると減点。全6ステージ。<b>ストーリー</b>で1人冒険、<b>2人対戦</b>はランダム抽選の3ステージでスコア勝負！</p>
+    <p>スマホを傾けて、どうぶつボールを<b>穴に落とさずゴール</b>へ。星を集めるほど高得点、落ちると減点。全12ステージ、後半ほど手ごわいよ。<b>ストーリー</b>で1人冒険、<b>2人対戦</b>はランダム抽選の3ステージでスコア勝負！</p>
     <div class="seg" role="group" aria-label="モード">
       <button id="modeStory" aria-pressed="false">ストーリー</button>
       <button id="modeVersus" aria-pressed="true">2人対戦</button>
@@ -521,8 +521,8 @@
     <div class="howto">
       <b>操作：</b>スマホを傾ける（センサーの許可は最初にお願いします）。許可しない場合や傾けられない環境では、画面ドラッグ／矢印キーでも遊べます。<br />
       <b>得点：</b>基本1000点＋星1つ250点＋速さボーナス−落下1回150点。<br />
-      <b>ステージ：</b>全6ステージ。ストーリーは第1章から順に進み、2人対戦は全ステージからランダムで3ステージ（重複なし）が選ばれます。<br />
-      <b>仕掛け：</b>加速パネル（踏むと加速して穴も飛び越える）、ワープ（渦巻き入口→緑の出口）、動く壁・回転盤（タイミング勝負）、重力区画（おもい＝傾け2倍、かるい＝弱め、ぎゃくてん＝弱めに逆向き）。ステージごとに組み合わせが変わります。<br />
+      <b>ステージ：</b>全12ステージ。ストーリーは第1章から順に進み、2人対戦は全ステージからランダムで3ステージ（重複なし）が選ばれます。目安タイムは前より厳しくなったよ。<br />
+      <b>仕掛け：</b>加速パネル（踏むと加速して穴も飛び越える）、ワープ（渦巻き入口→緑の出口）、動く壁・回転盤（タイミング勝負）、重力区画（おもい＝傾け2倍、かるい＝弱め、ぎゃくてん＝弱めに逆向き）、送風機（風で横に押し流される）、開閉ホール（閉じている間はふたの上を渡れる。赤く光ったら開く合図）。ステージごとに組み合わせが変わります。<br />
       <b>物理：</b>猫ボールは表面の模様ごと実際に回転します。勢いがつくと止まりにくく、穴の縁では吸い込まれたり、速ければ飛び越えたりします。<br />
       <b>保存：</b>ストーリーの進行・着せ替え・ベストスコアはこのブラウザに保存され、次に開いたときも続きから遊べます。
     </div>
@@ -588,10 +588,14 @@
   /* ---------------- コース定義 ---------------- */
   /* 仕掛けの配置（ステージごとに遊び方が変わるよう分散）：
      S1 加速パネル初出 / S2 ワープ初出 / S3 おもい・かるい区画初出 /
-     S4 動く壁・回転盤初出 / S5 ぎゃくてん区画初出＋加速 / S6 全部入り */
+     S4 動く壁・回転盤初出 / S5 ぎゃくてん区画初出＋加速 / S6 全部入り /
+     S7 送風機初出 / S8 氷＋回転盤＋送風機 / S9 重力区画＋バンパー /
+     S10 開閉ホール初出 / S11 回転盤・動く壁×2 / S12 全部入り・最難関。
+     全ステージ、経路探索（ボール径考慮）と物理シミュレーションの
+     自動プレイでクリア可能・星とチェックポイント到達可能を検証済み。 */
   var COURSES = [
     {
-      name:"はじめての坂道", par:35,
+      name:"はじめての坂道", par:27, diff:1, theme:"wood",
       desc:"まずは基本。黄色い加速パネルを踏むと矢印の向きに一気に加速して、加速中は穴の上も飛び越えられるよ。星は遠回りの先にある。",
       start:{x:110,y:855}, goal:{x:610,y:105},
       walls:[
@@ -609,7 +613,7 @@
       warps:[], movers:[], rotors:[], gravZones:[]
     },
     {
-      name:"ぐるぐる渦巻き", par:45,
+      name:"ぐるぐる渦巻き", par:26, diff:2, theme:"mint",
       desc:"ぐるっと回って、ゴールは左端。右下の渦巻きワープに入ると上の通路の出口へ一気に移動できるけど、星やチェックポイントを飛ばしちゃう。真ん中ではバンパーが往復するよ。",
       start:{x:612,y:855}, goal:{x:108,y:105},
       walls:[
@@ -632,7 +636,7 @@
       movers:[], rotors:[], gravZones:[]
     },
     {
-      name:"氷と風の山", par:58,
+      name:"氷と風の山", par:44, diff:3, theme:"snow",
       desc:"水色の氷の上は止まれない。オレンジの「おもい区画」では傾けが約2倍強く効き、青い「かるい区画」では弱くなる。ときどき横風も吹くよ。",
       start:{x:110,y:882}, goal:{x:612,y:88},
       walls:[
@@ -665,7 +669,7 @@
       ]
     },
     {
-      name:"たてよこ回廊", par:60,
+      name:"たてよこ回廊", par:30, diff:2, theme:"walnut",
       desc:"縦の回廊を上って下って、また上る。左の通路では壁が左右に動いて通路を開け閉めし、右の通路では回転盤が回っている。開いた側・開いた瞬間を狙おう。",
       start:{x:110,y:855}, goal:{x:612,y:105},
       walls:[
@@ -689,7 +693,7 @@
       gravZones:[]
     },
     {
-      name:"つるつる星空橋", par:62,
+      name:"つるつる星空橋", par:52, diff:4, theme:"night",
       desc:"氷の橋と横風に加えて、紫の「ぎゃくてん区画」では傾けた向きと逆に、ゆっくり転がる。区画の前後は普通に転がるから、休んでから入ろう。加速パネルで穴を飛び越える爽快感も味わって。",
       start:{x:612,y:882}, goal:{x:108,y:88},
       walls:[
@@ -719,8 +723,8 @@
       gravZones:[{x:220,y:356,w:280,h:116,type:"reverse"}]
     },
     {
-      name:"星かけらの神殿", par:72,
-      desc:"最後の神殿。ワープ、加速パネル、動く壁、回転盤、ぎゃくてん区画、全部入り。ゴールは真ん中の一番上。星の1つはゴールの向こう側だよ。",
+      name:"星かけらの神殿", par:42, diff:3, theme:"temple",
+      desc:"神殿の本殿。ワープ、加速パネル、動く壁、回転盤、ぎゃくてん区画、全部入り。ゴールは真ん中の一番上。星の1つはゴールの向こう側だよ。ここを越えると奥の森が開く。",
       start:{x:110,y:882}, goal:{x:360,y:110},
       walls:[
         {x:-10,y:740,w:500,h:28},{x:230,y:580,w:500,h:28},
@@ -754,6 +758,175 @@
       rotors:[{x:255,y:200,len:96,thick:24,speed:1.5,phase:0}],
       // ぎゃくてん区画は真ん中だけ。前後のチェックポイント／ペグまわりは休める場所
       gravZones:[{x:220,y:616,w:280,h:116,type:"reverse"}]
+    },
+    {
+      name:"ほたるの森", par:38, diff:3, theme:"forest",
+      desc:"星のかけらを追って森の奥へ。送風機の風が横から吹き付ける通路がある。風に逆らって進むか、勢いをつけて突っ切るか。ほたるの光を目印に進もう。",
+      start:{x:110,y:887}, goal:{x:108,y:95},
+      walls:[
+        {x:-10,y:792,w:560,h:28},{x:170,y:632,w:560,h:28},
+        {x:-10,y:472,w:560,h:28},{x:170,y:312,w:560,h:28},
+        {x:-10,y:152,w:560,h:28}
+      ],
+      holes:[
+        {x:330,y:887,r:34},{x:430,y:712,r:34},{x:330,y:552,r:34},
+        {x:430,y:392,r:34},{x:330,y:232,r:34},{x:360,y:95,r:32}
+      ],
+      stars:[{x:440,y:852},{x:108,y:552},{x:612,y:232}],
+      checkpoints:[{x:612,y:712},{x:108,y:552},{x:612,y:392},{x:108,y:232}],
+      pegs:[{x:520,y:852,r:22},{x:220,y:685,r:22},{x:520,y:525,r:22},
+            {x:220,y:365,r:22},{x:520,y:205,r:22}],
+      ice:[], bumper:null, wind:false,
+      boosts:[{x:150,y:855,w:110,h:64,dir:"right"}],
+      warps:[], movers:[], rotors:[], gravZones:[],
+      fans:[{x:300,y:500,w:240,h:132,dir:"left",power:820},
+            {x:180,y:340,w:240,h:132,dir:"right",power:820}]
+    },
+    {
+      name:"こおりの洞窟", par:45, diff:4, theme:"cave",
+      desc:"縦の洞窟を上って下って、また上る。氷の床と送風機、回転盤が待ち受ける。止まれない氷の上では、小さな傾けで進路を直そう。",
+      start:{x:110,y:880}, goal:{x:612,y:105},
+      walls:[
+        {x:226,y:190,w:28,h:780},{x:466,y:-10,w:28,h:790},
+        {x:-10,y:520,w:130,h:28},{x:380,y:380,w:114,h:28},
+        {x:600,y:560,w:130,h:28}
+      ],
+      holes:[
+        {x:110,y:650,r:34},{x:360,y:250,r:34},{x:360,y:700,r:34},
+        {x:612,y:380,r:34},{x:612,y:760,r:34}
+      ],
+      stars:[{x:110,y:105},{x:360,y:880},{x:612,y:880}],
+      checkpoints:[{x:360,y:115},{x:360,y:860},{x:612,y:660}],
+      pegs:[{x:160,y:300,r:22},{x:300,y:520,r:22},{x:560,y:180,r:22}],
+      ice:[
+        {x:40,y:300,w:174,h:260},{x:266,y:480,w:188,h:260},
+        {x:506,y:180,w:174,h:260}
+      ],
+      bumper:{x:330,y:560,axis:"y",amp:105,speed:1.5,phase:0.4,r:30},
+      wind:true,
+      boosts:[], warps:[], movers:[],
+      rotors:[{x:594,y:680,len:140,thick:24,speed:1.6,phase:0.8}],
+      gravZones:[],
+      fans:[{x:266,y:180,w:188,h:200,dir:"up",power:760}]
+    },
+    {
+      name:"ゆうやけ砂漠", par:46, diff:4, theme:"desert",
+      desc:"夕焼けの砂漠は横風と重力区画の嵐。おもい区画、ぎゃくてん区画、往復するバンパーを抜けて、ワープの近道も使いこなそう。",
+      start:{x:612,y:887}, goal:{x:612,y:110},
+      walls:[
+        {x:170,y:800,w:560,h:28},{x:-10,y:645,w:560,h:28},
+        {x:170,y:490,w:560,h:28},{x:-10,y:335,w:560,h:28},
+        {x:170,y:180,w:560,h:28}
+      ],
+      holes:[
+        {x:360,y:887,r:34},{x:430,y:760,r:34},{x:300,y:557,r:34},
+        {x:430,y:450,r:34},{x:130,y:247,r:34},
+        {x:300,y:110,r:32},{x:480,y:110,r:32}
+      ],
+      stars:[{x:108,y:760},{x:612,y:581},{x:108,y:426}],
+      checkpoints:[{x:108,y:736},{x:612,y:581},{x:108,y:426},{x:612,y:271}],
+      pegs:[{x:200,y:852,r:22},{x:520,y:700,r:22},{x:200,y:545,r:22},
+            {x:520,y:390,r:22}],
+      ice:[], 
+      bumper:{x:360,y:242,axis:"x",amp:105,speed:1.45,phase:0.9,r:26},
+      wind:true,
+      boosts:[{x:180,y:704,w:110,h:64,dir:"right"}],
+      warps:[{from:{x:70,y:887}, to:{x:648,y:426}}],
+      movers:[], rotors:[],
+      gravZones:[
+        {x:200,y:518,w:320,h:127,type:"heavy"},
+        {x:220,y:363,w:280,h:127,type:"reverse"}
+      ],
+      fans:[]
+    },
+    {
+      name:"深海の遺跡", par:54, diff:4, theme:"deepsea",
+      desc:"深海の遺跡には、開いたり閉じたりする「開閉ホール」がある。閉じている間は金属のふたの上を安全に渡れる。赤く光ったら、もうすぐ開く合図だよ。",
+      start:{x:612,y:887}, goal:{x:612,y:95},
+      walls:[
+        {x:170,y:792,w:560,h:28},{x:-10,y:632,w:560,h:28},
+        {x:170,y:472,w:560,h:28},{x:-10,y:312,w:560,h:28},
+        {x:170,y:152,w:560,h:28}
+      ],
+      holes:[
+        {x:330,y:887,r:34},
+        {x:360,y:712,r:38,shutter:{period:4.4,closed:1.9,phase:0}},
+        {x:430,y:552,r:34},{x:560,y:570,r:30},
+        {x:360,y:392,r:38,shutter:{period:4.4,closed:1.9,phase:2.2}},
+        {x:330,y:232,r:34},
+        {x:360,y:95,r:36,shutter:{period:4.8,closed:2.1,phase:1.1}}
+      ],
+      stars:[{x:108,y:887},{x:612,y:552},{x:108,y:232}],
+      checkpoints:[{x:108,y:712},{x:648,y:552},{x:108,y:392},{x:648,y:232}],
+      pegs:[{x:200,y:852,r:22},{x:520,y:685,r:22},{x:220,y:525,r:22},
+            {x:520,y:365,r:22}],
+      ice:[{x:200,y:500,w:320,h:132}],
+      bumper:null, wind:false,
+      boosts:[],
+      warps:[{from:{x:70,y:712}, to:{x:648,y:232}}],
+      movers:[{x:80,y:152,w:130,h:28,axis:"x",amp:45,speed:1.25,phase:0.3}],
+      rotors:[{x:200,y:552,len:110,thick:24,speed:1.6,phase:0.5}],
+      gravZones:[{x:220,y:180,w:280,h:132,type:"reverse"}],
+      fans:[]
+    },
+    {
+      name:"雷雲の塔", par:72, diff:5, theme:"storm",
+      desc:"雷雲の中の塔は、回転盤2つ、動く壁2つ、送風機と横風の合わせ技。開いた瞬間を狙って、塔のてっぺんのゴールを目指そう。",
+      start:{x:110,y:880}, goal:{x:612,y:100},
+      walls:[
+        {x:226,y:230,w:28,h:740},{x:466,y:-10,w:28,h:750},
+        {x:-10,y:600,w:140,h:28},{x:254,y:430,w:126,h:28},
+        {x:590,y:480,w:140,h:28}
+      ],
+      holes:[
+        {x:110,y:760,r:34},{x:360,y:300,r:34},{x:612,y:600,r:34},
+        {x:500,y:100,r:32},{x:300,y:880,r:32}
+      ],
+      stars:[{x:110,y:100},{x:430,y:880},{x:612,y:880}],
+      checkpoints:[{x:360,y:110},{x:360,y:860},{x:612,y:800}],
+      pegs:[{x:170,y:450,r:22},{x:300,y:180,r:22},{x:560,y:360,r:22}],
+      ice:[],
+      bumper:{x:110,y:300,axis:"y",amp:90,speed:1.6,phase:0.2,r:28},
+      wind:true,
+      boosts:[], warps:[],
+      movers:[{x:76,y:380,w:110,h:30,axis:"x",amp:50,speed:1.8,phase:0},
+              {x:530,y:700,w:110,h:30,axis:"x",amp:40,speed:1.7,phase:1.2}],
+      rotors:[{x:360,y:650,len:150,thick:26,speed:1.7,phase:0.4},
+              {x:594,y:260,len:150,thick:26,speed:1.9,phase:1.0}],
+      gravZones:[{x:506,y:320,w:174,h:150,type:"heavy"}],
+      fans:[{x:40,y:650,w:174,h:200,dir:"down",power:840}]
+    },
+    {
+      name:"星空の大神殿・奥殿", par:68, diff:5, theme:"cosmos",
+      desc:"奥殿は全部入り。開閉ホール、ぎゃくてん区画、送風機、回転盤、動く壁、ワープ、加速パネル、氷と横風。星のかけらの最後の1つが、ゴールの向こうで待っている。",
+      start:{x:105,y:887}, goal:{x:108,y:95},
+      walls:[
+        {x:-10,y:792,w:590,h:28},{x:140,y:632,w:590,h:28},
+        {x:-10,y:472,w:590,h:28},{x:140,y:312,w:590,h:28},
+        {x:-10,y:152,w:590,h:28}
+      ],
+      holes:[
+        {x:290,y:907,r:28},{x:480,y:859,r:28},
+        {x:470,y:688,r:30},{x:290,y:736,r:30},
+        {x:300,y:552,r:34,shutter:{period:5.0,closed:2.6,phase:0.6}},
+        {x:470,y:410,r:30},{x:290,y:374,r:30},
+        {x:290,y:250,r:30},{x:470,y:214,r:30},
+        {x:360,y:95,r:36,shutter:{period:5.2,closed:2.5,phase:1.8}},
+        {x:520,y:95,r:32}
+      ],
+      stars:[{x:655,y:712},{x:65,y:552},{x:655,y:95}],
+      checkpoints:[{x:620,y:712},{x:105,y:552},{x:620,y:392},{x:105,y:232}],
+      pegs:[{x:560,y:852,r:22},{x:160,y:685,r:22},{x:645,y:605,r:22},
+            {x:160,y:365,r:22},{x:170,y:260,r:22}],
+      ice:[{x:170,y:660,w:380,h:132}],
+      bumper:{x:250,y:95,axis:"x",amp:90,speed:1.8,phase:0.5,r:27},
+      wind:true,
+      boosts:[{x:140,y:855,w:110,h:64,dir:"right"}],
+      warps:[{from:{x:655,y:940}, to:{x:65,y:392}}],
+      movers:[{x:520,y:152,w:150,h:28,axis:"x",amp:55,speed:1.6,phase:0.2}],
+      rotors:[{x:615,y:246,len:88,thick:24,speed:1.4,phase:0.3}],
+      gravZones:[{x:210,y:340,w:300,h:132,type:"reverse"}],
+      fans:[{x:300,y:180,w:260,h:132,dir:"left",power:900}]
     }
   ];
 
@@ -772,7 +945,11 @@
     rotor:{label:"回転盤",
       intro:"<b>回転盤</b>：棒がぐるぐる回っている。棒が縦になった瞬間に、横をすり抜けよう。"},
     reverse:{label:"ぎゃくてん区画",
-      intro:"<b>ぎゃくてん区画</b>：紫の区画では、傾けた向きと逆に、弱めにボールが転がる。区画の前後は普通に転がるから、ひと息ついてから入ろう。"}
+      intro:"<b>ぎゃくてん区画</b>：紫の区画では、傾けた向きと逆に、弱めにボールが転がる。区画の前後は普通に転がるから、ひと息ついてから入ろう。"},
+    fan:{label:"送風機",
+      intro:"<b>送風機</b>：水色の風の通り道では、矢印の向きに風で押し流される。風に逆らって傾けるか、勢いをつけて突っ切ろう。"},
+    shutter:{label:"開閉ホール",
+      intro:"<b>開閉ホール</b>：金属のふたが開いたり閉じたりする穴。閉じている間はふたの上を安全に渡れる。ふちが赤く光ったら、もうすぐ開く合図だよ。"}
   };
   function courseGimmicks(c){
     var keys = [];
@@ -780,6 +957,8 @@
     if(c.warps && c.warps.length) keys.push("warp");
     if(c.movers && c.movers.length) keys.push("mover");
     if(c.rotors && c.rotors.length) keys.push("rotor");
+    if(c.fans && c.fans.length) keys.push("fan");
+    if(c.holes.some(function(h){ return !!h.shutter; })) keys.push("shutter");
     (c.gravZones || []).forEach(function(z){
       if(keys.indexOf(z.type) < 0) keys.push(z.type);
     });
@@ -823,9 +1002,15 @@
     {id:"night", name:"よぞら", desc:"星空をまとった紺色ボール。星の髪飾りが光る。",
      unlock:"ステージ2クリア", body:"#7d8fe8", ear:"#4a55c4", light:"#e6eaff", dark:"#232a6e",
      cream:"#eef1ff", pattern:"stars", accessory:"starpin", glow:"rgba(140,160,255,"},
-    {id:"gold", name:"きんぴか", desc:"全部クリアした証の黄金ボール。王冠をかぶって登場。",
+    {id:"gold", name:"きんぴか", desc:"神殿を越えた証の黄金ボール。王冠をかぶって登場。",
      unlock:"ステージ6クリア", body:"#ffd166", ear:"#f0a81c", light:"#fff6d8", dark:"#9a6a08",
-     cream:"#fffbe8", pattern:"stripe", accessory:"crown", glow:"rgba(255,205,80,"}
+     cream:"#fffbe8", pattern:"stripe", accessory:"crown", glow:"rgba(255,205,80,"},
+    {id:"kuro", name:"くろねこ", desc:"夜の森に溶け込む黒猫。星の模様と鈴が光る。",
+     unlock:"ステージ9クリア", body:"#5a5a6e", ear:"#3a3a4c", light:"#c9c9dc", dark:"#1e1e2a",
+     cream:"#e8e8f2", pattern:"stars", accessory:"bell", glow:"rgba(170,170,210,"},
+    {id:"niji", name:"にじいろ", desc:"奥殿を制した証。虹の縞をまとって王冠で登場。",
+     unlock:"ステージ12クリア", body:"#ffd9ec", ear:"#ff8ac2", light:"#fff5fa", dark:"#b23a7a",
+     cream:"#fffafd", pattern:"rainbow", accessory:"crown", glow:"rgba(255,160,220,"}
   ];
   function skinById(id){
     for(var i = 0; i < SKINS.length; i++) if(SKINS[i].id === id) return SKINS[i];
@@ -851,7 +1036,19 @@
     {chapter:"第5章", title:"星空橋の横風",
      text:"回廊を抜けると、星空にかかる氷の橋。紫の「ぎゃくてん区画」では傾けた向きと逆に転がる。橋の向こうに神殿が見えてきた。"},
     {chapter:"第6章", title:"星のかけらの神殿",
-     text:"ついに神殿にたどり着いた。ワープも加速も動く壁も回転盤もぎゃくてん区画も全部入り。ここを越えれば星のかけらは全部そろう。最後のゴールは真ん中の一番上だよ。"}
+     text:"ついに神殿にたどり着いた。ワープも加速も動く壁も回転盤もぎゃくてん区画も全部入り。ゴールは真ん中の一番上。でも神殿の奥で、まだ星のかけらの光が瞬いている…。"},
+    {chapter:"第7章", title:"ほたるの森へ",
+     text:"神殿の奥の扉が開き、ほたるの舞う森が広がっていた。ここからは送風機の風が吹き付ける。風に逆らって進むか、勢いをつけて突っ切るか。ほたるの光を目印に進もう。"},
+    {chapter:"第8章", title:"こおりの洞窟",
+     text:"森を抜けると、氷の洞窟。縦の洞窟を上って下って、また上る。氷の床では止まれないから、小さな傾けで進路を直しながら進もう。"},
+    {chapter:"第9章", title:"ゆうやけ砂漠",
+     text:"洞窟の先は夕焼けの砂漠。横風と重力区画の嵐に、往復するバンパーまで。ワープの近道を使えば一気に進めるけど、星を取り逃がさないようにね。"},
+    {chapter:"第10章", title:"深海の遺跡",
+     text:"砂漠の果てに沈む深海の遺跡には、開いたり閉じたりする「開閉ホール」がある。閉じている間は金属のふたの上を渡れる。ふちが赤く光ったら開く合図。タイミングを計ろう。"},
+    {chapter:"第11章", title:"雷雲の塔",
+     text:"遺跡の上空にそびえる雷雲の塔。回転盤2つ、動く壁2つ、送風機と横風の合わせ技だ。慌てず、開いた瞬間を狙って塔のてっぺんを目指そう。"},
+    {chapter:"第12章", title:"星空の大神殿・奥殿",
+     text:"最後の奥殿は全部入り。開閉ホール、ぎゃくてん区画、送風機、回転盤、動く壁、ワープ、加速パネル、氷と横風。星のかけらの最後の1つが、ゴールの向こうで待っている。"}
   ];
 
   /* ---------- データ保存（localStorage） ----------
@@ -875,8 +1072,9 @@
       if(raw){
         var parsed = JSON.parse(raw);
         if(parsed && parsed.story && parsed.skins){
-          // 旧版（全3ステージ）の保存データもそのまま引き継ぐ。
+          // 旧版（全3／全6ステージ）の保存データもそのまま引き継ぐ。
           // 配列が短い分は初期値のまま残り、新ステージは未クリアになる。
+          // 解放済み着せ替え（きんぴか等）もそのまま残る。
           data.story.unlocked = Math.max(1, Math.min(COURSES.length, parsed.story.unlocked || 1));
           for(var i = 0; i < COURSES.length; i++){
             data.story.cleared[i] = !!(parsed.story.cleared && parsed.story.cleared[i]);
@@ -885,7 +1083,7 @@
             data.bestScores[i] = (parsed.bestScores && parsed.bestScores[i]) || 0;
           }
           // クリア済みステージの次は解放済みにする（旧版で最終ステージを
-          // クリアしていた人は、新ステージ4からそのまま遊べる）
+          // クリアしていた人は、新ステージ7からそのまま遊べる）
           for(var j = 0; j < COURSES.length; j++){
             if(data.story.cleared[j]){
               data.story.unlocked = Math.max(data.story.unlocked,
@@ -1503,7 +1701,7 @@
       starsTaken:c.stars.map(function(){ return false; }),
       checkpointIdx:-1, respawn:{x:c.start.x, y:c.start.y},
       falling:0, fallHole:null, invuln:0, startStamp:0, pauseStamp:0,
-      warpCd:0, boostT:0, boostPad:-1, gravType:null, gravFactor:1
+      warpCd:0, boostT:0, boostPad:-1, gravType:null, gravFactor:1, fanOn:false
     };
     sensor.calibratedThisTurn = false;
     sensor.pendingCalibrate = false;
@@ -1529,6 +1727,9 @@
       ? "ベストスコアは " + saveData.story.best[ci] + " 点。更新できるかな？"
       : "スマホを持って、持ちやすい角度で構えてね。";
     var meta = "";
+    var diffStars = "";
+    for(var di = 0; di < 5; di++) diffStars += di < (c.diff || 1) ? "★" : "☆";
+    meta += '<span class="meta-pill">難易度 <b>' + diffStars + '</b></span>';
     meta += '<span class="meta-pill">目安タイム <b>' + c.par + '秒</b></span>';
     meta += '<span class="meta-pill">星 <b>3つ</b>（各+250）</span>';
     meta += '<span class="meta-pill">穴 <b>' + c.holes.length + '個</b>（落下−150）</span>';
@@ -1540,7 +1741,8 @@
     $("turnMeta").innerHTML = meta;
     // 初めて登場する仕掛けは、このステージの開始画面で短く説明する
     var intros = courseGimmicks(c).filter(function(k){
-      return GIMMICK_FIRST[k] === ci;
+      return GIMMICK_FIRST[k] === ci ||
+        (mode !== "story" && (k === "fan" || k === "shutter"));
     });
     var introBox = $("turnGimmick");
     if(intros.length){
@@ -1673,7 +1875,9 @@
     };
     if(mode === "story" && ci === 0) unlockSkin("mint");
     if(mode === "story" && ci === 1) unlockSkin("night");
-    if(mode === "story" && ci === COURSES.length - 1) unlockSkin("gold");
+    if(mode === "story" && ci === 5) unlockSkin("gold");
+    if(mode === "story" && ci === 8) unlockSkin("kuro");
+    if(mode === "story" && ci === COURSES.length - 1) unlockSkin("niji");
     if(run.stars >= 3) unlockSkin("sakura");
     persistSave();
     return msgs;
@@ -1758,7 +1962,7 @@
       sub = (clearedAll
         ? "ねこボールは星空にかけらを返して、うさぎボールと一緒に夜空を見上げた。合計 "
         : "合計 ") + players[0].total + " 点。" +
-        (clearedAll ? "着せ替え「きんぴか」も解放済みだよ。"
+        (clearedAll ? "着せ替え「にじいろ」も解放済みだよ。"
                     : "クリアしたステージの次が解放されるよ。");
       sfx.win(); buzz([80,50,80,50,160]);
       if(!reducedMotion) spawnConfetti();
@@ -2037,6 +2241,35 @@
     return null;
   }
   var BOOST_DIR = {right:[1,0], left:[-1,0], up:[0,-1], down:[0,1]};
+  /* 開閉ホールの開き具合（0=ふたが閉まって安全、1=全開）。
+     開→閉・閉→開の切り替えには0.35秒かかる */
+  function holeOpen(hole, elapsed){
+    if(!hole.shutter) return 1;
+    var sh = hole.shutter;
+    var u = ((elapsed + sh.phase) % sh.period + sh.period) % sh.period;
+    var openDur = sh.period - sh.closed;
+    if(u < openDur - 0.35) return 1;
+    if(u < openDur) return 1 - (u - (openDur - 0.35)) / 0.35;
+    if(u < sh.period - 0.35) return 0;
+    return (u - (sh.period - 0.35)) / 0.35;
+  }
+  /* 開く直前（赤く光らせる警告）かどうか */
+  function holeWarn(hole, elapsed){
+    if(!hole.shutter) return false;
+    var sh = hole.shutter;
+    var u = ((elapsed + sh.phase) % sh.period + sh.period) % sh.period;
+    var openDur = sh.period - sh.closed;
+    return (u >= openDur - 0.85 && u < openDur) || u >= sh.period - 0.85;
+  }
+  function fanAt(c){
+    var fans = c.fans || [];
+    for(var i = 0; i < fans.length; i++){
+      var f = fans[i];
+      if(ball.x >= f.x && ball.x <= f.x + f.w &&
+         ball.y >= f.y && ball.y <= f.y + f.h) return f;
+    }
+    return null;
+  }
   function collideCircle(cx, cy, cr, cvx, cvy, restitution, tangFriction, kind){
     var dx = ball.x - cx, dy = ball.y - cy;
     var minD = BALL_R + cr;
@@ -2117,7 +2350,7 @@
         ball.q = {w:1,x:0,y:0,z:0}; ball.dip = 0; ball.squash = 0;
         run.invuln = 1.0;
         run.boostT = 0; run.boostPad = -1;
-        run.gravType = null; run.gravFactor = 1;
+        run.gravType = null; run.gravFactor = 1; run.fanOn = false;
         trail = [];
       }
       updateWindBanner(c);
@@ -2155,6 +2388,20 @@
     var accel = 1320 * run.gravFactor;
     ball.vx += inp.x * accel * dt;
     ball.vy += inp.y * accel * dt;
+    // 送風機：風の通り道では矢印の向きに押し流される
+    var fan = fanAt(c);
+    if(fan){
+      var fdir = BOOST_DIR[fan.dir] || [1, 0];
+      ball.vx += fdir[0] * fan.power * dt;
+      ball.vy += fdir[1] * fan.power * dt;
+      if(!run.fanOn){
+        run.fanOn = true;
+        showGimmickToast("送風機の風！");
+        sfx.zone("light");
+      }
+    } else {
+      run.fanOn = false;
+    }
 
     // 加速パネル：踏んでいる間は矢印の向きに強く加速し、
     // 踏み始めに最低速度まで押し出す。加速中（boostT）は
@@ -2196,12 +2443,14 @@
     if(run.invuln <= 0 && run.boostT <= 0){
       for(var hi = 0; hi < c.holes.length; hi++){
         var hole = c.holes[hi];
+        var openness = holeOpen(hole, run.elapsed);
+        if(openness <= 0.45) continue; // ふたが閉まっていれば吸い込まれない
         var hdx = hole.x - ball.x, hdy = hole.y - ball.y;
         var hd = Math.hypot(hdx, hdy);
         var reach = hole.r + BALL_R * 0.5;
         if(hd < reach && hd > 0.01){
           var k = 1 - hd / reach;
-          var pull = 700 * k + 2500 * k * k;
+          var pull = (700 * k + 2500 * k * k) * openness;
           ball.vx += hdx / hd * pull * dt;
           ball.vy += hdy / hd * pull * dt;
           ball.dip = Math.max(ball.dip, k * clamp(1 - speed / 950, 0.2, 1));
@@ -2318,6 +2567,7 @@
     if(run.invuln <= 0 && run.boostT <= 0){
       for(var h = 0; h < c.holes.length; h++){
         var hole2 = c.holes[h];
+        if(holeOpen(hole2, run.elapsed) <= 0.6) continue; // ふたの上は安全
         var hd2 = Math.hypot(ball.x - hole2.x, ball.y - hole2.y);
         if((hd2 < hole2.r * 0.60 && speed < 560) ||
            (hd2 < hole2.r * 0.20 && speed < 700)){
@@ -2360,6 +2610,95 @@
       }
     }
   }
+
+  /* ---------- ステージ別テーマ（盤面の配色・装飾・電球の色） ---------- */
+  var THEMES = [
+    {id:"wood", floor:[["#c99a63","#bd8c55","#a97a46"],["#d2a56c","#c6955c","#b4834e"]],
+     grainDark:"#7c5327", grainLight:"#eec98f", seam:"rgba(74,45,18,.75)",
+     frame:["#6e4520","#54331a","#3c2310"], frameGrainDark:"#2e1a08", frameGrainLight:"#9a6a38",
+     table:["#6b4423","#523218","#3a2210","#2a180a"], tableGrainDark:"#241204", tableGrainLight:"#96683a",
+     wallTop:["#e2b47c","#d3a266","#bc864c","#a26f39"], wallSide:["#7b5228","#4a2c11"],
+     decor:"spark", decorColor:"255,226,170", mote:"255,230,190",
+     lamps:["255,201,60","23,199,190","255,93,143","255,138,61"], light:"255,246,220"},
+    {id:"mint", floor:[["#9fc9a8","#86b894","#6da07c"],["#a8d2b0","#90c09c","#76a884"]],
+     grainDark:"#3f6b4a", grainLight:"#d8f0dc", seam:"rgba(34,70,44,.7)",
+     frame:["#2e5c46","#224636","#17301f"], frameGrainDark:"#12281a", frameGrainLight:"#5f9a72",
+     table:["#2c4a38","#1f3829","#16281c","#0f1c12"], tableGrainDark:"#0c1c10", tableGrainLight:"#4f7d5c",
+     wallTop:["#b8e0c2","#93c7a2","#74ab84","#5a8f6c"], wallSide:["#4f7d5c","#2e4f38"],
+     decor:"leaf", decorColor:"210,245,205", mote:"200,245,210",
+     lamps:["23,199,190","255,201,60","255,93,143","120,230,150"], light:"235,255,238"},
+    {id:"snow", floor:[["#dcebf5","#c8ddef","#aecfe6"],["#e6f2fa","#d4e6f4","#bcd8ec"]],
+     grainDark:"#7fa3c0", grainLight:"#ffffff", seam:"rgba(90,125,156,.65)",
+     frame:["#5a7d9c","#466582","#324c63"], frameGrainDark:"#24384a", frameGrainLight:"#9dbdd8",
+     table:["#42586e","#33465a","#243444","#18242f"], tableGrainDark:"#141f29", tableGrainLight:"#6d8aa6",
+     wallTop:["#f2f8fd","#d9eaf6","#bcd6ea","#9dbdd8"], wallSide:["#7fa3c0","#4f6d8a"],
+     decor:"snow", decorColor:"255,255,255", mote:"235,248,255",
+     lamps:["140,210,255","255,255,255","255,170,210","255,220,140"], light:"240,250,255"},
+    {id:"walnut", floor:[["#8a5f3a","#75502e","#5f3f22"],["#96683f","#7f5733","#684628"]],
+     grainDark:"#3d2612", grainLight:"#c99a63", seam:"rgba(40,24,8,.8)",
+     frame:["#4a2e16","#38220f","#281808"], frameGrainDark:"#1c1004", frameGrainLight:"#8a5f3a",
+     table:["#3a2412","#2c1a0c","#1f1207","#150c04"], tableGrainDark:"#120a02", tableGrainLight:"#6e4a26",
+     wallTop:["#c08c52","#a6763f","#8a5f30","#6f4a22"], wallSide:["#6e4a26","#3d2612"],
+     decor:"spark", decorColor:"240,205,150", mote:"245,215,170",
+     lamps:["255,176,64","255,110,80","255,220,150","23,199,190"], light:"255,240,214"},
+    {id:"night", floor:[["#5a5f9e","#4a4f8a","#3a3f73"],["#646aa8","#52578f","#424778"]],
+     grainDark:"#262a52", grainLight:"#aab2e8", seam:"rgba(24,26,56,.8)",
+     frame:["#33365e","#282a4a","#1c1e36"], frameGrainDark:"#14162a", frameGrainLight:"#6a70a8",
+     table:["#2a2c4e","#20223e","#171930","#101222"], tableGrainDark:"#0c0e1e", tableGrainLight:"#4f5488",
+     wallTop:["#8a90c8","#6f76b0","#565d94","#434a78"], wallSide:["#4f5488","#2a2e54"],
+     decor:"stars", decorColor:"230,235,255", mote:"210,220,255",
+     lamps:["255,220,140","150,170,255","255,150,200","140,240,230"], light:"230,236,255"},
+    {id:"temple", floor:[["#c99a4a","#b4833a","#96692c"],["#d4a856","#bd8c42","#a17330"]],
+     grainDark:"#6e4a14", grainLight:"#f0d492", seam:"rgba(90,58,14,.75)",
+     frame:["#7a5518","#5f4212","#46300c"], frameGrainDark:"#382408", frameGrainLight:"#c99a4a",
+     table:["#5f4214","#4a320e","#382408","#281806"], tableGrainDark:"#201404", tableGrainLight:"#96692c",
+     wallTop:["#e8c476","#d4a856","#b98c3e","#9a702c"], wallSide:["#96692c","#5f4212"],
+     decor:"spark", decorColor:"255,230,160", mote:"255,236,190",
+     lamps:["255,201,60","255,150,60","255,240,190","255,110,140"], light:"255,244,210"},
+    {id:"forest", floor:[["#7fae6a","#6b9a56","#578246"],["#8ab874","#74a45e","#5f8c4c"]],
+     grainDark:"#33512a", grainLight:"#cfe8b8", seam:"rgba(36,66,28,.75)",
+     frame:["#3d5c2e","#2f4822","#213418"], frameGrainDark:"#182812", frameGrainLight:"#6b9a56",
+     table:["#2f4824","#24381a","#1a2a12","#121e0c"], tableGrainDark:"#0e1c08", tableGrainLight:"#4f7d3c",
+     wallTop:["#a8cc8e","#8ab874","#6f9c56","#578246"], wallSide:["#4f7d3c","#2c4a20"],
+     decor:"firefly", decorColor:"235,255,170", mote:"235,255,175",
+     lamps:["170,255,140","255,220,120","80,230,190","255,170,120"], light:"240,255,225"},
+    {id:"cave", floor:[["#4a6a9e","#3d5a8a","#304a73"],["#5474a8","#466294","#38527c"]],
+     grainDark:"#1e304e", grainLight:"#a8c8ec", seam:"rgba(18,34,58,.8)",
+     frame:["#2e4464","#243650","#1a283c"], frameGrainDark:"#121e30", frameGrainLight:"#5474a8",
+     table:["#243650","#1c2a40","#141f30","#0e1622"], tableGrainDark:"#0a1220", tableGrainLight:"#3d5a8a",
+     wallTop:["#7d9cc4","#6484ae","#4f6d94","#3d5778"], wallSide:["#3d5778","#22344e"],
+     decor:"snow", decorColor:"210,235,255", mote:"205,235,255",
+     lamps:["120,220,255","255,255,255","110,160,255","170,255,230"], light:"228,244,255"},
+    {id:"desert", floor:[["#e0aa6a","#d19654","#bc7f42"],["#e8b476","#d8a05e","#c48a4a"]],
+     grainDark:"#8a5a28", grainLight:"#f8dcb0", seam:"rgba(120,72,28,.7)",
+     frame:["#9c6430","#7d4f24","#5f3a18"], frameGrainDark:"#4a2c10", frameGrainLight:"#d19654",
+     table:["#7d4f26","#633d1c","#4a2e14","#361f0c"], tableGrainDark:"#2c1808", tableGrainLight:"#a67338",
+     wallTop:["#f0c48c","#e0aa6a","#c48e4e","#a67338"], wallSide:["#a67338","#6e4a20"],
+     decor:"spark", decorColor:"255,232,190", mote:"255,224,180",
+     lamps:["255,150,70","255,110,140","255,210,110","255,240,200"], light:"255,238,214"},
+    {id:"deepsea", floor:[["#2e6a72","#265a62","#1e4a52"],["#36747c","#2c626a","#224f57"]],
+     grainDark:"#12333a", grainLight:"#8fd8dc", seam:"rgba(10,38,44,.85)",
+     frame:["#1e4a52","#183c44","#122c33"], frameGrainDark:"#0c2228", frameGrainLight:"#3d7d86",
+     table:["#183c44","#122e35","#0d2228","#08181d"], tableGrainDark:"#06141a", tableGrainLight:"#2c626a",
+     wallTop:["#5a9aa2","#47848c","#356c74","#28545c"], wallSide:["#2c5a62","#16363c"],
+     decor:"bubble", decorColor:"200,245,248", mote:"195,245,250",
+     lamps:["90,240,230","80,200,255","255,150,200","170,255,220"], light:"224,250,250"},
+    {id:"storm", floor:[["#6a6a86","#5a5a74","#4a4a62"],["#747490","#62627c","#505066"]],
+     grainDark:"#2e2e42", grainLight:"#c2c2dc", seam:"rgba(32,32,48,.85)",
+     frame:["#42425a","#343448","#262636"], frameGrainDark:"#1a1a28", frameGrainLight:"#747490",
+     table:["#343448","#282838","#1e1e2c","#14141f"], tableGrainDark:"#101018", tableGrainLight:"#54546c",
+     wallTop:["#9a9ab4","#82829c","#6a6a84","#54546c"], wallSide:["#54546c","#303042"],
+     decor:"bolt", decorColor:"255,240,170", mote:"235,235,255",
+     lamps:["255,230,110","180,150,255","255,255,255","140,200,255"], light:"238,238,255"},
+    {id:"cosmos", floor:[["#4a3f7d","#3d3468","#302a54"],["#54468a","#463c72","#38305c"]],
+     grainDark:"#1e183e", grainLight:"#b8aee8", seam:"rgba(24,18,52,.85)",
+     frame:["#342a5c","#2a224a","#1f1938"], frameGrainDark:"#161130", frameGrainLight:"#655696",
+     table:["#2a224a","#201a3c","#17132c","#100d20"], tableGrainDark:"#0c0920", tableGrainLight:"#4f4480",
+     wallTop:["#7d6fb0","#655696","#4f4480","#3d3466"], wallSide:["#4a3f7d","#2a224a"],
+     decor:"stars", decorColor:"240,238,255", mote:"232,228,255",
+     lamps:["255,214,110","255,150,200","140,230,255","190,160,255"], light:"238,234,255"}
+  ];
+  function themeOf(idx){ return THEMES[Math.min(idx, THEMES.length - 1)]; }
 
   /* ---------------- 描画（写実寄りの質感） ----------------
      盤面・壁・穴など動かない部分は木目や陰影まで描き込んだ
@@ -2456,33 +2795,95 @@
     }
   }
 
-  function drawFloor(g, seed){
+  function drawFloor(g, seed, th){
     var rand = rng(seed * 7919 + 13);
     var plankH = 120;
     for(var y = 0; y < H; y += plankH){
-      var tone = rand();
+      var cols = th.floor[rand() < .5 ? 0 : 1];
       var grad = g.createLinearGradient(0, y, 0, y + plankH);
-      grad.addColorStop(0, tone < .5 ? "#c99a63" : "#d2a56c");
-      grad.addColorStop(.5, tone < .5 ? "#bd8c55" : "#c6955c");
-      grad.addColorStop(1, tone < .5 ? "#a97a46" : "#b4834e");
+      grad.addColorStop(0, cols[0]);
+      grad.addColorStop(.5, cols[1]);
+      grad.addColorStop(1, cols[2]);
       g.fillStyle = grad;
       g.fillRect(0, y, W, plankH);
       g.save();
       g.beginPath(); g.rect(0, y, W, plankH); g.clip();
-      woodGrain(g, -10, y + 4, W + 20, plankH - 8, rand, "#7c5327", "#eec98f", 15);
+      woodGrain(g, -10, y + 4, W + 20, plankH - 8, rand, th.grainDark, th.grainLight, 15);
       g.restore();
       // 板の継ぎ目：溝と下側の照り返し
-      g.fillStyle = "rgba(74,45,18,.75)"; g.fillRect(0, y + plankH - 3, W, 3);
-      g.fillStyle = "rgba(255,230,190,.35)"; g.fillRect(0, y, W, 2);
+      g.fillStyle = th.seam; g.fillRect(0, y + plankH - 3, W, 3);
+      g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(0, y, W, 2);
       // 縦の継ぎ目（板ごとにずらす）
       var seamX = 120 + rand() * 480;
-      g.fillStyle = "rgba(74,45,18,.55)"; g.fillRect(seamX, y, 3, plankH);
-      g.fillStyle = "rgba(255,230,190,.28)"; g.fillRect(seamX + 3, y, 2, plankH);
+      g.fillStyle = th.seam; g.globalAlpha = .72;
+      g.fillRect(seamX, y, 3, plankH);
+      g.globalAlpha = 1;
+      g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(seamX + 3, y, 2, plankH);
     }
-    // 木の細かい斑点
+    // 表面の細かい斑点
     for(var i = 0; i < 900; i++){
-      g.fillStyle = rand() < .5 ? "rgba(90,55,22,.14)" : "rgba(255,226,178,.13)";
+      g.fillStyle = rand() < .5 ? "rgba(20,16,10,.13)" : "rgba(255,255,255,.12)";
       g.fillRect(rand() * W, rand() * H, 1.6 + rand() * 3, 1.2);
+    }
+  }
+
+  /* テーマ装飾：床にうっすら散らす星・雪・ほたる・泡・葉・稲妻など */
+  function drawDecor(g, seed, th){
+    var rand = rng(seed * 104729 + 77);
+    var col = th.decorColor;
+    for(var i = 0; i < 72; i++){
+      var x = 36 + rand() * (W - 72), y = 36 + rand() * (H - 72);
+      var r = 3 + rand() * 6.5, a = .10 + rand() * .20, rot = rand() * Math.PI * 2;
+      g.save();
+      g.translate(x, y); g.rotate(rot);
+      if(th.decor === "stars" || th.decor === "spark"){
+        g.fillStyle = "rgba(" + col + "," + a + ")";
+        g.beginPath();
+        g.moveTo(0, -r * 1.7); g.quadraticCurveTo(r * .28, -r * .28, r * 1.7, 0);
+        g.quadraticCurveTo(r * .28, r * .28, 0, r * 1.7);
+        g.quadraticCurveTo(-r * .28, r * .28, -r * 1.7, 0);
+        g.quadraticCurveTo(-r * .28, -r * .28, 0, -r * 1.7);
+        g.fill();
+      } else if(th.decor === "snow"){
+        g.strokeStyle = "rgba(" + col + "," + (a + .08) + ")";
+        g.lineWidth = 1.7; g.lineCap = "round";
+        for(var k = 0; k < 6; k++){
+          var ang = k * Math.PI / 3;
+          g.beginPath(); g.moveTo(0, 0);
+          g.lineTo(Math.cos(ang) * r * 1.35, Math.sin(ang) * r * 1.35); g.stroke();
+        }
+        g.fillStyle = "rgba(" + col + "," + (a + .1) + ")";
+        g.beginPath(); g.arc(0, 0, r * .3, 0, Math.PI * 2); g.fill();
+      } else if(th.decor === "firefly"){
+        var glow = g.createRadialGradient(0, 0, 0, 0, 0, r * 2.6);
+        glow.addColorStop(0, "rgba(" + col + "," + (a + .30) + ")");
+        glow.addColorStop(1, "rgba(" + col + ",0)");
+        g.fillStyle = glow;
+        g.beginPath(); g.arc(0, 0, r * 2.6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "rgba(255,255,230," + (a + .35) + ")";
+        g.beginPath(); g.arc(0, 0, r * .34, 0, Math.PI * 2); g.fill();
+      } else if(th.decor === "bubble"){
+        g.strokeStyle = "rgba(" + col + "," + (a + .14) + ")";
+        g.lineWidth = 1.8;
+        g.beginPath(); g.arc(0, 0, r * 1.15, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = "rgba(255,255,255," + (a + .22) + ")";
+        g.beginPath(); g.arc(-r * .38, -r * .42, r * .26, 0, Math.PI * 2); g.fill();
+      } else if(th.decor === "leaf"){
+        g.fillStyle = "rgba(" + col + "," + a + ")";
+        g.beginPath();
+        g.ellipse(0, 0, r * 1.5, r * .62, 0, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = "rgba(" + col + "," + (a + .12) + ")";
+        g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(-r * 1.5, 0); g.lineTo(r * 1.5, 0); g.stroke();
+      } else if(th.decor === "bolt"){
+        g.fillStyle = "rgba(" + col + "," + (a + .06) + ")";
+        g.beginPath();
+        g.moveTo(r * .5, -r * 1.8); g.lineTo(-r * .65, r * .25); g.lineTo(-r * .05, r * .25);
+        g.lineTo(-r * .5, r * 1.8); g.lineTo(r * .7, -r * .3); g.lineTo(r * .08, -r * .3);
+        g.closePath(); g.fill();
+      }
+      g.restore();
     }
   }
 
@@ -2621,7 +3022,7 @@
     g.beginPath(); g.arc(hole.x, hole.y, r * 1.06, Math.PI * .08, Math.PI * .92); g.stroke();
   }
 
-  function drawWallRail(g, r, seed){
+  function drawWallRail(g, r, seed, th){
     var rand = rng(seed * 31 + Math.floor(r.x * 3 + r.y * 7));
     var horiz = r.w >= r.h;
     // 落ち影
@@ -2633,22 +3034,22 @@
     g.restore();
     // 側面（厚み）
     var side = g.createLinearGradient(0, r.y, 0, r.y + r.h + 9);
-    side.addColorStop(0, "#7b5228"); side.addColorStop(1, "#4a2c11");
+    side.addColorStop(0, th.wallSide[0]); side.addColorStop(1, th.wallSide[1]);
     rr(g, r.x, r.y + 7, r.w, r.h, Math.min(13, r.h / 2));
     g.fillStyle = side; g.fill();
     // 上面
     var top = g.createLinearGradient(0, r.y, 0, r.y + r.h);
-    top.addColorStop(0, "#e2b47c"); top.addColorStop(.35, "#d3a266");
-    top.addColorStop(.78, "#bc864c"); top.addColorStop(1, "#a26f39");
+    top.addColorStop(0, th.wallTop[0]); top.addColorStop(.35, th.wallTop[1]);
+    top.addColorStop(.78, th.wallTop[2]); top.addColorStop(1, th.wallTop[3]);
     rr(g, r.x, r.y, r.w, r.h, Math.min(13, r.h / 2));
     g.fillStyle = top; g.fill();
     g.save();
     rr(g, r.x, r.y, r.w, r.h, Math.min(13, r.h / 2)); g.clip();
     if(horiz){
-      woodGrain(g, r.x - 6, r.y + 3, r.w + 12, r.h - 6, rand, "#8a5a2b", "#f6d9a8", 7);
+      woodGrain(g, r.x - 6, r.y + 3, r.w + 12, r.h - 6, rand, th.grainDark, th.grainLight, 7);
     } else {
       g.translate(r.x + r.w / 2, r.y + r.h / 2); g.rotate(Math.PI / 2);
-      woodGrain(g, -r.h / 2 - 6, -r.w / 2 + 3, r.h + 12, r.w - 6, rand, "#8a5a2b", "#f6d9a8", 7);
+      woodGrain(g, -r.h / 2 - 6, -r.w / 2 + 3, r.h + 12, r.w - 6, rand, th.grainDark, th.grainLight, 7);
     }
     g.restore();
     // 上面のベベル光と下縁の影
@@ -2742,11 +3143,11 @@
     g.fillStyle = "rgba(110,66,12,.95)"; g.fillText("GOAL", x, y + 68);
   }
 
-  function drawFrame(g, seed){
+  function drawFrame(g, seed, th){
     var rand = rng(seed * 97 + 5);
     var grad = g.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, "#6e4520"); grad.addColorStop(.45, "#54331a");
-    grad.addColorStop(1, "#3c2310");
+    grad.addColorStop(0, th.frame[0]); grad.addColorStop(.45, th.frame[1]);
+    grad.addColorStop(1, th.frame[2]);
     g.beginPath();
     rrPath(g, 0, 0, W, H, 30);
     rrPath(g, 26, 26, W - 52, H - 52, 18);
@@ -2754,12 +3155,12 @@
     g.save();
     g.beginPath(); rrPath(g, 0, 0, W, H, 30); rrPath(g, 26, 26, W - 52, H - 52, 18);
     g.clip("evenodd");
-    woodGrain(g, -10, 2, W + 20, 22, rand, "#2e1a08", "#9a6a38", 5);
-    woodGrain(g, -10, H - 24, W + 20, 22, rand, "#2e1a08", "#9a6a38", 5);
+    woodGrain(g, -10, 2, W + 20, 22, rand, th.frameGrainDark, th.frameGrainLight, 5);
+    woodGrain(g, -10, H - 24, W + 20, 22, rand, th.frameGrainDark, th.frameGrainLight, 5);
     g.save(); g.translate(13, H / 2); g.rotate(Math.PI / 2);
-    woodGrain(g, -H / 2, -11, H, 22, rand, "#2e1a08", "#9a6a38", 5); g.restore();
+    woodGrain(g, -H / 2, -11, H, 22, rand, th.frameGrainDark, th.frameGrainLight, 5); g.restore();
     g.save(); g.translate(W - 13, H / 2); g.rotate(Math.PI / 2);
-    woodGrain(g, -H / 2, -11, H, 22, rand, "#2e1a08", "#9a6a38", 5); g.restore();
+    woodGrain(g, -H / 2, -11, H, 22, rand, th.frameGrainDark, th.frameGrainLight, 5); g.restore();
     g.restore();
     // 内側ベベル：上・左が影、下・右が照り返し（彫り込み感）
     g.strokeStyle = "rgba(20,10,2,.75)"; g.lineWidth = 5;
@@ -2787,7 +3188,9 @@
     off.width = W * 2; off.height = H * 2;
     var g = off.getContext("2d");
     g.scale(2, 2);
-    drawFloor(g, courseIdx + 1);
+    var th = themeOf(courseIdx);
+    drawFloor(g, courseIdx + 1, th);
+    drawDecor(g, courseIdx + 1, th);
     c.ice.forEach(function(r){ drawIce(g, r, courseIdx + 1); });
     drawStartMark(g, c);
     drawGoalBase(g, c);
@@ -2795,13 +3198,13 @@
     // 重力区画は穴の上から半透明で重ねる（ラベルが穴に隠れないように）。
     // 壁はこの後で描くので、区画が壁に重なる部分は壁に隠れる
     (c.gravZones || []).forEach(function(z){ drawGravZone(g, z); });
-    c.walls.forEach(function(r){ drawWallRail(g, r, courseIdx + 1); });
+    c.walls.forEach(function(r){ drawWallRail(g, r, courseIdx + 1, th); });
     c.pegs.forEach(function(p){ drawPeg(g, p); });
-    drawFrame(g, courseIdx + 1);
+    drawFrame(g, courseIdx + 1, th);
     // 全体の光：左上からの柔らかい光と四隅の減光
     var light = g.createRadialGradient(W * .28, H * .12, 60, W * .5, H * .5, H * .78);
-    light.addColorStop(0, "rgba(255,246,220,.20)");
-    light.addColorStop(.55, "rgba(255,246,220,0)");
+    light.addColorStop(0, "rgba(" + th.light + ",.20)");
+    light.addColorStop(.55, "rgba(" + th.light + ",0)");
     light.addColorStop(1, "rgba(30,16,4,.26)");
     g.fillStyle = light; g.fillRect(0, 0, W, H);
     staticCache = {key:courseIdx, canvas:off};
@@ -2829,26 +3232,26 @@
     });
     g.closePath();
   }
-  function drawTable(g, seed){
+  function drawTable(g, seed, th){
     var rand = rng(seed * 31337 + 7);
     var grad = g.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, "#6b4423"); grad.addColorStop(.42, "#523218");
-    grad.addColorStop(.78, "#3a2210"); grad.addColorStop(1, "#2a180a");
+    grad.addColorStop(0, th.table[0]); grad.addColorStop(.42, th.table[1]);
+    grad.addColorStop(.78, th.table[2]); grad.addColorStop(1, th.table[3]);
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
     for(var y = 0; y < H; y += 132){
       g.save(); g.beginPath(); g.rect(0, y, W, 132); g.clip();
-      woodGrain(g, -10, y + 4, W + 20, 124, rand, "#241204", "#96683a", 13);
+      woodGrain(g, -10, y + 4, W + 20, 124, rand, th.tableGrainDark, th.tableGrainLight, 13);
       g.restore();
       g.fillStyle = "rgba(12,5,0,.72)"; g.fillRect(0, y + 129, W, 3);
       g.fillStyle = "rgba(255,220,170,.16)"; g.fillRect(0, y, W, 2);
     }
     var pool = g.createRadialGradient(W * .42, H * .34, 60, W * .5, H * .5, H * .72);
-    pool.addColorStop(0, "rgba(255,222,168,.30)");
-    pool.addColorStop(.55, "rgba(255,222,168,.06)");
+    pool.addColorStop(0, "rgba(" + th.light + ",.30)");
+    pool.addColorStop(.55, "rgba(" + th.light + ",.06)");
     pool.addColorStop(1, "rgba(0,0,0,.30)");
     g.fillStyle = pool; g.fillRect(0, 0, W, H);
   }
-  function woodFace(g, pts, seed, c0, c1, vertical){
+  function woodFace(g, pts, seed, c0, c1, vertical, grainDark, grainLight){
     var rand = rng(seed);
     var xs = pts.map(function(pt){ return pt.x; }), ys = pts.map(function(pt){ return pt.y; });
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
@@ -2859,7 +3262,7 @@
     polyPath(g, pts); g.fillStyle = grad; g.fill();
     g.save(); polyPath(g, pts); g.clip();
     woodGrain(g, x0 - 8, y0 + 2, (x1 - x0) + 16, Math.max(10, y1 - y0 - 4),
-              rand, "#2a1606", "#b07f45", 6);
+              rand, grainDark || "#2a1606", grainLight || "#b07f45", 6);
     g.restore();
     polyPath(g, pts);
     g.strokeStyle = "rgba(18,8,1,.65)"; g.lineWidth = 2.4; g.stroke();
@@ -2883,7 +3286,8 @@
     var g = off.getContext("2d");
     g.scale(2, 2);
     var tl = proj(0, 0), tr = proj(W, 0), br = proj(W, H), bl = proj(0, H);
-    drawTable(g, courseIdx + 1);
+    var th = themeOf(courseIdx);
+    drawTable(g, courseIdx + 1, th);
     // 木箱全体の落ち影
     g.save();
     g.shadowColor = "rgba(0,0,0,.62)"; g.shadowBlur = 38;
@@ -2895,13 +3299,16 @@
     // 奥の立ち上がり（背板）と左右の側面
     woodFace(g, [{x:tl.x - 16, y:tl.y + 4}, {x:tr.x + 16, y:tr.y + 4},
                  {x:tr.x + 30, y:16}, {x:tl.x - 30, y:16}],
-             courseIdx * 91 + 3, "#7a4e24", "#4a2c11", true);
+             courseIdx * 91 + 3, th.frame[0], th.frame[2], true,
+             th.frameGrainDark, th.frameGrainLight);
     g.strokeStyle = "rgba(255,228,180,.55)"; g.lineWidth = 3; g.lineCap = "round";
     g.beginPath(); g.moveTo(tl.x - 28, 17.5); g.lineTo(tr.x + 28, 17.5); g.stroke();
     woodFace(g, [tl, bl, {x:bl.x, y:952}, {x:tl.x, y:tl.y + 30}],
-             courseIdx * 91 + 5, "#5d3a1a", "#2e1a08", false);
+             courseIdx * 91 + 5, th.frame[1], th.frame[2], false,
+             th.frameGrainDark, th.frameGrainLight);
     woodFace(g, [tr, {x:tr.x, y:tr.y + 30}, {x:br.x, y:952}, br],
-             courseIdx * 91 + 9, "#2e1a08", "#54331a", false);
+             courseIdx * 91 + 9, th.frame[2], th.frame[1], false,
+             th.frameGrainDark, th.frameGrainLight);
     // 盤面を横帯ごとに透視ワープして貼る
     var flat = staticLayer(c, courseIdx);
     for(var y0 = 0; y0 < H; y0 += 2){
@@ -2935,7 +3342,8 @@
     g.strokeStyle = "rgba(24,12,3,.7)"; g.lineWidth = 3; g.stroke();
     // 前面（箱の厚み）と真鍮の金具
     woodFace(g, [bl, br, {x:br.x, y:952}, {x:bl.x, y:952}],
-             courseIdx * 91 + 13, "#7a4e24", "#3c2310", true);
+             courseIdx * 91 + 13, th.frame[0], th.frame[2], true,
+             th.frameGrainDark, th.frameGrainLight);
     g.strokeStyle = "rgba(255,228,180,.6)"; g.lineWidth = 3.4; g.lineCap = "round";
     g.beginPath(); g.moveTo(4, bl.y + 2); g.lineTo(W - 4, br.y + 2); g.stroke();
     brassPlate(g, 14, 908, 40, 36);
@@ -2943,8 +3351,8 @@
     brassPlate(g, W / 2 - 52, 912, 104, 30);
     // 全体の光と周辺減光（写真のような仕上げ）
     var light = g.createRadialGradient(W * .3, 30, 60, W * .5, H * .52, H * .8);
-    light.addColorStop(0, "rgba(255,246,220,.13)");
-    light.addColorStop(.55, "rgba(255,246,220,0)");
+    light.addColorStop(0, "rgba(" + th.light + ",.13)");
+    light.addColorStop(.55, "rgba(" + th.light + ",0)");
     light.addColorStop(1, "rgba(16,7,1,.38)");
     g.fillStyle = light; g.fillRect(0, 0, W, H);
     sceneCache = {key:courseIdx, canvas:off};
@@ -3298,6 +3706,12 @@
       });
       motifEllipse(f, 0.1, -0.74, 0.05, 0.05, 0, "#ffffff", 0.9);
       motifEllipse(f, -0.3, 0.68, 0.045, 0.045, 0, "#ffffff", 0.85);
+    } else if(st.pattern === "rainbow"){
+      var bands = ["#ff5d5d","#ff9a3d","#ffd93d","#6fd66f","#4da3ff","#9a6bff"];
+      bands.forEach(function(col, bi){
+        var by = -0.78 + bi * 0.27;
+        motifPoly(f, [[-1.0, by],[1.0, by],[1.0, by + 0.24],[-1.0, by + 0.24]], col, 0.5);
+      });
     } else if(st.pattern === "sakura"){
       [[-0.62,-0.40],[0.60,-0.52],[-0.74,0.46],[0.72,0.50]].forEach(function(d){
         for(var petal = 0; petal < 5; petal++){
@@ -3443,6 +3857,15 @@
       ctx.setLineDash([]);
     });
     // 裏・横・上下の模様（どの向きに転がっても模様が流れ続ける）
+    if(st.pattern === "rainbow"){
+      var rbands = ["#ff5d5d","#ff9a3d","#ffd93d","#6fd66f","#4da3ff","#9a6bff"];
+      [BALL_FACES.back, BALL_FACES.left, BALL_FACES.right].forEach(function(face){
+        rbands.forEach(function(col, bi){
+          var by = -0.78 + bi * 0.27;
+          motifPoly(face, [[-1.0, by],[1.0, by],[1.0, by + 0.24],[-1.0, by + 0.24]], col, 0.5);
+        });
+      });
+    }
     if(st.pattern === "dots" || st.pattern === "stars" || st.pattern === "sakura"){
       [BALL_FACES.back, BALL_FACES.left, BALL_FACES.right].forEach(function(face){
         var col = st.pattern === "stars" ? "#ffe9a8" : "#ffffff";
@@ -3691,9 +4114,183 @@
     screw(ctx, p.x, p.y, 8 * p.s, ang);
   }
 
+  /* 送風機：風の通り道（水色）＋流れる風の線＋回る羽根 */
+  function drawFan(fan, t){
+    var corners = [proj(fan.x, fan.y), proj(fan.x + fan.w, fan.y),
+                   proj(fan.x + fan.w, fan.y + fan.h), proj(fan.x, fan.y + fan.h)];
+    var dir = BOOST_DIR[fan.dir] || [1, 0];
+    ctx.save();
+    polyPath(ctx, corners);
+    var c0 = corners[0], c2 = corners[2];
+    var grad = ctx.createLinearGradient(c0.x, c0.y, c2.x, c2.y);
+    grad.addColorStop(0, "rgba(140,225,250,.17)");
+    grad.addColorStop(.5, "rgba(140,225,250,.32)");
+    grad.addColorStop(1, "rgba(140,225,250,.17)");
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.strokeStyle = "rgba(70,190,230,.8)"; ctx.lineWidth = 2.8;
+    ctx.setLineDash([10, 8]); ctx.stroke(); ctx.setLineDash([]);
+    polyPath(ctx, corners); ctx.clip();
+    // 風の流れ（矢印の向きに流れる線）
+    ctx.lineCap = "round";
+    var horiz = dir[0] !== 0;
+    var span = horiz ? fan.w : fan.h;
+    var flow = reducedMotion ? 0 : (t * 340) % 92;
+    for(var lane = 0; lane < 5; lane++){
+      var frac = (lane + 0.5) / 5;
+      for(var seg = -1; seg < Math.ceil(span / 92) + 1; seg++){
+        var along = seg * 92 + flow;
+        var bx, by;
+        if(horiz){
+          bx = dir[0] > 0 ? fan.x + along : fan.x + fan.w - along;
+          by = fan.y + fan.h * frac;
+        } else {
+          bx = fan.x + fan.w * frac;
+          by = dir[1] > 0 ? fan.y + along : fan.y + fan.h - along;
+        }
+        var p1 = proj(bx, by);
+        var p2 = proj(bx + dir[0] * 46, by + dir[1] * 46);
+        var lg = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+        lg.addColorStop(0, "rgba(220,248,255,0)");
+        lg.addColorStop(.55, "rgba(220,248,255,.75)");
+        lg.addColorStop(1, "rgba(220,248,255,0)");
+        ctx.strokeStyle = lg; ctx.lineWidth = 4 * p1.s;
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      }
+    }
+    ctx.restore();
+    // 送風機本体（風上の辺の中央）
+    var ux = fan.x + fan.w / 2 - dir[0] * (fan.w / 2 - 6);
+    var uy = fan.y + fan.h / 2 - dir[1] * (fan.h / 2 - 6);
+    var up = proj(ux, uy);
+    var R = 30 * up.s;
+    ctx.save();
+    ctx.translate(up.x, up.y);
+    softShadow(ctx, 4 * up.s, R * .8, R * 1.05, R * .42, .4);
+    var housing = ctx.createRadialGradient(-R * .35, -R * .4, R * .15, 0, 0, R * 1.15);
+    housing.addColorStop(0, "#f4f8fa"); housing.addColorStop(.55, "#aebfc8");
+    housing.addColorStop(1, "#5c707c");
+    ctx.fillStyle = housing;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(30,48,58,.65)"; ctx.lineWidth = 2.4 * up.s; ctx.stroke();
+    ctx.fillStyle = "#22333d";
+    ctx.beginPath(); ctx.arc(0, 0, R * .84, 0, Math.PI * 2); ctx.fill();
+    // 羽根
+    var spin = reducedMotion ? 0.6 : t * 15;
+    for(var b = 0; b < 3; b++){
+      ctx.save(); ctx.rotate(spin + b * Math.PI * 2 / 3);
+      var blade = ctx.createLinearGradient(0, 0, 0, -R * .8);
+      blade.addColorStop(0, "#cfe8f2"); blade.addColorStop(1, "#7fb8cc");
+      ctx.fillStyle = blade;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(R * .42, -R * .3, R * .3, -R * .78);
+      ctx.quadraticCurveTo(-R * .12, -R * .62, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    // ガードの同心円
+    ctx.strokeStyle = "rgba(220,238,246,.5)"; ctx.lineWidth = 1.6 * up.s;
+    [.84, .58, .32].forEach(function(k){
+      ctx.beginPath(); ctx.arc(0, 0, R * k, 0, Math.PI * 2); ctx.stroke();
+    });
+    var hub = ctx.createRadialGradient(-3 * up.s, -4 * up.s, 1, 0, 0, 10 * up.s);
+    hub.addColorStop(0, "#ffffff"); hub.addColorStop(1, "#7d939f");
+    ctx.fillStyle = hub;
+    ctx.beginPath(); ctx.arc(0, 0, 8.5 * up.s, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  /* 開閉ホール：金属のふた（アイリス）が開閉する。閉=緑のふち、
+     開く直前=赤く点滅して警告する */
+  function drawShutter(hole, t){
+    var p = proj(hole.x, hole.y);
+    var R = hole.r * 1.07 * p.s;
+    var open = holeOpen(hole, t);
+    var warn = holeWarn(hole, t);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    if(open < 0.995){
+      // ふた本体（金属円盤）。中央の開口は開き具合で変わる
+      var disc = ctx.createRadialGradient(-R * .38, -R * .44, R * .12, 0, 0, R * 1.18);
+      disc.addColorStop(0, "#eef3f6"); disc.addColorStop(.45, "#aeb9c2");
+      disc.addColorStop(.8, "#6e7d89"); disc.addColorStop(1, "#424e58");
+      ctx.fillStyle = disc;
+      ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+      // アイリスの羽根の継ぎ目（開閉で回る）
+      ctx.strokeStyle = "rgba(36,48,58,.55)"; ctx.lineWidth = 2.2 * p.s;
+      var rot = (1 - open) * 0.9;
+      for(var i = 0; i < 8; i++){
+        var a = rot + i * Math.PI / 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * R * Math.max(.12, open * .92),
+                   Math.sin(a) * R * Math.max(.12, open * .92));
+        ctx.lineTo(Math.cos(a + .38) * R * .98, Math.sin(a + .38) * R * .98);
+        ctx.stroke();
+      }
+      // 中央の開口（穴の闇）
+      if(open > 0.02){
+        var dark = ctx.createRadialGradient(0, R * .2, 1, 0, 0, R * open);
+        dark.addColorStop(0, "#000000"); dark.addColorStop(.8, "#0a1018");
+        dark.addColorStop(1, "#2c3c50");
+        ctx.fillStyle = dark;
+        ctx.beginPath(); ctx.arc(0, 0, R * open * .94, 0, Math.PI * 2); ctx.fill();
+      } else {
+        screw(ctx, 0, 0, 7 * p.s, rot);
+      }
+      ctx.fillStyle = "rgba(255,255,255,.8)";
+      ctx.beginPath();
+      ctx.ellipse(-R * .4, -R * .5, R * .3, R * .15, -.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 状態を示すふちの光
+    var rimCol, rimAlpha = .95;
+    if(warn){
+      rimCol = "255,70,50";
+      rimAlpha = reducedMotion ? .95 : .45 + .55 * Math.abs(Math.sin(t * 9));
+    } else if(open <= 0.1){
+      rimCol = "70,220,140";
+    } else if(open < 0.9){
+      rimCol = "255,190,70";
+    } else {
+      rimCol = "255,120,90"; rimAlpha = .55;
+    }
+    ctx.strokeStyle = "rgba(" + rimCol + "," + rimAlpha + ")";
+    ctx.lineWidth = 4.2 * p.s;
+    ctx.beginPath(); ctx.arc(0, 0, R + 2.5 * p.s, 0, Math.PI * 2); ctx.stroke();
+    // ラベル
+    ctx.font = "800 " + Math.round(17 * p.s) + "px 'M PLUS Rounded 1c', sans-serif";
+    ctx.textAlign = "center";
+    var label = "開閉ホール";
+    var tw = ctx.measureText(label).width + 20 * p.s;
+    var ly = -R - 15 * p.s;
+    rr(ctx, -tw / 2, ly - 14 * p.s, tw, 28 * p.s, 14 * p.s);
+    ctx.fillStyle = "rgba(24,34,44,.88)"; ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(label, 0, ly + 5.5 * p.s);
+    ctx.restore();
+  }
+
+  /* 空気中の塵・光の粒子（テーマ色でゆっくり漂う） */
+  function drawMotes(t){
+    var th = themeOf(courseList[roundIdx]);
+    var rand = rng(987654);
+    ctx.save();
+    for(var i = 0; i < 34; i++){
+      var sx = rand() * W, sy = rand() * H;
+      var drift = 7 + rand() * 15, rise = 5 + rand() * 11;
+      var size = 1.3 + rand() * 2.6, phase = rand() * Math.PI * 2;
+      var x = ((sx + (reducedMotion ? 0 : t * drift)) % (W + 40) + W + 40) % (W + 40) - 20;
+      var y = ((sy - (reducedMotion ? 0 : t * rise)) % (H + 40) + H + 40) % (H + 40) - 20;
+      var tw = reducedMotion ? .5 : .5 + .5 * Math.sin(t * 1.7 + phase);
+      ctx.fillStyle = "rgba(" + th.mote + "," + (0.05 + tw * 0.16) + ")";
+      ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
   /* ピンボール台の枠をぐるっと囲む電球。順に光が走る */
-  var LAMP_COLORS = ["255,201,60", "23,199,190", "255,93,143", "255,138,61"];
   function drawPinballLamps(t){
+    var LAMP_COLORS = themeOf(courseList[roundIdx]).lamps;
     var pts = [];
     var x, y;
     for(x = 44; x <= W - 44; x += 56) pts.push([x, 13]);
@@ -3732,6 +4329,7 @@
 
     ctx.drawImage(sceneLayer(c, courseList[roundIdx]), 0, 0, W, H);
     drawPinballLamps(idleT);
+    drawMotes(idleT);
 
     // ワープ（入口と出口を点線でつないで行き先が分かるように）
     (c.warps || []).forEach(function(warp){
@@ -3743,14 +4341,26 @@
       drawWarpPortal(warp.from, false, gt);
       drawWarpPortal(warp.to, true, gt);
     });
+    (c.fans || []).forEach(function(fan){ drawFan(fan, gt); });
     (c.boosts || []).forEach(function(pad){ drawBoostPad(pad, gt); });
+    c.holes.forEach(function(hole){ if(hole.shutter) drawShutter(hole, gt); });
     (c.movers || []).forEach(function(m){ drawMover(m, gt); });
     (c.rotors || []).forEach(function(r){ drawRotor(r, gt); });
 
-    // ゴールの脈動する光
+    // ゴールの脈動する光と光の柱
     if(!reducedMotion){
       var pulse = .5 + .5 * Math.sin(t * 4);
       var gp = proj(c.goal.x, c.goal.y);
+      var beam = ctx.createLinearGradient(0, gp.y - 190 * gp.s, 0, gp.y);
+      beam.addColorStop(0, "rgba(255,226,150,0)");
+      beam.addColorStop(1, "rgba(255,226,150," + (.10 + pulse * .10) + ")");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(gp.x - 16 * gp.s, gp.y - 190 * gp.s);
+      ctx.lineTo(gp.x + 16 * gp.s, gp.y - 190 * gp.s);
+      ctx.lineTo(gp.x + 44 * gp.s, gp.y + 8 * gp.s);
+      ctx.lineTo(gp.x - 44 * gp.s, gp.y + 8 * gp.s);
+      ctx.closePath(); ctx.fill();
       var glow = ctx.createRadialGradient(gp.x, gp.y, 24 * gp.s, gp.x, gp.y, 80 * gp.s);
       glow.addColorStop(0, "rgba(255,204,80," + (.10 + pulse * .13) + ")");
       glow.addColorStop(1, "rgba(255,204,80,0)");
@@ -3936,6 +4546,10 @@
       pat = '<path d="M14 20 l1 2.4 2.6.2 -2 1.7 .7 2.5 -2.3-1.4 -2.3 1.4 .7-2.5 -2-1.7 2.6-.2Z" fill="#ffe9a8"/><circle cx="35" cy="31" r="1.7" fill="#ffe9a8"/>';
     } else if(sk.pattern === "sakura"){
       pat = '<circle cx="14" cy="22" r="3" fill="#ffffff" opacity=".8"/><circle cx="35" cy="30" r="2.5" fill="#ffffff" opacity=".8"/>';
+    } else if(sk.pattern === "rainbow"){
+      pat = '<path d="M10 30 a14 14 0 0 1 28 0" fill="none" stroke="#ff5d5d" stroke-width="3"/>' +
+            '<path d="M13 30 a11 11 0 0 1 22 0" fill="none" stroke="#ffb703" stroke-width="3"/>' +
+            '<path d="M16 30 a8 8 0 0 1 16 0" fill="none" stroke="#4da3ff" stroke-width="3"/>';
     } else if(sk.pattern === "stripe"){
       pat = '<path d="M19 13 q1 3.4 0 6 M24 12 q0 3.4 0 6 M29 13 q-1 3.4 0 6" stroke="' + sk.dark + '" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".65"/>';
     }
